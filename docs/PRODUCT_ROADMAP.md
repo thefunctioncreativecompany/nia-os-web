@@ -34,6 +34,7 @@ stack and the counts.
 | Explore catalogue | 🔄 | Studio-catalogue titles 2–3 at a time, each with a press kit; AI tagging from a fixed list (EX5) |
 | PostHog activation | 🔄 Installed, session replay on | First recordings on the live site; Replay Vision scanners start then |
 | Meetings (step 3 of 4) | 🔄 Step 1 live (Overview → Meetings); step 2 (suggested changes) built, off until an `ANTHROPIC_API_KEY` is added (no paid services yet); step 3 (Schedule a Google Meet: Calendar event, Meet link, invites, who's busy) live 2026-11-19, booked meetings on Home's Upcoming schedule | Add the key for step 2; then Gemini notes arriving by themselves (4). `docs/MEETINGS_SPEC.md` |
+| Gear (4.8) | 🔄 Tables live, designs on a canvas | Ika picks the designs and moves them to Figma; then the tab and page, Add gear, rental log, no double-booking (`docs/GEAR_SPEC.md`) |
 | Onboarding (1.4) | 🔄 | "How did you hear about us" as an optional tap; "What you can do" as slides (waits on Figma) |
 
 ## Known rough edges
@@ -68,7 +69,7 @@ Logged in [FEEDBACK.md](FEEDBACK.md) → UI/UX audit (2026-11-12) and Still open
 ## Next up
 
 1. Milestone 4: Locations, then shoot days and the schedule, documents that fill themselves, the
-   Shoot Day screen, Home that knows the next shoot.
+   Shoot Day screen, Home that knows the next shoot, and Gear (planning a shoot's kit, managing it on set).
 2. Collaboration: permissions by role (B14), then add crew by Nia username with accept (B15),
    version history (B16) and live co-editing (B17).
 3. Milestone 5: Copilot (AI proposes, the producer decides).

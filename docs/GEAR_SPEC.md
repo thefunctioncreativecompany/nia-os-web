@@ -175,7 +175,9 @@ with sample data, Design check, connect Supabase, Standard checks, tick, update 
   test accounts against Supabase (supabase-js), plus crew adding gear through `add_project_gear`,
   and `select count(*) from gear_catalog` is 667.
   Log both in CLAUDE.md's "Migrations run so far".
-- [ ] **G2 Design.** Ika designs the Gear tab, the Gear page, the Add gear pop-up and the side panel
+- [ ] **G2 Design.** Explorations on a design canvas (2026-11-28): https://claude.ai/artifact/9jiypu2eMqNV5sjDmS75nz (Gear page desktop
+  with a team / crew / viewer switch, phone, Gear tab and its empty state, Add gear). Waiting for Ika's
+  pick and the Figma frames. Ika designs the Gear tab, the Gear page, the Add gear pop-up and the side panel
   in Claude Design (brief below), then into Figma. No code before this.
 - [ ] **G3 The tab and the page.** Wire the tab (below), build `GearSection` for the tab and
   `/projects/[id]/gear` from the Figma frames with `SAMPLE` (`/dev/gear`, 404 on production, like

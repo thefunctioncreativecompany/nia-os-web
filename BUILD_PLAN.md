@@ -119,6 +119,7 @@ Next.js (App Router) + TypeScript + Tailwind + shadcn/ui, Supabase (Postgres, Au
 - [ ] **4.5 ★ Shoot Day view (new screen).** Phone-first `/projects/[id]/today`: call time, location with map link, weather, next scene, who's confirmed/arrived, emergency contacts. Very large type, high contrast, details one tap away. Ika designs this in Claude Design first.
 - [ ] **4.6 Breakdown details.** Scene detail, Props Breakdown, Makeup & Hair Breakdown, built on the document engine and linked to `people`.
 - [ ] **4.7 Home goes live.** Next shoot card, Needs you list and Upcoming Schedule read real data.
+- [ ] **4.8 ★ Gear.** A project's gear list, planning to wrap: Gear tab after Crew & talent, `/projects/[id]/gear` (grouped by department, status in one tap, select several → Mark booked / packed / returned, side panel), Add gear pop-up (search your kit then Nia's catalogue, paste a list with a check before adding, browse). Invited crew can add gear; kit details are the team's. Tables live (G0–G1 done 2026-11-28); design explorations on the canvas (https://claude.ai/artifact/9jiypu2eMqNV5sjDmS75nz) wait for Ika's pick and Figma (G2). Then build G3–G6 one step at a time from `docs/GEAR_SPEC.md`. G6 (no double-booking own kit) needs 4.3's shoot days. Marketplace later reads the same catalogue.
 
 ## Milestone 5 — Copilot
 
