@@ -86,6 +86,7 @@ UB1, PA3–PA5, PA7, PA8.
 | DB | Migrations not run: `20261110000000_explore_open.sql` (only invited people can save Explore titles), `20261123000000_portfolios_own_work.sql` (PA1, PA2), `20261127000000_push_subscriptions.sql` (D6) | ⏸ Ika |
 | PB1 | Profile pictures broken on the login screen and missing in Cast & crew | ✅ 2026-11-28 |
 | PB2 | Continue with Google reused the Google account already signed in | ✅ 2026-11-28 |
+| PB3 | A person's page listed the same title twice (8 titles, 96 people) | ✅ 2026-11-28 |
 
 ## Next up
 

@@ -21,13 +21,25 @@ export type Person = {
 
 type RowMember = CastCrewMember;
 
+// The titles whose credits count, each once. A few titles are both an older press-kit film
+// (`film-the-queens-gambit`) and a full Explore title (`the-queens-gambit`), with credits under
+// both, so their people showed it twice ("Films 2" on Anya Taylor-Joy, 2026-11-28). The full
+// title wins, as it does in search.
+let creditedSlugs: string[] | null = null;
+function credited() {
+  if (creditedSlugs) return creditedSlugs;
+  const all = new Set(filmCreditSlugs().filter((slug) => exploreItem(slug)));
+  creditedSlugs = [...all].filter((slug) => !(slug.startsWith("film-") && all.has(slug.slice(5))));
+  return creditedSlugs;
+}
+
 // Each Explore item's row, by slug: creator films and titles alike.
 let rows: Map<string, RowMember[]> | null = null;
 function allRows() {
   if (rows) return rows;
   rows = new Map();
   for (const film of creatorFilms) rows.set(film.slug, castAndCrew(film));
-  for (const slug of filmCreditSlugs()) if (exploreItem(slug)) rows.set(slug, filmCastAndCrew(slug));
+  for (const slug of credited()) rows.set(slug, filmCastAndCrew(slug));
   return rows;
 }
 
@@ -43,9 +55,8 @@ function allPeople() {
       people.set(m.key, p);
     }
   }
-  for (const slug of filmCreditSlugs()) {
-    const item = exploreItem(slug);
-    if (!item) continue;
+  for (const slug of credited()) {
+    const item = exploreItem(slug)!;
     for (const m of filmCastAndCrew(slug)) {
       const p = people.get(m.key) ?? { key: m.key, name: m.name, handle: null, photo: filmPerson(m.wikidata)?.photo ?? null, source: "wikidata" as const, roles: [], films: [] };
       p.films.push({ slug, title: item.title, role: m.role });
