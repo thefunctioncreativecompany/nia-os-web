@@ -1463,3 +1463,8 @@ onboarding's Import profile and Follow creators describe features removed in the
   their View all. Genre is new there: the ten genres with the most titles (`genreRows` in
   search-data.ts), each pictured by a poster from one of its titles (no two alike) and opening
   Explore filtered to it (`?genre=`). Not in Figma yet.
+- (2026-11-28) Explore's genres (Ika, option 1 of two): Browse by's Genre switch keeps its ten
+  tiles and gets a View all, `/explore/genres`, every genre on Explore (33 today) as tiles, the
+  ones with the most titles first, shaped like Studios. A genre only creator films have (Fashion
+  Film, Branded Content, Editorial, Behind the Scenes) used to be left out because the tile picker
+  took posters only; it now takes one of those films' stills, cropped to the tile. Not in Figma yet.

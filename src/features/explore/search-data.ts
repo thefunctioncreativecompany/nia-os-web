@@ -60,9 +60,11 @@ function genresOf(slug: string): string[] {
 /** A genre on Explore's Browse by row: how many items have it, and a poster from one of them. */
 export type GenreRow = { genre: string; count: number; image: string };
 
-/** The genres with the most items, most first, each pictured by the first poster in Explore all's
- * order that no other genre in the row has taken, so no two tiles share a picture. */
-export function genreRows(max: number): GenreRow[] {
+/** Every genre on Explore (or the `max` with the most items), most first, each pictured by the
+ * first poster in Explore all's order that no other genre has taken, so no two tiles share a
+ * picture. A genre only creator films have (Fashion Film, Branded Content…) has no poster, so it
+ * takes one of their stills, cropped to the tile. */
+export function genreRows(max = Infinity): GenreRow[] {
   const byGenre = new Map<string, ExploreItem[]>();
   for (const item of ITEMS) for (const g of genresOf(item.slug)) byGenre.set(g, [...(byGenre.get(g) ?? []), item]);
   const used = new Set<string>();
@@ -70,7 +72,8 @@ export function genreRows(max: number): GenreRow[] {
     .sort((a, b) => b[1].length - a[1].length || a[0].localeCompare(b[0]))
     .slice(0, max)
     .flatMap(([genre, items]) => {
-      const pick = items.find((i) => i.image && !i.aspect && !used.has(i.slug));
+      const fresh = items.filter((i) => i.image && !used.has(i.slug));
+      const pick = fresh.find((i) => !i.aspect) ?? fresh[0] ?? items.find((i) => i.image);
       if (!pick?.image) return [];
       used.add(pick.slug);
       return [{ genre, count: items.length, image: pick.image }];

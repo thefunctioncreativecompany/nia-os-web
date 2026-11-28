@@ -14,3 +14,12 @@ describe("Explore's genre tiles", () => {
     expect(new Set(rows.map((r) => r.image)).size).toBe(rows.length);
   });
 });
+
+describe("Explore's genres page", () => {
+  it("lists every genre on Explore, creator-only ones included", () => {
+    const all = genreRows();
+    expect(all.length).toBeGreaterThan(10);
+    expect(all.map((r) => r.genre)).toEqual(expect.arrayContaining(["Fashion Film", "Branded Content"]));
+    expect(all.every((r) => r.image)).toBe(true);
+  });
+});

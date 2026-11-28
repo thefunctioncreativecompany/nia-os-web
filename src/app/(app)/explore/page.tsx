@@ -33,5 +33,5 @@ async function Shuffled() {
   // The Top 10 is read without waiting: only its own section waits for it.
   const seed = newSeed();
   // Each visit shows a different ten studios, people and festivals (Ika, 2026-11-19), like the rows.
-  return <ExploreLibrary seed={seed} top={loadTopTen()} recent={pick(recentPool(ROW_MAX), seedFor(seed, "recent"), ROW_MAX)} studios={shuffled(studioRows(), seedFor(seed, "studios"))} people={shuffled(featuredPeople(3), seedFor(seed, "people")).slice(0, ROW_MAX)} festivals={shuffled(festivalRows(), seedFor(seed, "festivals")).slice(0, ROW_MAX)} genres={genreRows(ROW_MAX)} inSeason={seasonOf(new Date().toISOString().slice(0, 10)).inSeason} searchCount={ITEMS.length} />;
+  return <ExploreLibrary seed={seed} top={loadTopTen()} recent={pick(recentPool(ROW_MAX), seedFor(seed, "recent"), ROW_MAX)} studios={shuffled(studioRows(), seedFor(seed, "studios"))} people={shuffled(featuredPeople(3), seedFor(seed, "people")).slice(0, ROW_MAX)} festivals={shuffled(festivalRows(), seedFor(seed, "festivals")).slice(0, ROW_MAX)} genres={genreRows()} inSeason={seasonOf(new Date().toISOString().slice(0, 10)).inSeason} searchCount={ITEMS.length} />;
 }

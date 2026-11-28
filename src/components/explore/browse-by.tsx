@@ -20,8 +20,8 @@ import { festivalHref } from "./festival-all";
 // Browse by (2026-11-28, Ika): By studio, By cast & crew and By festival, three rows that sat
 // between Top 10 and the categories, become one row with a switch (Studio · People · Festival ·
 // Genre), below the categories. Genre is new: the ten genres with the most titles, each opening
-// Explore filtered to it (`?genre=`). A kind with nothing in it isn't offered. Studio and People
-// keep their View all pages.
+// Explore filtered to it (`?genre=`). A kind with nothing in it isn't offered. Studio, People and
+// Genre have View all pages (every genre: /explore/genres, 2026-11-28).
 
 type Kind = "studio" | "people" | "festival" | "genre";
 const LABELS: Record<Kind, string> = { studio: "Studio", people: "People", festival: "Festival", genre: "Genre" };
@@ -35,7 +35,8 @@ export function BrowseBy({ studios, people, festivals, genres }: { studios: Stud
   const id = useId();
   if (!kinds.length) return null;
 
-  const viewAll = kind === "studio" && studios.length > ROW_MAX ? "/explore/studios" : kind === "people" ? "/explore/people" : null;
+  const viewAll =
+    kind === "studio" && studios.length > ROW_MAX ? "/explore/studios" : kind === "people" ? "/explore/people" : kind === "genre" && genres.length > ROW_MAX ? GENRES_HREF : null;
 
   return (
     <section aria-labelledby={`${id}-title`} className="mt-12">
@@ -99,7 +100,7 @@ export function BrowseBy({ studios, people, festivals, genres }: { studios: Stud
         )}
         {kind === "genre" && (
           <ScrollRow label="Genres">
-            {genres.map((g) => (
+            {genres.slice(0, ROW_MAX).map((g) => (
               <li key={g.genre} className={cn("w-28 flex-none snap-start sm:w-32", TEN_ACROSS)}>
                 <GenreCard row={g} />
               </li>
@@ -111,9 +112,12 @@ export function BrowseBy({ studios, people, festivals, genres }: { studios: Stud
   );
 }
 
+/** Every genre on Explore (Browse by's Genre View all). */
+export const GENRES_HREF = "/explore/genres";
+
 /** A genre: a poster from one of its titles, its name and how many titles it has. Opens Explore
  * filtered to it. */
-function GenreCard({ row: g }: { row: GenreRow }) {
+export function GenreCard({ row: g }: { row: GenreRow }) {
   const name = sentenceCase(g.genre);
   return (
     <Link
