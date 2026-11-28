@@ -1453,3 +1453,13 @@ onboarding's Import profile and Follow creators describe features removed in the
   documents download as PDF and Word, where "@ama.o" reads as written. The @ list in a document's
   text boxes offers only people with a username. Meeting notes use the same codes as comments.
   Notifications can carry their own page (`link`), so a mention opens its meeting or document.
+- (2026-11-28) Explore's layout (Ika, after a UX review): the page is titled Explore; the title
+  used to be an "Explore all ›" link that read as a heading, so Explore all is now a grey `ViewAll`
+  button beside it, opening the view last used (canvas or timeline, as the round corner button
+  does). Order: Best of 2026, Top 10, Recently added, then the categories (the content people
+  came for), then Browse by. By studio, By cast & crew and By festival (three rows) became one
+  Browse by row with a switch, Studio · People · Festival · Genre, in the look of Explore all's
+  Canvas / Timeline switch; a kind with nothing in it isn't offered, and Studio and People keep
+  their View all. Genre is new there: the ten genres with the most titles (`genreRows` in
+  search-data.ts), each pictured by a poster from one of its titles (no two alike) and opening
+  Explore filtered to it (`?genre=`). Not in Figma yet.

@@ -57,6 +57,26 @@ function genresOf(slug: string): string[] {
   return own.filter((g) => IS_GENRE.has(g));
 }
 
+/** A genre on Explore's Browse by row: how many items have it, and a poster from one of them. */
+export type GenreRow = { genre: string; count: number; image: string };
+
+/** The genres with the most items, most first, each pictured by the first poster in Explore all's
+ * order that no other genre in the row has taken, so no two tiles share a picture. */
+export function genreRows(max: number): GenreRow[] {
+  const byGenre = new Map<string, ExploreItem[]>();
+  for (const item of ITEMS) for (const g of genresOf(item.slug)) byGenre.set(g, [...(byGenre.get(g) ?? []), item]);
+  const used = new Set<string>();
+  return [...byGenre]
+    .sort((a, b) => b[1].length - a[1].length || a[0].localeCompare(b[0]))
+    .slice(0, max)
+    .flatMap(([genre, items]) => {
+      const pick = items.find((i) => i.image && !i.aspect && !used.has(i.slug));
+      if (!pick?.image) return [];
+      used.add(pick.slug);
+      return [{ genre, count: items.length, image: pick.image }];
+    });
+}
+
 /** A group's tags that some of these items carry, most used first, with how many. */
 export function groupChoices(docs: SearchDoc[], group: FilterGroup): { id: string; label: string; count: number }[] {
   const counts = new Map<string, number>();
