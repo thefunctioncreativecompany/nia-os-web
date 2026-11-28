@@ -5,13 +5,13 @@ import { projectMeta, type Project } from "@/lib/projects";
 import { Card } from "@/components/arc/card/card";
 import { Button } from "@/components/ui/button";
 import { sentenceCase } from "@/lib/sentence-case";
-import { plainText } from "@/lib/rich-text";
 
 export type LinkShared = { id: string; title: string; description: string; coverUrl: string | null; productionType: string | null; stage: string; token: string; ownerName: string };
 
 // "Shared with you" (Fix 8, Ika's C1): projects other people invited this person to, as uiarc
 // cards. "View" opens the full project; what they can do there follows their role. Projects
 // opened through a view-only link (audit #11) follow, marked "Via link", and open that link.
+// No description on these cards (Ika, 2026-11-28): a long one stretched the card and the whole row.
 export function SharedProjects({ projects, linked = [], now }: { projects: Project[]; linked?: LinkShared[]; now: number }) {
   return (
     <section aria-labelledby="shared-with-you" className="mt-6 flex flex-col gap-4">
@@ -21,7 +21,6 @@ export function SharedProjects({ projects, linked = [], now }: { projects: Proje
           <Card
             key={p.id}
             title={p.title || "Untitled project"}
-            description={plainText(p.description) || undefined}
             media={
               <div className="relative aspect-[19/10] w-full bg-muted">
                 {p.coverUrl && <Image src={p.coverUrl} alt="" fill sizes="(min-width: 768px) 33vw, 100vw" className="object-cover" />}
@@ -40,7 +39,6 @@ export function SharedProjects({ projects, linked = [], now }: { projects: Proje
           <Card
             key={`link-${p.id}`}
             title={p.title || "Untitled project"}
-            description={plainText(p.description) || undefined}
             media={
               <div className="relative aspect-[19/10] w-full bg-muted">
                 {p.coverUrl && <Image src={p.coverUrl} alt="" fill sizes="(min-width: 768px) 33vw, 100vw" className="object-cover" />}
