@@ -802,6 +802,7 @@ onboarding's Import profile and Follow creators describe features removed in the
   12 Needs you, 11 phase, 10 Space cards, 9 switcher, 23 setup checklist, 17 shots, 20 references
   grid, 21 versions, 22 search actions; 14, 15, 16, 18 and 19 wait for shoot days, locations and
   budget data (Milestone 4).
+- (2026-11-29) Free plan: a project can be shared with up to 7 people (was 3; Ika). Only `FREE_LIMITS.collaboratorsPerProject` changed; the Plans page, the upgrade prompt and the share dialog follow it.
 - (2026-11-11) Free plan: a project can be shared with up to 3 people (was 1; Ika). `FREE_LIMITS.collaboratorsPerProject`; the Plans page, the upgrade prompt and the share dialog follow it. Enforced in the app on the live site only, as before (no database rule for this limit).
 - (2026-11-11) Share link permissions (Ika: "enable permissions on shared links (view, request to
   edit)"). With the link on, the owner picks what people with it can do: View, or View and ask to
