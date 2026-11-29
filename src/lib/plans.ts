@@ -117,8 +117,8 @@ export const FREE_LIMITS = {
   // No project cap on Free (was 5; Ika, 2026-11-20). Set a number to bring a cap back.
   projects: Infinity,
   documentsPerProject: 5,
-  // Raised from 1 to 3 (Ika, 2026-11-11).
-  collaboratorsPerProject: 3,
+  // Raised from 1 to 3 (Ika, 2026-11-11), then to 7 (Ika, 2026-11-29).
+  collaboratorsPerProject: 7,
   uploadMb: 25,
 } as const;
 
