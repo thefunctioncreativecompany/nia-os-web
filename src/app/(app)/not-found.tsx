@@ -1,10 +1,22 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 
-import { NotFoundView } from "@/components/nia/not-found-view";
+import { Button } from "@/components/ui/button";
+import { PlainScreen, plainActionClass } from "@/components/nia/plain-screen";
 
 export const metadata: Metadata = { title: "Not found · Nia OS" };
 
-// Inside the app, so the navbar stays and there's a way back.
+// Inside the app, so the navbar stays: a wrong link, or a project or document that was deleted
+// or isn't shared with you.
 export default function NotFound() {
-  return <NotFoundView />;
+  return (
+    <PlainScreen
+      message="This page couldn’t be found."
+      action={
+        <Button asChild variant="link" size="sm" className={plainActionClass}>
+          <Link href="/home">Go to Home</Link>
+        </Button>
+      }
+    />
+  );
 }

@@ -1297,3 +1297,12 @@ onboarding's Import profile and Follow creators describe features removed in the
   It draws from the week up to the latest added day, not today, so it's never empty in a quiet
   week (`src/features/explore/recent.ts`). Replaces the parked mosaic (2026-11-08, "not working
   great"); the `/explore/recent` redirect is gone.
+- (2026-11-29) Plain screens (Ika: "keep it as simple as this Vercel screen"). One centred line
+  and one quiet grey link (`PlainScreen`, `src/components/nia/plain-screen.tsx`) for: not found
+  ("This page couldn't be found.", replaces `NotFoundView`), a page that crashed ("Something went
+  wrong.", Try again, with the reference that matches Vercel's log; the error also goes to
+  PostHog error tracking beside the replay), and the last-resort `global-error`. Phones get a
+  one-time "Nia OS works best on a computer for now" with Continue anyway (`PhoneNotice`, in the
+  (app) layout only, so log in, share links and onboarding never show it; hidden from tablet
+  width up; remembered per phone, applied before the page draws so it never flashes). Failed
+  saves and sends stay as short toasts on the page, so no work is lost.

@@ -8,6 +8,7 @@ import { ExploreAllButton } from "@/components/nia/explore-all-button";
 import { NavTrail } from "@/components/nia/back-link";
 import { MotionProvider } from "@/components/nia/motion-provider";
 import { NavDock, NavScrollMarker, Navbar } from "@/components/nia/navbar";
+import { PhoneNotice } from "@/components/nia/phone-notice";
 import { UserMenu, UserMenuSkeleton } from "@/components/nia/user-menu";
 import { UpgradeDialog } from "@/components/nia/upgrade-dialog";
 import { TooltipProvider } from "@/components/ui/tooltip";
@@ -48,6 +49,8 @@ export default function AppLayout({ children }: LayoutProps<"/">) {
           <Suspense fallback={null}>
             <ExploreAllButton />
           </Suspense>
+          {/* Phones only, once: Nia works best on a computer for now. Last, so it sits on top. */}
+          <PhoneNotice />
         </div>
       </TooltipProvider>
     </MotionProvider>
