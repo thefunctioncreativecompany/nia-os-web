@@ -3,6 +3,7 @@ import { geist, geistMono, instrumentSerif } from "@/lib/fonts";
 import { Toaster } from "@/components/ui/sonner";
 import { Analytics } from "@/components/analytics";
 import { THEME_SCRIPT } from "@/lib/theme";
+import { PHONE_NOTICE_SCRIPT } from "@/lib/phone-notice";
 import "./globals.css";
 
 // The live site, so link-preview images get full addresses (same as Supabase's Site URL).
@@ -28,7 +29,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       suppressHydrationWarning
     >
       <head>
-        <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
+        <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT + PHONE_NOTICE_SCRIPT }} />
       </head>
       <body className="min-h-full flex flex-col">
         {children}
