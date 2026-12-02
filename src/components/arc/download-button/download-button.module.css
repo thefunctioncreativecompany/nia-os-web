@@ -1,0 +1,21 @@
+/* The download button's own pieces; the pill, halves and menu come from ../split-button.
+   While a file is made the whole pill is the progress bar, filled in Nia Blue. */
+.wrap { display: flex; justify-content: center; }
+.group { flex: none; }
+/* Halves clip their own content, so the focus ring (a box shadow) is never cut off. */
+.primary { overflow: hidden; }
+.primary[aria-busy="true"], .primary[data-done] { cursor: default; }
+.triggerSlot { display: flex; flex: none; overflow: hidden; border-radius: 0 var(--radius-control) var(--radius-control) 0; }
+
+.content { display: flex; align-items: center; justify-content: center; gap: var(--space-2); white-space: nowrap; }
+.icon { width: 16px; height: 16px; flex: none; overflow: hidden; }
+.label { display: inline-flex; align-items: center; gap: var(--space-1); }
+/* A fixed slot, so the label never shifts as the number grows. */
+.percent { display: inline-block; width: 4ch; text-align: left; font-variant-numeric: tabular-nums; }
+
+.fill { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; overflow: hidden; padding: 0 var(--space-4) 0 var(--space-5); border-radius: var(--radius-control); background: var(--nia-blue); color: var(--nia-blue-foreground); pointer-events: none; }
+.stripes { position: absolute; top: 0; bottom: 0; left: -16px; right: -16px; background-image: repeating-linear-gradient(-45deg, transparent 0 6px, color-mix(in oklab, currentColor 14%, transparent) 6px 8px); }
+.edgeTrack { position: absolute; inset: 0; }
+.edge { position: absolute; top: 0; bottom: 0; right: 0; width: 40px; background: linear-gradient(to right, transparent, color-mix(in oklab, var(--nia-blue-foreground) 30%, transparent)); }
+.fillContent { position: relative; }
+.check { position: absolute; top: 50%; left: 50%; width: 20px; height: 20px; margin: -10px 0 0 -10px; }

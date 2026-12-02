@@ -78,7 +78,7 @@ function useGlyphs(text: string) {
   return glyphs;
 }
 
-function MorphText({ text, reduced }: { text: string; reduced: boolean }) {
+export function MorphText({ text, reduced }: { text: string; reduced: boolean }) {
   const glyphs = useGlyphs(text);
   return <span className={styles.glyphs}>
     <AnimatePresence mode="popLayout" initial={false}>

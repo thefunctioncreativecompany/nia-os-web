@@ -1,9 +1,11 @@
 "use client";
 
-import { useEffect } from "react";
+import { startTransition, useEffect } from "react";
 
-import { Button } from "@/components/ui/button";
-import { PlainScreen, plainActionClass } from "@/components/nia/plain-screen";
+import { RefreshButton } from "@/components/arc/refresh-button/refresh-button";
+import { PlainScreen } from "@/components/nia/plain-screen";
+
+export const RETRY_LABELS = { refresh: "Try again", refreshing: "Trying again" };
 
 // A page that crashed while loading (Ika, 2026-11-29): one line, Try again, and the reference
 // that matches Vercel's server log. The error goes to PostHog's error tracking too, so it sits
@@ -22,9 +24,17 @@ export function CrashScreen({ error, retry }: { error: unknown; retry: () => voi
       message="Something went wrong."
       reference={reference || undefined}
       action={
-        <Button type="button" variant="link" size="sm" className={plainActionClass} onClick={() => retry()}>
-          Try again
-        </Button>
+        // The arrows spin a moment first, so the retry reads as one even when the page comes
+        // straight back (the screen then goes) or fails again (it settles back to Try again).
+        <RefreshButton
+          look="quiet"
+          confirm={false}
+          labels={RETRY_LABELS}
+          onRefresh={async () => {
+            await new Promise((resolve) => setTimeout(resolve, 500));
+            startTransition(() => retry());
+          }}
+        />
       }
     />
   );
