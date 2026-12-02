@@ -2,7 +2,8 @@ import { Suspense } from "react";
 
 import { getCurrentUser } from "@/lib/auth";
 import { hasExploreAccess } from "@/lib/explore-access";
-import { ExploreAccessFlag } from "@/features/navbar/explore-flag";
+import { ExploreAccessFlag, PrAccessFlag } from "@/features/navbar/access-flags";
+import { hasPrDirectory } from "@/features/pr/data";
 import { Feedback } from "@/components/nia/feedback";
 import { ExploreAllButton } from "@/components/nia/explore-all-button";
 import { NavTrail } from "@/components/nia/back-link";
@@ -61,12 +62,14 @@ export default function AppLayout({ children }: LayoutProps<"/">) {
 }
 
 async function NavbarUser() {
-  // Explore access rides along for the search hint's ideas (N4): read together, streamed in.
-  const [user, explore] = await Promise.all([getCurrentUser(), hasExploreAccess()]);
+  // Explore access rides along for the search hint's ideas (N4), and PR access for the PR tab:
+  // read together, streamed in.
+  const [user, explore, pr] = await Promise.all([getCurrentUser(), hasExploreAccess(), hasPrDirectory().catch(() => false)]);
   return (
     <>
       <UserMenu user={user} />
       <ExploreAccessFlag value={explore} />
+      <PrAccessFlag value={pr} />
     </>
   );
 }

@@ -7,7 +7,7 @@ import { Search } from "lucide-react";
 
 import { cn } from "@/lib/utils";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
-import { useExploreAccess } from "@/features/navbar/explore-flag";
+import { useExploreAccess } from "@/features/navbar/access-flags";
 import { pickIdea, sectionOf } from "@/features/navbar/try-ideas";
 import { recentSearches } from "@/lib/search";
 

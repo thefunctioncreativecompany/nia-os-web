@@ -4,7 +4,7 @@ import { Suspense, useEffect, useLayoutEffect, useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { useRouter, useSelectedLayoutSegment } from "next/navigation";
-import { FileText, Folder, House, Inbox, LoaderPinwheel, Plus, type LucideIcon } from "lucide-react";
+import { FileText, Folder, House, Inbox, LoaderPinwheel, Megaphone, Plus, type LucideIcon } from "lucide-react";
 import { useReducedMotion } from "framer-motion";
 
 import { cn } from "@/lib/utils";
@@ -12,6 +12,7 @@ import { playSound } from "@/lib/sounds";
 import { Button } from "@/components/ui/button";
 import { NewProjectMenu } from "@/components/projects/new-project-menu";
 import { NavSearch } from "@/components/nia/nav-search";
+import { usePrAccess } from "@/features/navbar/access-flags";
 import { MagnifyingDock } from "@/components/nia/magnifying-dock";
 import {
   Tooltip,
@@ -28,6 +29,10 @@ type Tab = {
   href: string | null;
   // Top-level sections (the first part of the address) that show this tab as active.
   match: string[];
+  // Shown only to people with the PR directory (Talia's licence holder and those she lets in),
+  // and on desktop only for now (Ika, 2026-12-02); the Production · PR switcher replaces it once
+  // designed (NiaPR plan, section 2).
+  prOnly?: boolean;
 };
 
 const tabs: Tab[] = [
@@ -35,8 +40,11 @@ const tabs: Tab[] = [
   { label: "Projects", icon: "/app/folder.svg", glyph: Folder, href: "/projects", match: ["projects"] },
   { label: "Templates", icon: "/app/file-text.svg", glyph: FileText, href: "/templates", match: ["templates"] },
   { label: "Explore", icon: "/app/explore.svg", glyph: LoaderPinwheel, href: "/explore", match: ["explore"] },
+  { label: "PR", icon: "/app/pr.svg", glyph: Megaphone, href: "/pr/media", match: ["pr"], prOnly: true },
   { label: "Inbox", icon: "/app/inbox.svg", glyph: Inbox, href: null, match: [] },
 ];
+// The phone and tablet dock leaves PR out for now.
+const docked = tabs.filter((tab) => !tab.prOnly);
 
 // Top bar on every signed-in page (Figma "Navbar"). `user` is the avatar menu, passed in from the
 // server so it can stream in. Desktop (Ika, 2026-11-08; NAVBAR_SPEC.md, the frosted bar): a 4rem
@@ -120,14 +128,14 @@ function CurrentDock() {
 
 function Dock({ segment }: { segment: string | null }) {
   const router = useRouter();
-  const active = tabs.find((tab) => segment !== null && tab.match.includes(segment));
+  const active = docked.find((tab) => segment !== null && tab.match.includes(segment));
   return (
     <div data-surface="glass" className="fixed inset-x-0 bottom-[calc(env(safe-area-inset-bottom)+1rem)] z-40 flex justify-center px-4 lg:hidden print:hidden">
       <MagnifyingDock
-        items={tabs.map((tab) => ({ key: tab.label, label: tab.label, Icon: tab.glyph, disabled: !tab.href }))}
+        items={docked.map((tab) => ({ key: tab.label, label: tab.label, Icon: tab.glyph, disabled: !tab.href }))}
         active={active?.label ?? null}
         onSelect={(key) => {
-          const href = tabs.find((tab) => tab.label === key)?.href;
+          const href = docked.find((tab) => tab.label === key)?.href;
           if (!href) return;
           playSound("navigate");
           router.push(href);
@@ -147,6 +155,8 @@ function NavTabs({ segment }: { segment: string | null }) {
   const reduce = useReducedMotion();
   const nav = useRef<HTMLElement>(null);
   const highlight = useRef<HTMLSpanElement>(null);
+  const pr = usePrAccess();
+  const shown = tabs.filter((tab) => !tab.prOnly || pr);
   const isActive = (tab: Tab) => segment !== null && tab.match.includes(segment);
   const pill = "relative flex h-9 shrink-0 items-center gap-1.5 rounded-full px-2.5 text-small font-medium whitespace-nowrap outline-none focus-visible:ring-3 focus-visible:ring-ring/50";
 
@@ -177,7 +187,7 @@ function NavTabs({ segment }: { segment: string | null }) {
     const onResize = () => place(false);
     window.addEventListener("resize", onResize);
     return () => window.removeEventListener("resize", onResize);
-  }, [segment, reduce]);
+  }, [segment, reduce, pr]); // pr: the PR tab streams in after the page and moves the tabs after it
 
   return (
     <nav ref={nav} aria-label="Main" className="relative isolate flex items-center gap-0.5 max-lg:hidden">
@@ -186,7 +196,7 @@ function NavTabs({ segment }: { segment: string | null }) {
         aria-hidden
         className="absolute inset-y-0 left-0 -z-10 rounded-full bg-nia-blue/15 opacity-0 transition-[transform,width] duration-base ease-out"
       />
-      {tabs.map((tab) => {
+      {shown.map((tab) => {
         const icon = <Image src={tab.icon} alt="" width={16} height={16} className="size-4 shrink-0" />;
         const active = isActive(tab);
 

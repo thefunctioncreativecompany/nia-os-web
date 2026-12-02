@@ -3,7 +3,7 @@
 import { useDeferredValue, useEffect, useId, useMemo, useRef, useState } from "react";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
-import { Clapperboard, Compass, FileAudio, FileImage, FileText, FileVideo, Hash, History, LayoutTemplate, Lightbulb, Search, X, type LucideIcon } from "lucide-react";
+import { Clapperboard, Compass, FileAudio, FileImage, FileText, FileVideo, Hash, History, LayoutTemplate, Lightbulb, Megaphone, Search, X, type LucideIcon } from "lucide-react";
 
 import { cn } from "@/lib/utils";
 import { completions, correctQuery, matchesAll, norm, recentSearches, rememberSearch, vocabularyOf, wordsOf } from "@/lib/search";
@@ -28,7 +28,7 @@ import { ICPS, WORKFLOWS } from "@/features/workflows/workflows";
 import { servedSized } from "@/lib/served-sized";
 import { plainText } from "@/lib/rich-text";
 
-type Kind = "project" | "document" | "file" | "template" | "explore";
+type Kind = "project" | "document" | "file" | "template" | "explore" | "pr";
 type Filter = "all" | Kind;
 
 type Result = {
@@ -63,6 +63,13 @@ const GROUPS: { kind: Kind; label: string; Icon: LucideIcon }[] = [
   { kind: "file", label: "Files", Icon: FileImage },
   { kind: "template", label: "Templates", Icon: LayoutTemplate },
   { kind: "explore", label: "Explore", Icon: Compass },
+  { kind: "pr", label: "PR", Icon: Megaphone },
+];
+// PR's pages, for people with the PR directory (the navbar's PR tab shows for them too).
+const PR_PAGES: Result[] = [
+  { key: "pr:media", kind: "pr", title: "Media", meta: "PR · Contacts and organizations", words: "pr press journalists outlets editors desks contacts organizations", href: "/pr/media" },
+  { key: "pr:events", kind: "pr", title: "Events", meta: "PR · Intelligence", words: "pr press events calendar festivals awards deadlines", href: "/pr/intelligence/events" },
+  { key: "pr:leads", kind: "pr", title: "Story leads", meta: "PR · Intelligence", words: "pr press stories leads releases trailers interviews", href: "/pr/intelligence/leads" },
 ];
 const FILE_ICONS = { image: FileImage, document: FileText, audio: FileAudio, video: FileVideo } as const;
 const TAGS: Record<string, string> = { reference: "Reference", raw: "Raw file", wip: "Work in progress", final: "Final asset", brief: "Brief" };
@@ -93,12 +100,13 @@ let cache: Loaded | null = null;
 async function load(): Promise<Result[]> {
   if (cache && Date.now() - cache.at < FRESH_MS) return cache.results;
   const supabase = createClient();
-  const [projects, documents, files, templates, explore, meetings] = await Promise.all([
+  const [projects, documents, files, templates, explore, pr, meetings] = await Promise.all([
     supabase.from("projects").select("id, title, production_type, stage, director, genres, description, cover_url, updated_at, client, crew").is("deleted_at", null).order("updated_at", { ascending: false }).limit(300),
     supabase.from("documents").select("id, template_code, title, status, updated_at, project:projects(id, title)").is("deleted_at", null).order("updated_at", { ascending: false }).limit(300),
     supabase.from("project_files").select("id, name, kind, tag, size, path, thumb_path, created_at, project:projects(id, title), folder:project_reference_folders(name)").is("deleted_at", null).order("created_at", { ascending: false }).limit(300),
     loadTemplateIndex().catch(() => []),
     exploreAccess(supabase).catch(() => false),
+    supabase.rpc("pr_has_directory").then(({ data }) => data === true, () => false),
     // Meetings (docs/MEETINGS_SPEC.md): only the editors of a project get any; none before the migration.
     supabase.from("meetings").select("id, title, held_on, source_app, attendees, created_at, project:projects(id, title)").is("deleted_at", null).order("created_at", { ascending: false }).limit(300),
   ]);
@@ -229,6 +237,7 @@ async function load(): Promise<Result[]> {
       explore: { image: f.cover },
     })),
     // Explore's cast & crew come from the name lookup as people type (personResults), all of them.
+    ...(pr ? PR_PAGES : []),
   ];
   cache = { at: Date.now(), results };
   return results;
@@ -329,7 +338,7 @@ export function GlobalSearch({ open, onOpenChange, idea = null }: { open: boolea
   const typed = wordsOf(deferred);
   const { groups, counts, words, corrected } = useMemo(() => {
     const find = (words: string[]) => {
-      const counts: Record<Kind, number> = { project: 0, document: 0, file: 0, template: 0, explore: 0 };
+      const counts: Record<Kind, number> = { project: 0, document: 0, file: 0, template: 0, explore: 0, pr: 0 };
       const byKind = new Map<Kind, { r: Result; s: number }[]>();
       // The people found by name, and when the search is one person's name, their titles with them.
       const people = names && words.length ? personResults(names) : [];
@@ -367,6 +376,7 @@ export function GlobalSearch({ open, onOpenChange, idea = null }: { open: boolea
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [results, deferred, filter, tag, exact, vocab, names]);
   const hasExplore = (results ?? []).some((r) => r.kind === "explore");
+  const hasPr = (results ?? []).some((r) => r.kind === "pr");
   const tagIdOf = (label: string) => ALL_TAGS.find((id) => tagLabel(id) === label) ?? null;
 
   // Suggested searches: recent and popular ones while nothing is typed; then completions of what's
@@ -464,7 +474,7 @@ export function GlobalSearch({ open, onOpenChange, idea = null }: { open: boolea
             <FilterChip on={filter === "all"} onClick={() => (setFilter("all"), setActiveKey(null))}>
               All
             </FilterChip>
-            {GROUPS.filter((g) => g.kind !== "explore" || hasExplore).map((g) => (
+            {GROUPS.filter((g) => (g.kind !== "explore" || hasExplore) && (g.kind !== "pr" || hasPr)).map((g) => (
               <FilterChip key={g.kind} on={filter === g.kind} count={results ? counts[g.kind] : undefined} onClick={() => (setFilter(g.kind), setActiveKey(null))}>
                 {g.label}
               </FilterChip>
@@ -618,7 +628,7 @@ function Preview({ result: r, now, onOpen }: { result: Result; now: number; onOp
   const picture = useFilePicture(r.file);
   const code = r.document?.code ?? r.template?.code ?? null;
   const miniature = useMiniature(code);
-  const label = { project: "Open project", document: r.meeting ? "Open meeting" : "Open document", file: "Open in project", template: r.workflow ? "Start workflow" : r.template?.ready ? "Use template" : "Preview template", explore: "Open" }[r.kind];
+  const label = { project: "Open project", document: r.meeting ? "Open meeting" : "Open document", file: "Open in project", template: r.workflow ? "Start workflow" : r.template?.ready ? "Use template" : "Preview template", explore: "Open", pr: "Open" }[r.kind];
 
   return (
     <div className="flex flex-col gap-5">
@@ -629,6 +639,10 @@ function Preview({ result: r, now, onOpen }: { result: Result; now: number; onOp
       ) : r.explore ? (
         <div className="relative mx-auto w-1/2 overflow-hidden rounded-xl bg-muted" style={{ aspectRatio: r.explore.aspect ?? 268 / 373 }}>
           {r.explore.image && <Image src={r.explore.image} unoptimized={servedSized(r.explore.image)} alt="" fill sizes="16rem" className="object-cover" />}
+        </div>
+      ) : r.kind === "pr" ? (
+        <div className="flex aspect-[4/3] w-full items-center justify-center rounded-xl border border-border bg-secondary/60">
+          <Megaphone aria-hidden className="size-10 text-muted-foreground" />
         </div>
       ) : r.file ? (
         <div className="relative flex aspect-[4/3] w-full items-center justify-center overflow-hidden rounded-xl bg-card">
