@@ -1,0 +1,5536 @@
+{
+ "$comment": "Written by scripts/build-pr-explore-organizations.mjs from Explore's data. Don't edit by hand: fix the rules in the script and run it again.",
+ "built": "2026-11-29",
+ "organizations": [
+  {
+   "slug": "variety",
+   "name": "Variety",
+   "kind": "outlet",
+   "domain": "variety.com",
+   "website": "https://variety.com",
+   "parent": null,
+   "onExplore": "On Explore: 116 reviews, 55 articles, 2 press-tour videos across 141 titles.",
+   "weight": 460
+  },
+  {
+   "slug": "rogerebert-com",
+   "name": "rogerebert.com",
+   "kind": "outlet",
+   "domain": "rogerebert.com",
+   "website": "https://rogerebert.com",
+   "parent": null,
+   "onExplore": "On Explore: 69 reviews, 12 articles across 71 titles.",
+   "weight": 231
+  },
+  {
+   "slug": "the-hollywood-reporter",
+   "name": "The Hollywood Reporter",
+   "kind": "outlet",
+   "domain": "hollywoodreporter.com",
+   "website": "https://hollywoodreporter.com",
+   "parent": null,
+   "onExplore": "On Explore: 60 reviews, 17 articles, 6 press-tour videos across 70 titles.",
+   "weight": 220
+  },
+  {
+   "slug": "the-new-york-times",
+   "name": "The New York Times",
+   "kind": "outlet",
+   "domain": "nytimes.com",
+   "website": "https://nytimes.com",
+   "parent": null,
+   "onExplore": "On Explore: 63 reviews, 8 articles, 1 press-tour video across 68 titles.",
+   "weight": 206
+  },
+  {
+   "slug": "deadline",
+   "name": "Deadline",
+   "kind": "outlet",
+   "domain": "deadline.com",
+   "website": "https://deadline.com",
+   "parent": null,
+   "onExplore": "On Explore: 9 reviews, 52 articles, 2 press-tour videos across 50 titles.",
+   "weight": 133
+  },
+  {
+   "slug": "indiewire",
+   "name": "IndieWire",
+   "kind": "outlet",
+   "domain": "indiewire.com",
+   "website": "https://indiewire.com",
+   "parent": null,
+   "onExplore": "On Explore: 37 reviews, 3 articles, 5 press-tour videos across 33 titles.",
+   "weight": 122
+  },
+  {
+   "slug": "empire",
+   "name": "Empire",
+   "kind": "outlet",
+   "domain": "empireonline.com",
+   "website": "https://empireonline.com",
+   "parent": null,
+   "onExplore": "On Explore: 37 reviews, 2 articles across 35 titles.",
+   "weight": 115
+  },
+  {
+   "slug": "the-guardian",
+   "name": "The Guardian",
+   "kind": "outlet",
+   "domain": "theguardian.com",
+   "website": "https://theguardian.com",
+   "parent": null,
+   "onExplore": "On Explore: 34 reviews, 5 articles across 39 titles.",
+   "weight": 112
+  },
+  {
+   "slug": "slant-magazine",
+   "name": "Slant Magazine",
+   "kind": "outlet",
+   "domain": "slantmagazine.com",
+   "website": "https://slantmagazine.com",
+   "parent": null,
+   "onExplore": "On Explore: 31 reviews, 1 article across 31 titles.",
+   "weight": 95
+  },
+  {
+   "slug": "the-a-v-club",
+   "name": "The A.V. Club",
+   "kind": "outlet",
+   "domain": "avclub.com",
+   "website": "https://avclub.com",
+   "parent": null,
+   "onExplore": "On Explore: 31 reviews, 1 article across 26 titles.",
+   "weight": 95
+  },
+  {
+   "slug": "thewrap",
+   "name": "TheWrap",
+   "kind": "outlet",
+   "domain": "thewrap.com",
+   "website": "https://thewrap.com",
+   "parent": null,
+   "onExplore": "On Explore: 29 reviews, 4 articles across 33 titles.",
+   "weight": 95
+  },
+  {
+   "slug": "screen-daily",
+   "name": "Screen Daily",
+   "kind": "outlet",
+   "domain": "screendaily.com",
+   "website": "https://screendaily.com",
+   "parent": null,
+   "onExplore": "On Explore: 23 reviews, 3 articles across 24 titles.",
+   "weight": 75
+  },
+  {
+   "slug": "los-angeles-times",
+   "name": "Los Angeles Times",
+   "kind": "outlet",
+   "domain": "latimes.com",
+   "website": "https://latimes.com",
+   "parent": null,
+   "onExplore": "On Explore: 15 reviews, 11 articles across 23 titles.",
+   "weight": 67
+  },
+  {
+   "slug": "iol",
+   "name": "IOL",
+   "kind": "outlet",
+   "domain": "iol.co.za",
+   "website": "https://iol.co.za",
+   "parent": null,
+   "onExplore": "On Explore: 16 reviews, 4 articles across 19 titles.",
+   "weight": 56
+  },
+  {
+   "slug": "bfi",
+   "name": "BFI",
+   "kind": "outlet",
+   "domain": "bfi.org.uk",
+   "website": "https://bfi.org.uk",
+   "parent": null,
+   "onExplore": "On Explore: 3 reviews, 20 articles, 6 press-tour videos across 27 titles.",
+   "weight": 55
+  },
+  {
+   "slug": "news24",
+   "name": "News24",
+   "kind": "outlet",
+   "domain": "news24.com",
+   "website": "https://news24.com",
+   "parent": null,
+   "onExplore": "On Explore: 16 reviews, 2 articles across 16 titles.",
+   "weight": 52
+  },
+  {
+   "slug": "rotten-tomatoes",
+   "name": "Rotten Tomatoes",
+   "kind": "outlet",
+   "domain": "rottentomatoes.com",
+   "website": "https://rottentomatoes.com",
+   "parent": null,
+   "onExplore": "On Explore: 51 press-tour videos across 37 titles.",
+   "weight": 51
+  },
+  {
+   "slug": "warner-bros",
+   "name": "Warner Bros.",
+   "kind": "studio",
+   "domain": "warnerbros.com",
+   "website": "https://warnerbros.com",
+   "parent": null,
+   "onExplore": "On Explore: 46 press-tour videos across 34 titles.",
+   "weight": 46
+  },
+  {
+   "slug": "collider",
+   "name": "Collider",
+   "kind": "outlet",
+   "domain": "collider.com",
+   "website": "https://collider.com",
+   "parent": null,
+   "onExplore": "On Explore: 7 reviews, 3 articles, 17 press-tour videos across 21 titles.",
+   "weight": 44
+  },
+  {
+   "slug": "entertainment-weekly",
+   "name": "Entertainment Weekly",
+   "kind": "outlet",
+   "domain": "ew.com",
+   "website": "https://ew.com",
+   "parent": null,
+   "onExplore": "On Explore: 9 reviews, 6 articles, 4 press-tour videos across 14 titles.",
+   "weight": 43
+  },
+  {
+   "slug": "chicago-sun-times",
+   "name": "Chicago Sun-Times",
+   "kind": "outlet",
+   "domain": "rogerebert.com",
+   "website": "https://rogerebert.com",
+   "parent": null,
+   "onExplore": "On Explore: 12 reviews across 12 titles.",
+   "weight": 36
+  },
+  {
+   "slug": "the-washington-post",
+   "name": "The Washington Post",
+   "kind": "outlet",
+   "domain": "washingtonpost.com",
+   "website": "https://washingtonpost.com",
+   "parent": null,
+   "onExplore": "On Explore: 9 reviews, 2 articles across 10 titles.",
+   "weight": 31
+  },
+  {
+   "slug": "fandango",
+   "name": "Fandango",
+   "kind": "platform",
+   "domain": "fandango.com",
+   "website": "https://fandango.com",
+   "parent": null,
+   "onExplore": "On Explore: 30 press-tour videos across 25 titles.",
+   "weight": 30
+  },
+  {
+   "slug": "sight-and-sound",
+   "name": "Sight and Sound",
+   "kind": "outlet",
+   "domain": "bfi.org.uk",
+   "website": "https://bfi.org.uk",
+   "parent": null,
+   "onExplore": "On Explore: 10 reviews across 10 titles.",
+   "weight": 30
+  },
+  {
+   "slug": "the-new-yorker",
+   "name": "The New Yorker",
+   "kind": "outlet",
+   "domain": "newyorker.com",
+   "website": "https://newyorker.com",
+   "parent": null,
+   "onExplore": "On Explore: 8 reviews, 3 articles across 11 titles.",
+   "weight": 30
+  },
+  {
+   "slug": "film",
+   "name": "/Film",
+   "kind": "outlet",
+   "domain": "slashfilm.com",
+   "website": "https://slashfilm.com",
+   "parent": null,
+   "onExplore": "On Explore: 9 reviews, 1 article across 10 titles.",
+   "weight": 29
+  },
+  {
+   "slug": "joblo",
+   "name": "JoBlo",
+   "kind": "outlet",
+   "domain": "joblo.com",
+   "website": "https://joblo.com",
+   "parent": null,
+   "onExplore": "On Explore: 6 reviews, 11 press-tour videos across 12 titles.",
+   "weight": 29
+  },
+  {
+   "slug": "netflix",
+   "name": "Netflix",
+   "kind": "platform",
+   "domain": "netflix.com",
+   "website": "https://netflix.com",
+   "parent": null,
+   "onExplore": "On Explore: 29 press-tour videos across 12 titles.",
+   "weight": 29
+  },
+  {
+   "slug": "time",
+   "name": "Time",
+   "kind": "outlet",
+   "domain": "time.com",
+   "website": "https://time.com",
+   "parent": null,
+   "onExplore": "On Explore: 8 reviews, 2 articles across 9 titles.",
+   "weight": 28
+  },
+  {
+   "slug": "bbc",
+   "name": "BBC",
+   "kind": "outlet",
+   "domain": "bbc.com",
+   "website": "https://bbc.com",
+   "parent": null,
+   "onExplore": "On Explore: 5 reviews, 6 articles across 11 titles.",
+   "weight": 27
+  },
+  {
+   "slug": "time-out",
+   "name": "Time Out",
+   "kind": "outlet",
+   "domain": "timeout.com",
+   "website": "https://timeout.com",
+   "parent": null,
+   "onExplore": "On Explore: 9 reviews across 9 titles.",
+   "weight": 27
+  },
+  {
+   "slug": "associated-press",
+   "name": "Associated Press",
+   "kind": "outlet",
+   "domain": "apnews.com",
+   "website": "https://apnews.com",
+   "parent": null,
+   "onExplore": "On Explore: 8 reviews, 2 press-tour videos across 10 titles.",
+   "weight": 26
+  },
+  {
+   "slug": "the-daily-telegraph",
+   "name": "The Daily Telegraph",
+   "kind": "outlet",
+   "domain": "telegraph.co.uk",
+   "website": "https://telegraph.co.uk",
+   "parent": null,
+   "onExplore": "On Explore: 8 reviews, 1 article across 9 titles.",
+   "weight": 26
+  },
+  {
+   "slug": "mail-and-guardian",
+   "name": "Mail & Guardian",
+   "kind": "outlet",
+   "domain": "mg.co.za",
+   "website": "https://mg.co.za",
+   "parent": null,
+   "onExplore": "On Explore: 7 reviews, 2 articles across 8 titles.",
+   "weight": 25
+  },
+  {
+   "slug": "the-independent",
+   "name": "The Independent",
+   "kind": "outlet",
+   "domain": "the-independent.com",
+   "website": "https://the-independent.com",
+   "parent": null,
+   "onExplore": "On Explore: 7 reviews, 2 articles across 9 titles.",
+   "weight": 25
+  },
+  {
+   "slug": "american-film-institute",
+   "name": "American Film Institute",
+   "kind": "festival",
+   "domain": "afi.com",
+   "website": "https://afi.com",
+   "parent": null,
+   "onExplore": "On Explore: 3 articles, 17 press-tour videos across 16 titles.",
+   "weight": 23
+  },
+  {
+   "slug": "harrison-s-reports",
+   "name": "Harrison's Reports",
+   "kind": "outlet",
+   "domain": null,
+   "website": null,
+   "parent": null,
+   "onExplore": "On Explore: 7 reviews, 1 article across 8 titles.",
+   "weight": 23
+  },
+  {
+   "slug": "ign",
+   "name": "IGN",
+   "kind": "outlet",
+   "domain": "ign.com",
+   "website": "https://ign.com",
+   "parent": null,
+   "onExplore": "On Explore: 6 reviews, 4 press-tour videos across 10 titles.",
+   "weight": 22
+  },
+  {
+   "slug": "rolling-stone",
+   "name": "Rolling Stone",
+   "kind": "outlet",
+   "domain": "rollingstone.com",
+   "website": "https://rollingstone.com",
+   "parent": null,
+   "onExplore": "On Explore: 5 reviews, 3 articles across 8 titles.",
+   "weight": 21
+  },
+  {
+   "slug": "san-francisco-chronicle",
+   "name": "San Francisco Chronicle",
+   "kind": "outlet",
+   "domain": "sfchronicle.com",
+   "website": "https://sfchronicle.com",
+   "parent": null,
+   "onExplore": "On Explore: 6 reviews, 1 article across 7 titles.",
+   "weight": 20
+  },
+  {
+   "slug": "the-upcoming",
+   "name": "The Upcoming",
+   "kind": "outlet",
+   "domain": null,
+   "website": null,
+   "parent": null,
+   "onExplore": "On Explore: 20 press-tour videos across 15 titles.",
+   "weight": 20
+  },
+  {
+   "slug": "entertainment-tonight",
+   "name": "Entertainment Tonight",
+   "kind": "broadcaster",
+   "domain": "etonline.com",
+   "website": "https://etonline.com",
+   "parent": null,
+   "onExplore": "On Explore: 18 press-tour videos across 12 titles.",
+   "weight": 18
+  },
+  {
+   "slug": "the-atlantic",
+   "name": "The Atlantic",
+   "kind": "outlet",
+   "domain": "theatlantic.com",
+   "website": "https://theatlantic.com",
+   "parent": null,
+   "onExplore": "On Explore: 4 reviews, 3 articles across 7 titles.",
+   "weight": 18
+  },
+  {
+   "slug": "the-citizen",
+   "name": "The Citizen",
+   "kind": "outlet",
+   "domain": "citizen.co.za",
+   "website": "https://citizen.co.za",
+   "parent": null,
+   "onExplore": "On Explore: 6 reviews across 6 titles.",
+   "weight": 18
+  },
+  {
+   "slug": "the-daily-beast",
+   "name": "The Daily Beast",
+   "kind": "outlet",
+   "domain": "thedailybeast.com",
+   "website": "https://thedailybeast.com",
+   "parent": null,
+   "onExplore": "On Explore: 6 reviews across 6 titles.",
+   "weight": 18
+  },
+  {
+   "slug": "total-film",
+   "name": "Total Film",
+   "kind": "outlet",
+   "domain": "gamesradar.com",
+   "website": "https://gamesradar.com",
+   "parent": null,
+   "onExplore": "On Explore: 6 reviews across 6 titles.",
+   "weight": 18
+  },
+  {
+   "slug": "criterion",
+   "name": "Criterion",
+   "kind": "outlet",
+   "domain": "criterion.com",
+   "website": "https://criterion.com",
+   "parent": null,
+   "onExplore": "On Explore: 8 articles, 1 press-tour video across 7 titles.",
+   "weight": 17
+  },
+  {
+   "slug": "daily-maverick",
+   "name": "Daily Maverick",
+   "kind": "outlet",
+   "domain": "dailymaverick.co.za",
+   "website": "https://dailymaverick.co.za",
+   "parent": null,
+   "onExplore": "On Explore: 5 reviews, 1 article across 5 titles.",
+   "weight": 17
+  },
+  {
+   "slug": "chicago-tribune",
+   "name": "Chicago Tribune",
+   "kind": "outlet",
+   "domain": "chicagotribune.com",
+   "website": "https://chicagotribune.com",
+   "parent": null,
+   "onExplore": "On Explore: 5 reviews across 5 titles.",
+   "weight": 15
+  },
+  {
+   "slug": "little-white-lies",
+   "name": "Little White Lies",
+   "kind": "outlet",
+   "domain": "lwlies.com",
+   "website": "https://lwlies.com",
+   "parent": null,
+   "onExplore": "On Explore: 5 reviews across 5 titles.",
+   "weight": 15
+  },
+  {
+   "slug": "cineuropa",
+   "name": "Cineuropa",
+   "kind": "outlet",
+   "domain": "cineuropa.org",
+   "website": "https://cineuropa.org",
+   "parent": null,
+   "onExplore": "On Explore: 4 reviews, 1 article across 5 titles.",
+   "weight": 14
+  },
+  {
+   "slug": "screen-rant",
+   "name": "Screen Rant",
+   "kind": "outlet",
+   "domain": "screenrant.com",
+   "website": "https://screenrant.com",
+   "parent": null,
+   "onExplore": "On Explore: 4 reviews, 1 article across 4 titles.",
+   "weight": 14
+  },
+  {
+   "slug": "sony-pictures",
+   "name": "Sony Pictures",
+   "kind": "studio",
+   "domain": "sonypictures.com",
+   "website": "https://sonypictures.com",
+   "parent": null,
+   "onExplore": "On Explore: 14 press-tour videos across 8 titles.",
+   "weight": 14
+  },
+  {
+   "slug": "the-times",
+   "name": "The Times",
+   "kind": "outlet",
+   "domain": "thetimes.com",
+   "website": "https://thetimes.com",
+   "parent": null,
+   "onExplore": "On Explore: 4 reviews, 1 article across 5 titles.",
+   "weight": 14
+  },
+  {
+   "slug": "turner-classic-movies",
+   "name": "Turner Classic Movies",
+   "kind": "outlet",
+   "domain": null,
+   "website": null,
+   "parent": null,
+   "onExplore": "On Explore: 3 articles, 8 press-tour videos across 10 titles.",
+   "weight": 14
+  },
+  {
+   "slug": "usa-today",
+   "name": "USA Today",
+   "kind": "outlet",
+   "domain": "usatoday.com",
+   "website": "https://usatoday.com",
+   "parent": null,
+   "onExplore": "On Explore: 4 reviews, 1 article across 5 titles.",
+   "weight": 14
+  },
+  {
+   "slug": "variety-magazine",
+   "name": "[[Variety (magazine)",
+   "kind": "outlet",
+   "domain": "variety.com",
+   "website": "https://variety.com",
+   "parent": null,
+   "onExplore": "On Explore: 3 reviews, 2 articles across 4 titles.",
+   "weight": 13
+  },
+  {
+   "slug": "cannes-film-festival",
+   "name": "Cannes Film Festival",
+   "kind": "festival",
+   "domain": "festival-cannes.com",
+   "website": "https://festival-cannes.com",
+   "parent": null,
+   "onExplore": "On Explore: 5 articles, 3 press-tour videos across 5 titles.",
+   "weight": 13
+  },
+  {
+   "slug": "the-boston-globe",
+   "name": "The Boston Globe",
+   "kind": "outlet",
+   "domain": "bostonglobe.com",
+   "website": "https://bostonglobe.com",
+   "parent": null,
+   "onExplore": "On Explore: 4 reviews across 4 titles.",
+   "weight": 12
+  },
+  {
+   "slug": "the-globe-and-mail",
+   "name": "The Globe and Mail",
+   "kind": "outlet",
+   "domain": "theglobeandmail.com",
+   "website": "https://theglobeandmail.com",
+   "parent": null,
+   "onExplore": "On Explore: 4 reviews across 4 titles.",
+   "weight": 12
+  },
+  {
+   "slug": "the-irish-times",
+   "name": "The Irish Times",
+   "kind": "outlet",
+   "domain": "irishtimes.com",
+   "website": "https://irishtimes.com",
+   "parent": null,
+   "onExplore": "On Explore: 4 reviews across 4 titles.",
+   "weight": 12
+  },
+  {
+   "slug": "the-observer",
+   "name": "The Observer",
+   "kind": "outlet",
+   "domain": "theguardian.com",
+   "website": "https://theguardian.com",
+   "parent": null,
+   "onExplore": "On Explore: 4 reviews across 4 titles.",
+   "weight": 12
+  },
+  {
+   "slug": "tom-s-guide",
+   "name": "Tom's Guide",
+   "kind": "outlet",
+   "domain": "tomsguide.com",
+   "website": "https://tomsguide.com",
+   "parent": null,
+   "onExplore": "On Explore: 4 reviews across 4 titles.",
+   "weight": 12
+  },
+  {
+   "slug": "lionsgate",
+   "name": "Lionsgate",
+   "kind": "studio",
+   "domain": "lionsgate.com",
+   "website": "https://lionsgate.com",
+   "parent": null,
+   "onExplore": "On Explore: 11 press-tour videos across 7 titles.",
+   "weight": 11
+  },
+  {
+   "slug": "movieclips",
+   "name": "Movieclips",
+   "kind": "outlet",
+   "domain": null,
+   "website": null,
+   "parent": null,
+   "onExplore": "On Explore: 11 press-tour videos across 9 titles.",
+   "weight": 11
+  },
+  {
+   "slug": "city-press",
+   "name": "City Press",
+   "kind": "outlet",
+   "domain": "news24.com",
+   "website": "https://news24.com",
+   "parent": null,
+   "onExplore": "On Explore: 2 reviews, 2 articles across 4 titles.",
+   "weight": 10
+  },
+  {
+   "slug": "library-of-congress",
+   "name": "Library of Congress",
+   "kind": "outlet",
+   "domain": "loc.gov",
+   "website": "https://loc.gov",
+   "parent": null,
+   "onExplore": "On Explore: 5 articles across 5 titles.",
+   "weight": 10
+  },
+  {
+   "slug": "toronto-international-film-festival",
+   "name": "Toronto International Film Festival",
+   "kind": "festival",
+   "domain": "tiff.net",
+   "website": "https://tiff.net",
+   "parent": null,
+   "onExplore": "On Explore: 10 press-tour videos across 7 titles.",
+   "weight": 10
+  },
+  {
+   "slug": "universal-pictures",
+   "name": "Universal Pictures",
+   "kind": "studio",
+   "domain": "universalpictures.com",
+   "website": "https://universalpictures.com",
+   "parent": null,
+   "onExplore": "On Explore: 10 press-tour videos across 9 titles.",
+   "weight": 10
+  },
+  {
+   "slug": "20th-century-studios",
+   "name": "20th Century Studios",
+   "kind": "studio",
+   "domain": null,
+   "website": null,
+   "parent": null,
+   "onExplore": "On Explore: 9 press-tour videos across 6 titles.",
+   "weight": 9
+  },
+  {
+   "slug": "bbc-news",
+   "name": "BBC News",
+   "kind": "outlet",
+   "domain": "bbc.co.uk",
+   "website": "https://bbc.co.uk",
+   "parent": null,
+   "onExplore": "On Explore: 1 review, 3 articles across 4 titles.",
+   "weight": 9
+  },
+  {
+   "slug": "bloody-disgusting",
+   "name": "Bloody Disgusting",
+   "kind": "outlet",
+   "domain": "bloody-disgusting.com",
+   "website": "https://bloody-disgusting.com",
+   "parent": null,
+   "onExplore": "On Explore: 3 reviews across 3 titles.",
+   "weight": 9
+  },
+  {
+   "slug": "dread-central",
+   "name": "Dread Central",
+   "kind": "outlet",
+   "domain": "dreadcentral.com",
+   "website": "https://dreadcentral.com",
+   "parent": null,
+   "onExplore": "On Explore: 3 reviews across 3 titles.",
+   "weight": 9
+  },
+  {
+   "slug": "heyuguys",
+   "name": "HeyUGuys",
+   "kind": "outlet",
+   "domain": null,
+   "website": null,
+   "parent": null,
+   "onExplore": "On Explore: 9 press-tour videos across 6 titles.",
+   "weight": 9
+  },
+  {
+   "slug": "inverse",
+   "name": "Inverse",
+   "kind": "outlet",
+   "domain": "inverse.com",
+   "website": "https://inverse.com",
+   "parent": null,
+   "onExplore": "On Explore: 3 reviews across 3 titles.",
+   "weight": 9
+  },
+  {
+   "slug": "paramount-pictures",
+   "name": "Paramount Pictures",
+   "kind": "studio",
+   "domain": "paramount.com",
+   "website": "https://paramount.com",
+   "parent": null,
+   "onExplore": "On Explore: 9 press-tour videos across 7 titles.",
+   "weight": 9
+  },
+  {
+   "slug": "prime-video",
+   "name": "Prime Video",
+   "kind": "platform",
+   "domain": "primevideo.com",
+   "website": "https://primevideo.com",
+   "parent": null,
+   "onExplore": "On Explore: 9 press-tour videos across 6 titles.",
+   "weight": 9
+  },
+  {
+   "slug": "the-film-daily",
+   "name": "The Film Daily",
+   "kind": "outlet",
+   "domain": null,
+   "website": null,
+   "parent": null,
+   "onExplore": "On Explore: 3 reviews across 3 titles.",
+   "weight": 9
+  },
+  {
+   "slug": "the-playlist",
+   "name": "The Playlist",
+   "kind": "outlet",
+   "domain": "theplaylist.net",
+   "website": "https://theplaylist.net",
+   "parent": null,
+   "onExplore": "On Explore: 3 reviews across 3 titles.",
+   "weight": 9
+  },
+  {
+   "slug": "the-village-voice",
+   "name": "The Village Voice",
+   "kind": "outlet",
+   "domain": null,
+   "website": null,
+   "parent": null,
+   "onExplore": "On Explore: 3 reviews across 3 titles.",
+   "weight": 9
+  },
+  {
+   "slug": "today",
+   "name": "TODAY",
+   "kind": "broadcaster",
+   "domain": null,
+   "website": null,
+   "parent": null,
+   "onExplore": "On Explore: 9 press-tour videos across 9 titles.",
+   "weight": 9
+  },
+  {
+   "slug": "tvline",
+   "name": "TVLine",
+   "kind": "outlet",
+   "domain": "tvline.com",
+   "website": "https://tvline.com",
+   "parent": null,
+   "onExplore": "On Explore: 3 reviews across 3 titles.",
+   "weight": 9
+  },
+  {
+   "slug": "vanity-fair",
+   "name": "Vanity Fair",
+   "kind": "outlet",
+   "domain": "vanityfair.com",
+   "website": "https://vanityfair.com",
+   "parent": null,
+   "onExplore": "On Explore: 2 articles, 5 press-tour videos across 6 titles.",
+   "weight": 9
+  },
+  {
+   "slug": "amazon-mgm-studios",
+   "name": "Amazon MGM Studios",
+   "kind": "platform",
+   "domain": null,
+   "website": null,
+   "parent": null,
+   "onExplore": "On Explore: 8 press-tour videos across 6 titles.",
+   "weight": 8
+  },
+  {
+   "slug": "disney",
+   "name": "Disney",
+   "kind": "studio",
+   "domain": "disney.com",
+   "website": "https://disney.com",
+   "parent": null,
+   "onExplore": "On Explore: 8 press-tour videos across 5 titles.",
+   "weight": 8
+  },
+  {
+   "slug": "newsday",
+   "name": "Newsday",
+   "kind": "outlet",
+   "domain": "newsday.com",
+   "website": "https://newsday.com",
+   "parent": null,
+   "onExplore": "On Explore: 2 reviews, 1 article across 3 titles.",
+   "weight": 8
+  },
+  {
+   "slug": "orlando-sentinel",
+   "name": "Orlando Sentinel",
+   "kind": "outlet",
+   "domain": "orlandosentinel.com",
+   "website": "https://orlandosentinel.com",
+   "parent": null,
+   "onExplore": "On Explore: 2 reviews, 1 article across 3 titles.",
+   "weight": 8
+  },
+  {
+   "slug": "slate",
+   "name": "Slate",
+   "kind": "outlet",
+   "domain": "slate.com",
+   "website": "https://slate.com",
+   "parent": null,
+   "onExplore": "On Explore: 2 reviews, 1 article across 3 titles.",
+   "weight": 8
+  },
+  {
+   "slug": "vulture",
+   "name": "Vulture",
+   "kind": "outlet",
+   "domain": "vulture.com",
+   "website": "https://vulture.com",
+   "parent": null,
+   "onExplore": "On Explore: 2 reviews, 1 article across 3 titles.",
+   "weight": 8
+  },
+  {
+   "slug": "cnn",
+   "name": "CNN",
+   "kind": "outlet",
+   "domain": "cnn.com",
+   "website": "https://cnn.com",
+   "parent": null,
+   "onExplore": "On Explore: 1 review, 2 articles across 3 titles.",
+   "weight": 7
+  },
+  {
+   "slug": "collider-behind-the-scenes",
+   "name": "Collider Behind the Scenes",
+   "kind": "outlet",
+   "domain": null,
+   "website": null,
+   "parent": null,
+   "onExplore": "On Explore: 7 press-tour videos across 7 titles.",
+   "weight": 7
+  },
+  {
+   "slug": "comicbook-com",
+   "name": "Comicbook.com",
+   "kind": "outlet",
+   "domain": "comicbook.com",
+   "website": "https://comicbook.com",
+   "parent": null,
+   "onExplore": "On Explore: 1 article, 5 press-tour videos across 6 titles.",
+   "weight": 7
+  },
+  {
+   "slug": "hbo-max",
+   "name": "HBO Max",
+   "kind": "platform",
+   "domain": "hbomax.com",
+   "website": "https://hbomax.com",
+   "parent": null,
+   "onExplore": "On Explore: 7 press-tour videos across 5 titles.",
+   "weight": 7
+  },
+  {
+   "slug": "motion-picture-herald",
+   "name": "Motion Picture Herald",
+   "kind": "outlet",
+   "domain": null,
+   "website": null,
+   "parent": null,
+   "onExplore": "On Explore: 1 review, 2 articles across 2 titles.",
+   "weight": 7
+  },
+  {
+   "slug": "screenrant",
+   "name": "ScreenRant",
+   "kind": "outlet",
+   "domain": "screenrant.com",
+   "website": "https://screenrant.com",
+   "parent": null,
+   "onExplore": "On Explore: 1 review, 2 articles across 3 titles.",
+   "weight": 7
+  },
+  {
+   "slug": "the-dick-cavett-show",
+   "name": "The Dick Cavett Show",
+   "kind": "outlet",
+   "domain": null,
+   "website": null,
+   "parent": null,
+   "onExplore": "On Explore: 7 press-tour videos across 6 titles.",
+   "weight": 7
+  },
+  {
+   "slug": "timeslive",
+   "name": "TimesLIVE",
+   "kind": "outlet",
+   "domain": "timeslive.co.za",
+   "website": "https://timeslive.co.za",
+   "parent": null,
+   "onExplore": "On Explore: 1 review, 2 articles across 3 titles.",
+   "weight": 7
+  },
+  {
+   "slug": "apple-tv",
+   "name": "Apple TV",
+   "kind": "platform",
+   "domain": "tv.apple.com",
+   "website": "https://tv.apple.com",
+   "parent": null,
+   "onExplore": "On Explore: 6 press-tour videos across 4 titles.",
+   "weight": 6
+  },
+  {
+   "slug": "boxoffice",
+   "name": "Boxoffice",
+   "kind": "outlet",
+   "domain": null,
+   "website": null,
+   "parent": null,
+   "onExplore": "On Explore: 2 reviews across 2 titles.",
+   "weight": 6
+  },
+  {
+   "slug": "british-film-institute",
+   "name": "British Film Institute",
+   "kind": "outlet",
+   "domain": "bfi.org.uk",
+   "website": "https://bfi.org.uk",
+   "parent": null,
+   "onExplore": "On Explore: 3 articles across 3 titles.",
+   "weight": 6
+  },
+  {
+   "slug": "chicago-reader",
+   "name": "Chicago Reader",
+   "kind": "outlet",
+   "domain": "chicagoreader.com",
+   "website": "https://chicagoreader.com",
+   "parent": null,
+   "onExplore": "On Explore: 2 reviews across 2 titles.",
+   "weight": 6
+  },
+  {
+   "slug": "daily-mirror",
+   "name": "Daily Mirror",
+   "kind": "outlet",
+   "domain": "sundaymirror.co.uk",
+   "website": "https://sundaymirror.co.uk",
+   "parent": null,
+   "onExplore": "On Explore: 2 reviews across 2 titles.",
+   "weight": 6
+  },
+  {
+   "slug": "fangoria",
+   "name": "Fangoria",
+   "kind": "outlet",
+   "domain": "fangoria.com",
+   "website": "https://fangoria.com",
+   "parent": null,
+   "onExplore": "On Explore: 2 reviews across 2 titles.",
+   "weight": 6
+  },
+  {
+   "slug": "financial-times",
+   "name": "Financial Times",
+   "kind": "outlet",
+   "domain": "ft.com",
+   "website": "https://ft.com",
+   "parent": null,
+   "onExplore": "On Explore: 2 reviews across 2 titles.",
+   "weight": 6
+  },
+  {
+   "slug": "imdb",
+   "name": "IMDb",
+   "kind": "outlet",
+   "domain": null,
+   "website": null,
+   "parent": null,
+   "onExplore": "On Explore: 6 press-tour videos across 6 titles.",
+   "weight": 6
+  },
+  {
+   "slug": "next-best-picture",
+   "name": "Next Best Picture",
+   "kind": "outlet",
+   "domain": "nextbestpicture.com",
+   "website": "https://nextbestpicture.com",
+   "parent": null,
+   "onExplore": "On Explore: 2 reviews across 2 titles.",
+   "weight": 6
+  },
+  {
+   "slug": "npr",
+   "name": "NPR",
+   "kind": "outlet",
+   "domain": "npr.org",
+   "website": "https://npr.org",
+   "parent": null,
+   "onExplore": "On Explore: 2 reviews across 2 titles.",
+   "weight": 6
+  },
+  {
+   "slug": "polygon",
+   "name": "Polygon",
+   "kind": "outlet",
+   "domain": "polygon.com",
+   "website": "https://polygon.com",
+   "parent": null,
+   "onExplore": "On Explore: 2 reviews across 2 titles.",
+   "weight": 6
+  },
+  {
+   "slug": "salon",
+   "name": "Salon",
+   "kind": "outlet",
+   "domain": "salon.com",
+   "website": "https://salon.com",
+   "parent": null,
+   "onExplore": "On Explore: 2 reviews across 2 titles.",
+   "weight": 6
+  },
+  {
+   "slug": "screendaily",
+   "name": "ScreenDaily",
+   "kind": "outlet",
+   "domain": "screendaily.com",
+   "website": "https://screendaily.com",
+   "parent": null,
+   "onExplore": "On Explore: 2 reviews across 2 titles.",
+   "weight": 6
+  },
+  {
+   "slug": "star-tribune",
+   "name": "Star Tribune",
+   "kind": "outlet",
+   "domain": null,
+   "website": null,
+   "parent": null,
+   "onExplore": "On Explore: 2 reviews across 2 titles.",
+   "weight": 6
+  },
+  {
+   "slug": "the-mercury-news",
+   "name": "The Mercury News",
+   "kind": "outlet",
+   "domain": "mercurynews.com",
+   "website": "https://mercurynews.com",
+   "parent": null,
+   "onExplore": "On Explore: 2 reviews across 2 titles.",
+   "weight": 6
+  },
+  {
+   "slug": "toronto-star",
+   "name": "Toronto Star",
+   "kind": "outlet",
+   "domain": "thestar.com",
+   "website": "https://thestar.com",
+   "parent": null,
+   "onExplore": "On Explore: 2 reviews across 2 titles.",
+   "weight": 6
+  },
+  {
+   "slug": "amc-theatres",
+   "name": "AMC Theatres",
+   "kind": "outlet",
+   "domain": null,
+   "website": null,
+   "parent": null,
+   "onExplore": "On Explore: 5 press-tour videos across 5 titles.",
+   "weight": 5
+  },
+  {
+   "slug": "berlin-international-film-festival",
+   "name": "Berlin International Film Festival",
+   "kind": "festival",
+   "domain": "berlinale.de",
+   "website": "https://berlinale.de",
+   "parent": null,
+   "onExplore": "On Explore: 1 article, 3 press-tour videos across 3 titles.",
+   "weight": 5
+  },
+  {
+   "slug": "drum",
+   "name": "Drum",
+   "kind": "outlet",
+   "domain": "news24.com",
+   "website": "https://news24.com",
+   "parent": null,
+   "onExplore": "On Explore: 1 review, 1 article across 2 titles.",
+   "weight": 5
+  },
+  {
+   "slug": "focus-features",
+   "name": "Focus Features",
+   "kind": "studio",
+   "domain": "focusfeatures.com",
+   "website": "https://focusfeatures.com",
+   "parent": null,
+   "onExplore": "On Explore: 5 press-tour videos across 3 titles.",
+   "weight": 5
+  },
+  {
+   "slug": "good-morning-america",
+   "name": "Good Morning America",
+   "kind": "broadcaster",
+   "domain": null,
+   "website": null,
+   "parent": null,
+   "onExplore": "On Explore: 5 press-tour videos across 4 titles.",
+   "weight": 5
+  },
+  {
+   "slug": "hindustan-times",
+   "name": "Hindustan Times",
+   "kind": "outlet",
+   "domain": "hindustantimes.com",
+   "website": "https://hindustantimes.com",
+   "parent": null,
+   "onExplore": "On Explore: 1 review, 1 article across 1 title.",
+   "weight": 5
+  },
+  {
+   "slug": "historic-films-stock-footage-archive",
+   "name": "Historic Films Stock Footage Archive",
+   "kind": "studio",
+   "domain": null,
+   "website": null,
+   "parent": null,
+   "onExplore": "On Explore: 5 press-tour videos across 5 titles.",
+   "weight": 5
+  },
+  {
+   "slug": "ndtv",
+   "name": "NDTV",
+   "kind": "outlet",
+   "domain": "ndtv.com",
+   "website": "https://ndtv.com",
+   "parent": null,
+   "onExplore": "On Explore: 1 review, 1 article across 1 title.",
+   "weight": 5
+  },
+  {
+   "slug": "oscars",
+   "name": "Oscars",
+   "kind": "outlet",
+   "domain": null,
+   "website": null,
+   "parent": null,
+   "onExplore": "On Explore: 5 press-tour videos across 5 titles.",
+   "weight": 5
+  },
+  {
+   "slug": "picturehouse",
+   "name": "Picturehouse",
+   "kind": "outlet",
+   "domain": null,
+   "website": null,
+   "parent": null,
+   "onExplore": "On Explore: 5 press-tour videos across 4 titles.",
+   "weight": 5
+  },
+  {
+   "slug": "review-nation",
+   "name": "Review Nation",
+   "kind": "outlet",
+   "domain": null,
+   "website": null,
+   "parent": null,
+   "onExplore": "On Explore: 5 press-tour videos across 5 titles.",
+   "weight": 5
+  },
+  {
+   "slug": "screen-international",
+   "name": "Screen International",
+   "kind": "outlet",
+   "domain": "screendaily.com",
+   "website": "https://screendaily.com",
+   "parent": null,
+   "onExplore": "On Explore: 1 review, 1 article across 2 titles.",
+   "weight": 5
+  },
+  {
+   "slug": "stream-wars",
+   "name": "STREAM WARS",
+   "kind": "outlet",
+   "domain": null,
+   "website": null,
+   "parent": null,
+   "onExplore": "On Explore: 5 press-tour videos across 5 titles.",
+   "weight": 5
+  },
+  {
+   "slug": "the-film-stage",
+   "name": "The Film Stage",
+   "kind": "outlet",
+   "domain": "thefilmstage.com",
+   "website": "https://thefilmstage.com",
+   "parent": null,
+   "onExplore": "On Explore: 1 review, 1 article across 2 titles.",
+   "weight": 5
+  },
+  {
+   "slug": "the-spectator",
+   "name": "The Spectator",
+   "kind": "outlet",
+   "domain": null,
+   "website": null,
+   "parent": null,
+   "onExplore": "On Explore: 1 review, 1 article across 2 titles.",
+   "weight": 5
+  },
+  {
+   "slug": "the-tonight-show-starring-jimmy-fallon",
+   "name": "The Tonight Show Starring Jimmy Fallon",
+   "kind": "broadcaster",
+   "domain": null,
+   "website": null,
+   "parent": null,
+   "onExplore": "On Explore: 5 press-tour videos across 5 titles.",
+   "weight": 5
+  },
+  {
+   "slug": "a24",
+   "name": "A24",
+   "kind": "studio",
+   "domain": "a24films.com",
+   "website": "https://a24films.com",
+   "parent": null,
+   "onExplore": "On Explore: 4 press-tour videos across 2 titles.",
+   "weight": 4
+  },
+  {
+   "slug": "abc-news",
+   "name": "ABC News",
+   "kind": "broadcaster",
+   "domain": "go.com",
+   "website": "https://go.com",
+   "parent": null,
+   "onExplore": "On Explore: 1 article, 2 press-tour videos across 3 titles.",
+   "weight": 4
+  },
+  {
+   "slug": "african-manager",
+   "name": "African Manager",
+   "kind": "outlet",
+   "domain": "africanmanager.com",
+   "website": "https://africanmanager.com",
+   "parent": null,
+   "onExplore": "On Explore: 2 articles across 1 title.",
+   "weight": 4
+  },
+  {
+   "slug": "ap-archive",
+   "name": "AP Archive",
+   "kind": "outlet",
+   "domain": null,
+   "website": null,
+   "parent": null,
+   "onExplore": "On Explore: 4 press-tour videos across 3 titles.",
+   "weight": 4
+  },
+  {
+   "slug": "arab-news",
+   "name": "Arab News",
+   "kind": "outlet",
+   "domain": "arabnews.com",
+   "website": "https://arabnews.com",
+   "parent": null,
+   "onExplore": "On Explore: 1 review, 1 press-tour video across 2 titles.",
+   "weight": 4
+  },
+  {
+   "slug": "boxoffice-pro",
+   "name": "Boxoffice Pro",
+   "kind": "outlet",
+   "domain": "boxofficepro.com",
+   "website": "https://boxofficepro.com",
+   "parent": null,
+   "onExplore": "On Explore: 2 articles across 2 titles.",
+   "weight": 4
+  },
+  {
+   "slug": "cinemablend",
+   "name": "CinemaBlend",
+   "kind": "outlet",
+   "domain": "cinemablend.com",
+   "website": "https://cinemablend.com",
+   "parent": null,
+   "onExplore": "On Explore: 1 review, 1 press-tour video across 2 titles.",
+   "weight": 4
+  },
+  {
+   "slug": "clevvertv",
+   "name": "ClevverTV",
+   "kind": "outlet",
+   "domain": null,
+   "website": null,
+   "parent": null,
+   "onExplore": "On Explore: 4 press-tour videos across 3 titles.",
+   "weight": 4
+  },
+  {
+   "slug": "forbes",
+   "name": "Forbes",
+   "kind": "outlet",
+   "domain": "forbes.com",
+   "website": "https://forbes.com",
+   "parent": null,
+   "onExplore": "On Explore: 2 articles across 2 titles.",
+   "weight": 4
+  },
+  {
+   "slug": "fun-fact-films",
+   "name": "Fun Fact Films",
+   "kind": "studio",
+   "domain": null,
+   "website": null,
+   "parent": null,
+   "onExplore": "On Explore: 4 press-tour videos across 4 titles.",
+   "weight": 4
+  },
+  {
+   "slug": "goldderby-gold-derby",
+   "name": "GoldDerby / Gold Derby",
+   "kind": "outlet",
+   "domain": null,
+   "website": null,
+   "parent": null,
+   "onExplore": "On Explore: 4 press-tour videos across 4 titles.",
+   "weight": 4
+  },
+  {
+   "slug": "hollywood-reporter",
+   "name": "Hollywood Reporter",
+   "kind": "outlet",
+   "domain": "hollywoodreporter.com",
+   "website": "https://hollywoodreporter.com",
+   "parent": null,
+   "onExplore": "On Explore: 2 articles across 2 titles.",
+   "weight": 4
+  },
+  {
+   "slug": "movieweb",
+   "name": "MovieWeb",
+   "kind": "outlet",
+   "domain": "movieweb.com",
+   "website": "https://movieweb.com",
+   "parent": null,
+   "onExplore": "On Explore: 2 articles across 2 titles.",
+   "weight": 4
+  },
+  {
+   "slug": "msnbc",
+   "name": "MSNBC",
+   "kind": "outlet",
+   "domain": null,
+   "website": null,
+   "parent": null,
+   "onExplore": "On Explore: 2 articles across 2 titles.",
+   "weight": 4
+  },
+  {
+   "slug": "mubi",
+   "name": "MUBI",
+   "kind": "platform",
+   "domain": "mubi.com",
+   "website": "https://mubi.com",
+   "parent": null,
+   "onExplore": "On Explore: 4 press-tour videos across 3 titles.",
+   "weight": 4
+  },
+  {
+   "slug": "people",
+   "name": "People",
+   "kind": "outlet",
+   "domain": "people.com",
+   "website": "https://people.com",
+   "parent": null,
+   "onExplore": "On Explore: 1 review, 1 press-tour video across 2 titles.",
+   "weight": 4
+  },
+  {
+   "slug": "pulse-nigeria",
+   "name": "Pulse Nigeria",
+   "kind": "outlet",
+   "domain": "pulse.ng",
+   "website": "https://pulse.ng",
+   "parent": null,
+   "onExplore": "On Explore: 1 review, 1 press-tour video across 2 titles.",
+   "weight": 4
+  },
+  {
+   "slug": "wall-street-journal",
+   "name": "Wall Street Journal",
+   "kind": "outlet",
+   "domain": "wsj.com",
+   "website": "https://wsj.com",
+   "parent": null,
+   "onExplore": "On Explore: 2 articles across 2 titles.",
+   "weight": 4
+  },
+  {
+   "slug": "empire-magazine",
+   "name": "[[Empire (magazine)",
+   "kind": "outlet",
+   "domain": "empireonline.com",
+   "website": "https://empireonline.com",
+   "parent": null,
+   "onExplore": "On Explore: 1 review across 1 title.",
+   "weight": 3
+  },
+  {
+   "slug": "time-out-magazine",
+   "name": "[[Time Out (magazine)",
+   "kind": "outlet",
+   "domain": null,
+   "website": null,
+   "parent": null,
+   "onExplore": "On Explore: 1 review across 1 title.",
+   "weight": 3
+  },
+  {
+   "slug": "abilene-reporter-news",
+   "name": "Abilene Reporter-News",
+   "kind": "outlet",
+   "domain": null,
+   "website": null,
+   "parent": null,
+   "onExplore": "On Explore: 1 review across 1 title.",
+   "weight": 3
+  },
+  {
+   "slug": "al-jazeera-net",
+   "name": "Al Jazeera Net",
+   "kind": "outlet",
+   "domain": "aljazeera.net",
+   "website": "https://aljazeera.net",
+   "parent": null,
+   "onExplore": "On Explore: 1 review across 1 title.",
+   "weight": 3
+  },
+  {
+   "slug": "allmusic",
+   "name": "AllMusic",
+   "kind": "outlet",
+   "domain": "allmusic.com",
+   "website": "https://allmusic.com",
+   "parent": null,
+   "onExplore": "On Explore: 1 review across 1 title.",
+   "weight": 3
+  },
+  {
+   "slug": "awards-radar",
+   "name": "Awards Radar",
+   "kind": "outlet",
+   "domain": "awardsradar.com",
+   "website": "https://awardsradar.com",
+   "parent": null,
+   "onExplore": "On Explore: 1 review across 1 title.",
+   "weight": 3
+  },
+  {
+   "slug": "blacktree-tv",
+   "name": "BlackTree TV",
+   "kind": "outlet",
+   "domain": null,
+   "website": null,
+   "parent": null,
+   "onExplore": "On Explore: 3 press-tour videos across 3 titles.",
+   "weight": 3
+  },
+  {
+   "slug": "boston-com",
+   "name": "Boston.com",
+   "kind": "outlet",
+   "domain": "boston.com",
+   "website": "https://boston.com",
+   "parent": null,
+   "onExplore": "On Explore: 1 review across 1 title.",
+   "weight": 3
+  },
+  {
+   "slug": "bristol-herald-courier",
+   "name": "Bristol Herald Courier",
+   "kind": "outlet",
+   "domain": null,
+   "website": null,
+   "parent": null,
+   "onExplore": "On Explore: 1 review across 1 title.",
+   "weight": 3
+  },
+  {
+   "slug": "build-series",
+   "name": "BUILD Series",
+   "kind": "outlet",
+   "domain": null,
+   "website": null,
+   "parent": null,
+   "onExplore": "On Explore: 3 press-tour videos across 2 titles.",
+   "weight": 3
+  },
+  {
+   "slug": "buzzfeed-celeb",
+   "name": "BuzzFeed Celeb",
+   "kind": "outlet",
+   "domain": null,
+   "website": null,
+   "parent": null,
+   "onExplore": "On Explore: 3 press-tour videos across 3 titles.",
+   "weight": 3
+  },
+  {
+   "slug": "cbs-mornings",
+   "name": "CBS Mornings",
+   "kind": "broadcaster",
+   "domain": null,
+   "website": null,
+   "parent": null,
+   "onExplore": "On Explore: 3 press-tour videos across 2 titles.",
+   "weight": 3
+  },
+  {
+   "slug": "charlie-chaplin",
+   "name": "Charlie Chaplin",
+   "kind": "outlet",
+   "domain": null,
+   "website": null,
+   "parent": null,
+   "onExplore": "On Explore: 3 press-tour videos across 2 titles.",
+   "weight": 3
+  },
+  {
+   "slug": "chicago-daily-tribune",
+   "name": "Chicago Daily Tribune",
+   "kind": "outlet",
+   "domain": null,
+   "website": null,
+   "parent": null,
+   "onExplore": "On Explore: 1 review across 1 title.",
+   "weight": 3
+  },
+  {
+   "slug": "christianity-today",
+   "name": "Christianity Today",
+   "kind": "outlet",
+   "domain": "christianitytoday.com",
+   "website": "https://christianitytoday.com",
+   "parent": null,
+   "onExplore": "On Explore: 1 review across 1 title.",
+   "weight": 3
+  },
+  {
+   "slug": "chron",
+   "name": "Chron",
+   "kind": "outlet",
+   "domain": "chron.com",
+   "website": "https://chron.com",
+   "parent": null,
+   "onExplore": "On Explore: 1 review across 1 title.",
+   "weight": 3
+  },
+  {
+   "slug": "chud-com",
+   "name": "Chud.com",
+   "kind": "outlet",
+   "domain": null,
+   "website": null,
+   "parent": null,
+   "onExplore": "On Explore: 1 review across 1 title.",
+   "weight": 3
+  },
+  {
+   "slug": "cinemascore",
+   "name": "CinemaScore",
+   "kind": "outlet",
+   "domain": "cinemascore.com",
+   "website": "https://cinemascore.com",
+   "parent": null,
+   "onExplore": "On Explore: 1 review across 1 title.",
+   "weight": 3
+  },
+  {
+   "slug": "cineworld-cinemas",
+   "name": "Cineworld Cinemas",
+   "kind": "outlet",
+   "domain": null,
+   "website": null,
+   "parent": null,
+   "onExplore": "On Explore: 3 press-tour videos across 3 titles.",
+   "weight": 3
+  },
+  {
+   "slug": "common-sense-media",
+   "name": "Common Sense Media",
+   "kind": "outlet",
+   "domain": "commonsensemedia.org",
+   "website": "https://commonsensemedia.org",
+   "parent": null,
+   "onExplore": "On Explore: 1 review across 1 title.",
+   "weight": 3
+  },
+  {
+   "slug": "consequence",
+   "name": "Consequence",
+   "kind": "outlet",
+   "domain": "consequence.net",
+   "website": "https://consequence.net",
+   "parent": null,
+   "onExplore": "On Explore: 1 review across 1 title.",
+   "weight": 3
+  },
+  {
+   "slug": "daily-dead",
+   "name": "Daily Dead",
+   "kind": "outlet",
+   "domain": "dailydead.com",
+   "website": "https://dailydead.com",
+   "parent": null,
+   "onExplore": "On Explore: 1 review across 1 title.",
+   "weight": 3
+  },
+  {
+   "slug": "daily-express",
+   "name": "Daily Express",
+   "kind": "outlet",
+   "domain": "express.co.uk",
+   "website": "https://express.co.uk",
+   "parent": null,
+   "onExplore": "On Explore: 1 review across 1 title.",
+   "weight": 3
+  },
+  {
+   "slug": "dead-meat",
+   "name": "Dead Meat",
+   "kind": "outlet",
+   "domain": null,
+   "website": null,
+   "parent": null,
+   "onExplore": "On Explore: 3 press-tour videos across 3 titles.",
+   "weight": 3
+  },
+  {
+   "slug": "deep-focus-review",
+   "name": "Deep Focus Review",
+   "kind": "outlet",
+   "domain": "deepfocusreview.com",
+   "website": "https://deepfocusreview.com",
+   "parent": null,
+   "onExplore": "On Explore: 1 review across 1 title.",
+   "weight": 3
+  },
+  {
+   "slug": "democrat-and-chronicle",
+   "name": "Democrat and Chronicle",
+   "kind": "outlet",
+   "domain": null,
+   "website": null,
+   "parent": null,
+   "onExplore": "On Explore: 1 review across 1 title.",
+   "weight": 3
+  },
+  {
+   "slug": "denton-record-chronicle",
+   "name": "Denton Record-Chronicle",
+   "kind": "outlet",
+   "domain": "dentonrc.com",
+   "website": "https://dentonrc.com",
+   "parent": null,
+   "onExplore": "On Explore: 1 review across 1 title.",
+   "weight": 3
+  },
+  {
+   "slug": "dt-next",
+   "name": "DT Next",
+   "kind": "outlet",
+   "domain": "dtnext.in",
+   "website": "https://dtnext.in",
+   "parent": null,
+   "onExplore": "On Explore: 1 review across 1 title.",
+   "weight": 3
+  },
+  {
+   "slug": "e",
+   "name": "E!",
+   "kind": "outlet",
+   "domain": "eonline.com",
+   "website": "https://eonline.com",
+   "parent": null,
+   "onExplore": "On Explore: 1 review across 1 title.",
+   "weight": 3
+  },
+  {
+   "slug": "e-news",
+   "name": "E! News",
+   "kind": "outlet",
+   "domain": null,
+   "website": null,
+   "parent": null,
+   "onExplore": "On Explore: 3 press-tour videos across 2 titles.",
+   "weight": 3
+  },
+  {
+   "slug": "east-idaho-news",
+   "name": "East Idaho News",
+   "kind": "outlet",
+   "domain": "eastidahonews.com",
+   "website": "https://eastidahonews.com",
+   "parent": null,
+   "onExplore": "On Explore: 1 review across 1 title.",
+   "weight": 3
+  },
+  {
+   "slug": "el-mundo",
+   "name": "El Mundo",
+   "kind": "outlet",
+   "domain": "elmundo.es",
+   "website": "https://elmundo.es",
+   "parent": null,
+   "onExplore": "On Explore: 1 review across 1 title.",
+   "weight": 3
+  },
+  {
+   "slug": "el-periodico-de-catalunya",
+   "name": "El Periódico de Catalunya",
+   "kind": "outlet",
+   "domain": "elperiodico.com",
+   "website": "https://elperiodico.com",
+   "parent": null,
+   "onExplore": "On Explore: 1 review across 1 title.",
+   "weight": 3
+  },
+  {
+   "slug": "etalk",
+   "name": "Etalk",
+   "kind": "broadcaster",
+   "domain": null,
+   "website": null,
+   "parent": null,
+   "onExplore": "On Explore: 3 press-tour videos across 2 titles.",
+   "weight": 3
+  },
+  {
+   "slug": "extratv",
+   "name": "extratv",
+   "kind": "outlet",
+   "domain": null,
+   "website": null,
+   "parent": null,
+   "onExplore": "On Explore: 3 press-tour videos across 3 titles.",
+   "weight": 3
+  },
+  {
+   "slug": "eye-for-film",
+   "name": "Eye for Film",
+   "kind": "outlet",
+   "domain": "eyeforfilm.co.uk",
+   "website": "https://eyeforfilm.co.uk",
+   "parent": null,
+   "onExplore": "On Explore: 1 review across 1 title.",
+   "weight": 3
+  },
+  {
+   "slug": "fandomwire",
+   "name": "FandomWire",
+   "kind": "outlet",
+   "domain": "fandomwire.com",
+   "website": "https://fandomwire.com",
+   "parent": null,
+   "onExplore": "On Explore: 1 review across 1 title.",
+   "weight": 3
+  },
+  {
+   "slug": "film-at-lincoln-center",
+   "name": "Film at Lincoln Center",
+   "kind": "studio",
+   "domain": "filmlinc.org",
+   "website": "https://filmlinc.org",
+   "parent": null,
+   "onExplore": "On Explore: 3 press-tour videos across 3 titles.",
+   "weight": 3
+  },
+  {
+   "slug": "film-daily",
+   "name": "Film Daily",
+   "kind": "outlet",
+   "domain": null,
+   "website": null,
+   "parent": null,
+   "onExplore": "On Explore: 1 review across 1 title.",
+   "weight": 3
+  },
+  {
+   "slug": "film-threat",
+   "name": "Film Threat",
+   "kind": "outlet",
+   "domain": "filmthreat.com",
+   "website": "https://filmthreat.com",
+   "parent": null,
+   "onExplore": "On Explore: 1 review across 1 title.",
+   "weight": 3
+  },
+  {
+   "slug": "filmcritic-com",
+   "name": "Filmcritic.com",
+   "kind": "outlet",
+   "domain": null,
+   "website": null,
+   "parent": null,
+   "onExplore": "On Explore: 1 review across 1 title.",
+   "weight": 3
+  },
+  {
+   "slug": "films-fatale",
+   "name": "Films Fatale",
+   "kind": "outlet",
+   "domain": "filmsfatale.com",
+   "website": "https://filmsfatale.com",
+   "parent": null,
+   "onExplore": "On Explore: 1 review across 1 title.",
+   "weight": 3
+  },
+  {
+   "slug": "flick-filosopher",
+   "name": "Flick Filosopher",
+   "kind": "outlet",
+   "domain": "flickfilosopher.com",
+   "website": "https://flickfilosopher.com",
+   "parent": null,
+   "onExplore": "On Explore: 1 review across 1 title.",
+   "weight": 3
+  },
+  {
+   "slug": "fox-news",
+   "name": "Fox News",
+   "kind": "outlet",
+   "domain": "foxnews.com",
+   "website": "https://foxnews.com",
+   "parent": null,
+   "onExplore": "On Explore: 1 review across 1 title.",
+   "weight": 3
+  },
+  {
+   "slug": "gizmodo",
+   "name": "Gizmodo",
+   "kind": "outlet",
+   "domain": "gizmodo.com",
+   "website": "https://gizmodo.com",
+   "parent": null,
+   "onExplore": "On Explore: 1 review across 1 title.",
+   "weight": 3
+  },
+  {
+   "slug": "gq",
+   "name": "GQ",
+   "kind": "outlet",
+   "domain": null,
+   "website": null,
+   "parent": null,
+   "onExplore": "On Explore: 3 press-tour videos across 2 titles.",
+   "weight": 3
+  },
+  {
+   "slug": "harper-s-bazaar",
+   "name": "Harper's Bazaar",
+   "kind": "outlet",
+   "domain": "harpersbazaar.com.au",
+   "website": "https://harpersbazaar.com.au",
+   "parent": null,
+   "onExplore": "On Explore: 1 review across 1 title.",
+   "weight": 3
+  },
+  {
+   "slug": "hollywood-com",
+   "name": "Hollywood.com",
+   "kind": "outlet",
+   "domain": "hollywood.com",
+   "website": "https://hollywood.com",
+   "parent": null,
+   "onExplore": "On Explore: 1 review across 1 title.",
+   "weight": 3
+  },
+  {
+   "slug": "hollywood",
+   "name": "Hollywood+",
+   "kind": "outlet",
+   "domain": null,
+   "website": null,
+   "parent": null,
+   "onExplore": "On Explore: 3 press-tour videos across 3 titles.",
+   "weight": 3
+  },
+  {
+   "slug": "houston-chronicle",
+   "name": "Houston Chronicle",
+   "kind": "outlet",
+   "domain": "houstonchronicle.com",
+   "website": "https://houstonchronicle.com",
+   "parent": null,
+   "onExplore": "On Explore: 1 review across 1 title.",
+   "weight": 3
+  },
+  {
+   "slug": "huffpost",
+   "name": "HuffPost",
+   "kind": "outlet",
+   "domain": "huffpost.com",
+   "website": "https://huffpost.com",
+   "parent": null,
+   "onExplore": "On Explore: 1 review across 1 title.",
+   "weight": 3
+  },
+  {
+   "slug": "india-today",
+   "name": "India Today",
+   "kind": "outlet",
+   "domain": "indiatoday.in",
+   "website": "https://indiatoday.in",
+   "parent": null,
+   "onExplore": "On Explore: 1 review across 1 title.",
+   "weight": 3
+  },
+  {
+   "slug": "international-cinephile-society",
+   "name": "International Cinephile Society",
+   "kind": "outlet",
+   "domain": "icsfilm.org",
+   "website": "https://icsfilm.org",
+   "parent": null,
+   "onExplore": "On Explore: 1 review across 1 title.",
+   "weight": 3
+  },
+  {
+   "slug": "jacob-writes-forever",
+   "name": "Jacob Writes Forever",
+   "kind": "outlet",
+   "domain": "jacobwritesforever.com",
+   "website": "https://jacobwritesforever.com",
+   "parent": null,
+   "onExplore": "On Explore: 1 review across 1 title.",
+   "weight": 3
+  },
+  {
+   "slug": "james-agee-agee-on-film",
+   "name": "James Agee, Agee on Film",
+   "kind": "outlet",
+   "domain": null,
+   "website": null,
+   "parent": null,
+   "onExplore": "On Explore: 1 review across 1 title.",
+   "weight": 3
+  },
+  {
+   "slug": "joblo-animation-4k",
+   "name": "JoBlo Animation 4K",
+   "kind": "outlet",
+   "domain": null,
+   "website": null,
+   "parent": null,
+   "onExplore": "On Explore: 3 press-tour videos across 3 titles.",
+   "weight": 3
+  },
+  {
+   "slug": "khaleej-times",
+   "name": "Khaleej Times",
+   "kind": "outlet",
+   "domain": "khaleejtimes.com",
+   "website": "https://khaleejtimes.com",
+   "parent": null,
+   "onExplore": "On Explore: 1 review across 1 title.",
+   "weight": 3
+  },
+  {
+   "slug": "la-weekly",
+   "name": "LA Weekly",
+   "kind": "outlet",
+   "domain": "laweekly.com",
+   "website": "https://laweekly.com",
+   "parent": null,
+   "onExplore": "On Explore: 1 review across 1 title.",
+   "weight": 3
+  },
+  {
+   "slug": "le-monde",
+   "name": "Le Monde",
+   "kind": "outlet",
+   "domain": "lemonde.fr",
+   "website": "https://lemonde.fr",
+   "parent": null,
+   "onExplore": "On Explore: 1 review across 1 title.",
+   "weight": 3
+  },
+  {
+   "slug": "los-angeles-mirror",
+   "name": "Los Angeles Mirror",
+   "kind": "outlet",
+   "domain": null,
+   "website": null,
+   "parent": null,
+   "onExplore": "On Explore: 1 review across 1 title.",
+   "weight": 3
+  },
+  {
+   "slug": "mail-and-guardian-friday",
+   "name": "Mail & Guardian (Friday)",
+   "kind": "outlet",
+   "domain": "mg.co.za",
+   "website": "https://mg.co.za",
+   "parent": null,
+   "onExplore": "On Explore: 1 review across 1 title.",
+   "weight": 3
+  },
+  {
+   "slug": "miami-herald",
+   "name": "Miami Herald",
+   "kind": "outlet",
+   "domain": null,
+   "website": null,
+   "parent": null,
+   "onExplore": "On Explore: 1 review across 1 title.",
+   "weight": 3
+  },
+  {
+   "slug": "movie-gazette",
+   "name": "Movie Gazette",
+   "kind": "outlet",
+   "domain": null,
+   "website": null,
+   "parent": null,
+   "onExplore": "On Explore: 1 review across 1 title.",
+   "weight": 3
+  },
+  {
+   "slug": "moviefone",
+   "name": "Moviefone",
+   "kind": "outlet",
+   "domain": null,
+   "website": null,
+   "parent": null,
+   "onExplore": "On Explore: 3 press-tour videos across 3 titles.",
+   "weight": 3
+  },
+  {
+   "slug": "neon",
+   "name": "NEON",
+   "kind": "studio",
+   "domain": "neonrated.com",
+   "website": "https://neonrated.com",
+   "parent": null,
+   "onExplore": "On Explore: 3 press-tour videos across 3 titles.",
+   "weight": 3
+  },
+  {
+   "slug": "new-york",
+   "name": "New York",
+   "kind": "outlet",
+   "domain": null,
+   "website": null,
+   "parent": null,
+   "onExplore": "On Explore: 1 review across 1 title.",
+   "weight": 3
+  },
+  {
+   "slug": "new-york-daily-news",
+   "name": "New York Daily News",
+   "kind": "outlet",
+   "domain": "nydailynews.com",
+   "website": "https://nydailynews.com",
+   "parent": null,
+   "onExplore": "On Explore: 1 review across 1 title.",
+   "weight": 3
+  },
+  {
+   "slug": "new-york-post",
+   "name": "New York Post",
+   "kind": "outlet",
+   "domain": "nypost.com",
+   "website": "https://nypost.com",
+   "parent": null,
+   "onExplore": "On Explore: 1 review across 1 title.",
+   "weight": 3
+  },
+  {
+   "slug": "new-york-times",
+   "name": "New York Times",
+   "kind": "outlet",
+   "domain": "nytimes.com",
+   "website": "https://nytimes.com",
+   "parent": null,
+   "onExplore": "On Explore: 1 review across 1 title.",
+   "weight": 3
+  },
+  {
+   "slug": "new-zealand-international-film-festival",
+   "name": "New Zealand International Film Festival",
+   "kind": "festival",
+   "domain": "nziff.co.nz",
+   "website": "https://nziff.co.nz",
+   "parent": null,
+   "onExplore": "On Explore: 1 review across 0 titles.",
+   "weight": 3
+  },
+  {
+   "slug": "news24-season-3",
+   "name": "News24 (season 3)",
+   "kind": "outlet",
+   "domain": "news24.com",
+   "website": "https://news24.com",
+   "parent": null,
+   "onExplore": "On Explore: 1 review across 1 title.",
+   "weight": 3
+  },
+  {
+   "slug": "news24-the-lobola",
+   "name": "News24 (The Lobola)",
+   "kind": "outlet",
+   "domain": "news24.com",
+   "website": "https://news24.com",
+   "parent": null,
+   "onExplore": "On Explore: 1 review across 1 title.",
+   "weight": 3
+  },
+  {
+   "slug": "newsweek",
+   "name": "Newsweek",
+   "kind": "outlet",
+   "domain": "newsweek.com",
+   "website": "https://newsweek.com",
+   "parent": null,
+   "onExplore": "On Explore: 1 review across 1 title.",
+   "weight": 3
+  },
+  {
+   "slug": "newzroom-afrika",
+   "name": "Newzroom Afrika",
+   "kind": "outlet",
+   "domain": null,
+   "website": null,
+   "parent": null,
+   "onExplore": "On Explore: 3 press-tour videos across 3 titles.",
+   "weight": 3
+  },
+  {
+   "slug": "now-toronto",
+   "name": "NOW Toronto",
+   "kind": "outlet",
+   "domain": "nowtoronto.com",
+   "website": "https://nowtoronto.com",
+   "parent": null,
+   "onExplore": "On Explore: 1 review across 1 title.",
+   "weight": 3
+  },
+  {
+   "slug": "observer-media",
+   "name": "Observer Media",
+   "kind": "outlet",
+   "domain": "observer.com",
+   "website": "https://observer.com",
+   "parent": null,
+   "onExplore": "On Explore: 1 review across 1 title.",
+   "weight": 3
+  },
+  {
+   "slug": "outlook",
+   "name": "Outlook",
+   "kind": "outlet",
+   "domain": "outlookindia.com",
+   "website": "https://outlookindia.com",
+   "parent": null,
+   "onExplore": "On Explore: 1 review across 1 title.",
+   "weight": 3
+  },
+  {
+   "slug": "pitchfork",
+   "name": "Pitchfork",
+   "kind": "outlet",
+   "domain": "pitchfork.com",
+   "website": "https://pitchfork.com",
+   "parent": null,
+   "onExplore": "On Explore: 1 review across 1 title.",
+   "weight": 3
+  },
+  {
+   "slug": "pitchfork-media",
+   "name": "Pitchfork Media",
+   "kind": "outlet",
+   "domain": "pitchfork.com",
+   "website": "https://pitchfork.com",
+   "parent": null,
+   "onExplore": "On Explore: 1 review across 1 title.",
+   "weight": 3
+  },
+  {
+   "slug": "premium-times",
+   "name": "Premium Times",
+   "kind": "outlet",
+   "domain": "premiumtimesng.com",
+   "website": "https://premiumtimesng.com",
+   "parent": null,
+   "onExplore": "On Explore: 1 review across 1 title.",
+   "weight": 3
+  },
+  {
+   "slug": "purewow",
+   "name": "PureWow",
+   "kind": "outlet",
+   "domain": "purewow.com",
+   "website": "https://purewow.com",
+   "parent": null,
+   "onExplore": "On Explore: 1 review across 1 title.",
+   "weight": 3
+  },
+  {
+   "slug": "radio-times",
+   "name": "Radio Times",
+   "kind": "outlet",
+   "domain": "radiotimes.com",
+   "website": "https://radiotimes.com",
+   "parent": null,
+   "onExplore": "On Explore: 1 review across 1 title.",
+   "weight": 3
+  },
+  {
+   "slug": "randburg-sun",
+   "name": "Randburg Sun",
+   "kind": "outlet",
+   "domain": "citizen.co.za",
+   "website": "https://citizen.co.za",
+   "parent": null,
+   "onExplore": "On Explore: 1 review across 1 title.",
+   "weight": 3
+  },
+  {
+   "slug": "rediff-com",
+   "name": "Rediff.com",
+   "kind": "outlet",
+   "domain": "rediff.com",
+   "website": "https://rediff.com",
+   "parent": null,
+   "onExplore": "On Explore: 1 review across 1 title.",
+   "weight": 3
+  },
+  {
+   "slug": "reel-views",
+   "name": "Reel Views",
+   "kind": "outlet",
+   "domain": "reelviews.net",
+   "website": "https://reelviews.net",
+   "parent": null,
+   "onExplore": "On Explore: 1 review across 1 title.",
+   "weight": 3
+  },
+  {
+   "slug": "reelviews-movie-reviews",
+   "name": "Reelviews Movie Reviews",
+   "kind": "outlet",
+   "domain": "reelviews.net",
+   "website": "https://reelviews.net",
+   "parent": null,
+   "onExplore": "On Explore: 1 review across 1 title.",
+   "weight": 3
+  },
+  {
+   "slug": "refinery29",
+   "name": "Refinery29",
+   "kind": "outlet",
+   "domain": "refinery29.com",
+   "website": "https://refinery29.com",
+   "parent": null,
+   "onExplore": "On Explore: 1 review across 1 title.",
+   "weight": 3
+  },
+  {
+   "slug": "richardroeper-com",
+   "name": "RichardRoeper.com",
+   "kind": "outlet",
+   "domain": null,
+   "website": null,
+   "parent": null,
+   "onExplore": "On Explore: 1 review across 1 title.",
+   "weight": 3
+  },
+  {
+   "slug": "roger-ebert",
+   "name": "Roger Ebert",
+   "kind": "outlet",
+   "domain": "rogerebert.com",
+   "website": "https://rogerebert.com",
+   "parent": null,
+   "onExplore": "On Explore: 1 review across 1 title.",
+   "weight": 3
+  },
+  {
+   "slug": "roger-ebert-reviews",
+   "name": "Roger Ebert Reviews",
+   "kind": "outlet",
+   "domain": "rogerebert.com",
+   "website": "https://rogerebert.com",
+   "parent": null,
+   "onExplore": "On Explore: 1 review across 1 title.",
+   "weight": 3
+  },
+  {
+   "slug": "rte",
+   "name": "RTÉ",
+   "kind": "outlet",
+   "domain": "rte.ie",
+   "website": "https://rte.ie",
+   "parent": null,
+   "onExplore": "On Explore: 1 review across 1 title.",
+   "weight": 3
+  },
+  {
+   "slug": "sag-aftra-foundation",
+   "name": "SAG-AFTRA Foundation",
+   "kind": "outlet",
+   "domain": null,
+   "website": null,
+   "parent": null,
+   "onExplore": "On Explore: 3 press-tour videos across 3 titles.",
+   "weight": 3
+  },
+  {
+   "slug": "san-francisco-examiner",
+   "name": "San Francisco Examiner",
+   "kind": "outlet",
+   "domain": null,
+   "website": null,
+   "parent": null,
+   "onExplore": "On Explore: 1 review across 1 title.",
+   "weight": 3
+  },
+  {
+   "slug": "screenanarchy",
+   "name": "ScreenAnarchy",
+   "kind": "outlet",
+   "domain": "screenanarchy.com",
+   "website": "https://screenanarchy.com",
+   "parent": null,
+   "onExplore": "On Explore: 1 review across 1 title.",
+   "weight": 3
+  },
+  {
+   "slug": "screencrush",
+   "name": "ScreenCrush",
+   "kind": "outlet",
+   "domain": "screencrush.com",
+   "website": "https://screencrush.com",
+   "parent": null,
+   "onExplore": "On Explore: 1 review across 1 title.",
+   "weight": 3
+  },
+  {
+   "slug": "secnenow",
+   "name": "SecneNow",
+   "kind": "outlet",
+   "domain": "scenenow.com",
+   "website": "https://scenenow.com",
+   "parent": null,
+   "onExplore": "On Explore: 1 review across 1 title.",
+   "weight": 3
+  },
+  {
+   "slug": "senses-of-cinema",
+   "name": "Senses of Cinema",
+   "kind": "outlet",
+   "domain": "sensesofcinema.com",
+   "website": "https://sensesofcinema.com",
+   "parent": null,
+   "onExplore": "On Explore: 1 review across 1 title.",
+   "weight": 3
+  },
+  {
+   "slug": "seongyong-s-private-place-seongyong-cho",
+   "name": "Seongyong's Private Place (Seongyong Cho)",
+   "kind": "outlet",
+   "domain": "kaist455.com",
+   "website": "https://kaist455.com",
+   "parent": null,
+   "onExplore": "On Explore: 1 review across 0 titles.",
+   "weight": 3
+  },
+  {
+   "slug": "slashfilm",
+   "name": "SlashFilm",
+   "kind": "outlet",
+   "domain": "slashfilm.com",
+   "website": "https://slashfilm.com",
+   "parent": null,
+   "onExplore": "On Explore: 1 review across 0 titles.",
+   "weight": 3
+  },
+  {
+   "slug": "sounds-of-cinema",
+   "name": "Sounds of Cinema",
+   "kind": "outlet",
+   "domain": "soundsofcinema.com",
+   "website": "https://soundsofcinema.com",
+   "parent": null,
+   "onExplore": "On Explore: 1 review across 1 title.",
+   "weight": 3
+  },
+  {
+   "slug": "south-china-morning-post",
+   "name": "South China Morning Post",
+   "kind": "outlet",
+   "domain": "scmp.com",
+   "website": "https://scmp.com",
+   "parent": null,
+   "onExplore": "On Explore: 1 review across 1 title.",
+   "weight": 3
+  },
+  {
+   "slug": "st-petersburg-times",
+   "name": "St. Petersburg Times",
+   "kind": "outlet",
+   "domain": null,
+   "website": null,
+   "parent": null,
+   "onExplore": "On Explore: 1 review across 1 title.",
+   "weight": 3
+  },
+  {
+   "slug": "sunday-people",
+   "name": "Sunday People",
+   "kind": "outlet",
+   "domain": null,
+   "website": null,
+   "parent": null,
+   "onExplore": "On Explore: 1 review across 1 title.",
+   "weight": 3
+  },
+  {
+   "slug": "sur",
+   "name": "Sur",
+   "kind": "outlet",
+   "domain": "canaltrans.com",
+   "website": "https://canaltrans.com",
+   "parent": null,
+   "onExplore": "On Explore: 1 review across 1 title.",
+   "weight": 3
+  },
+  {
+   "slug": "techradar",
+   "name": "TechRadar",
+   "kind": "outlet",
+   "domain": "techradar.com",
+   "website": "https://techradar.com",
+   "parent": null,
+   "onExplore": "On Explore: 1 review across 1 title.",
+   "weight": 3
+  },
+  {
+   "slug": "the-africa-report",
+   "name": "The Africa Report",
+   "kind": "outlet",
+   "domain": "theafricareport.com",
+   "website": "https://theafricareport.com",
+   "parent": null,
+   "onExplore": "On Explore: 1 review across 1 title.",
+   "weight": 3
+  },
+  {
+   "slug": "the-age",
+   "name": "The Age",
+   "kind": "outlet",
+   "domain": "theage.com.au",
+   "website": "https://theage.com.au",
+   "parent": null,
+   "onExplore": "On Explore: 1 review across 1 title.",
+   "weight": 3
+  },
+  {
+   "slug": "the-american-prospect",
+   "name": "The American Prospect",
+   "kind": "outlet",
+   "domain": "prospect.org",
+   "website": "https://prospect.org",
+   "parent": null,
+   "onExplore": "On Explore: 1 review across 1 title.",
+   "weight": 3
+  },
+  {
+   "slug": "the-arizona-republic",
+   "name": "The Arizona Republic",
+   "kind": "outlet",
+   "domain": null,
+   "website": null,
+   "parent": null,
+   "onExplore": "On Explore: 1 review across 1 title.",
+   "weight": 3
+  },
+  {
+   "slug": "the-asian-cinema-critic",
+   "name": "The Asian Cinema Critic",
+   "kind": "outlet",
+   "domain": "theasiancinemacritic.com",
+   "website": "https://theasiancinemacritic.com",
+   "parent": null,
+   "onExplore": "On Explore: 1 review across 0 titles.",
+   "weight": 3
+  },
+  {
+   "slug": "the-atlantic-monthly",
+   "name": "The Atlantic Monthly",
+   "kind": "outlet",
+   "domain": "theatlantic.com",
+   "website": "https://theatlantic.com",
+   "parent": null,
+   "onExplore": "On Explore: 1 review across 1 title.",
+   "weight": 3
+  },
+  {
+   "slug": "the-au-review",
+   "name": "The AU Review",
+   "kind": "outlet",
+   "domain": "theaureview.com",
+   "website": "https://theaureview.com",
+   "parent": null,
+   "onExplore": "On Explore: 1 review across 1 title.",
+   "weight": 3
+  },
+  {
+   "slug": "the-austin-chronicle",
+   "name": "The Austin Chronicle",
+   "kind": "outlet",
+   "domain": "austinchronicle.com",
+   "website": "https://austinchronicle.com",
+   "parent": null,
+   "onExplore": "On Explore: 1 review across 1 title.",
+   "weight": 3
+  },
+  {
+   "slug": "the-bulwark",
+   "name": "The Bulwark",
+   "kind": "outlet",
+   "domain": "thebulwark.com",
+   "website": "https://thebulwark.com",
+   "parent": null,
+   "onExplore": "On Explore: 1 review across 1 title.",
+   "weight": 3
+  },
+  {
+   "slug": "the-chicago-tribune",
+   "name": "The Chicago Tribune",
+   "kind": "outlet",
+   "domain": null,
+   "website": null,
+   "parent": null,
+   "onExplore": "On Explore: 1 review across 1 title.",
+   "weight": 3
+  },
+  {
+   "slug": "the-criterion-collection",
+   "name": "The Criterion Collection",
+   "kind": "outlet",
+   "domain": "criterion.com",
+   "website": "https://criterion.com",
+   "parent": null,
+   "onExplore": "On Explore: 1 review across 1 title.",
+   "weight": 3
+  },
+  {
+   "slug": "the-denver-post",
+   "name": "The Denver Post",
+   "kind": "outlet",
+   "domain": "denverpost.com",
+   "website": "https://denverpost.com",
+   "parent": null,
+   "onExplore": "On Explore: 1 review across 1 title.",
+   "weight": 3
+  },
+  {
+   "slug": "the-envoy-web",
+   "name": "The Envoy Web",
+   "kind": "outlet",
+   "domain": "theenvoyweb.com",
+   "website": "https://theenvoyweb.com",
+   "parent": null,
+   "onExplore": "On Explore: 1 review across 1 title.",
+   "weight": 3
+  },
+  {
+   "slug": "the-graham-norton-show",
+   "name": "The Graham Norton Show",
+   "kind": "outlet",
+   "domain": null,
+   "website": null,
+   "parent": null,
+   "onExplore": "On Explore: 3 press-tour videos across 3 titles.",
+   "weight": 3
+  },
+  {
+   "slug": "the-herald",
+   "name": "The Herald",
+   "kind": "outlet",
+   "domain": "heraldnet.com",
+   "website": "https://heraldnet.com",
+   "parent": null,
+   "onExplore": "On Explore: 1 review across 1 title.",
+   "weight": 3
+  },
+  {
+   "slug": "the-korea-times",
+   "name": "The Korea Times",
+   "kind": "outlet",
+   "domain": "koreatimes.co.kr",
+   "website": "https://koreatimes.co.kr",
+   "parent": null,
+   "onExplore": "On Explore: 1 review across 0 titles.",
+   "weight": 3
+  },
+  {
+   "slug": "the-los-angeles-times",
+   "name": "The Los Angeles Times",
+   "kind": "outlet",
+   "domain": null,
+   "website": null,
+   "parent": null,
+   "onExplore": "On Explore: 1 review across 1 title.",
+   "weight": 3
+  },
+  {
+   "slug": "the-macon-telegraph",
+   "name": "The Macon Telegraph",
+   "kind": "outlet",
+   "domain": null,
+   "website": null,
+   "parent": null,
+   "onExplore": "On Explore: 1 review across 1 title.",
+   "weight": 3
+  },
+  {
+   "slug": "the-new-republic",
+   "name": "The New Republic",
+   "kind": "outlet",
+   "domain": null,
+   "website": null,
+   "parent": null,
+   "onExplore": "On Explore: 1 review across 1 title.",
+   "weight": 3
+  },
+  {
+   "slug": "the-nightly",
+   "name": "The Nightly",
+   "kind": "outlet",
+   "domain": "thenightly.com.au",
+   "website": "https://thenightly.com.au",
+   "parent": null,
+   "onExplore": "On Explore: 1 review across 1 title.",
+   "weight": 3
+  },
+  {
+   "slug": "the-seattle-times",
+   "name": "The Seattle Times",
+   "kind": "outlet",
+   "domain": "seattletimes.com",
+   "website": "https://seattletimes.com",
+   "parent": null,
+   "onExplore": "On Explore: 1 review across 1 title.",
+   "weight": 3
+  },
+  {
+   "slug": "the-star-ledger",
+   "name": "The Star-Ledger",
+   "kind": "outlet",
+   "domain": "nj.com",
+   "website": "https://nj.com",
+   "parent": null,
+   "onExplore": "On Explore: 1 review across 1 title.",
+   "weight": 3
+  },
+  {
+   "slug": "the-sydney-morning-herald",
+   "name": "The Sydney Morning Herald",
+   "kind": "outlet",
+   "domain": "smh.com.au",
+   "website": "https://smh.com.au",
+   "parent": null,
+   "onExplore": "On Explore: 1 review across 1 title.",
+   "weight": 3
+  },
+  {
+   "slug": "the-telegraph-india",
+   "name": "The Telegraph (India)",
+   "kind": "outlet",
+   "domain": "t2online.in",
+   "website": "https://t2online.in",
+   "parent": null,
+   "onExplore": "On Explore: 1 review across 1 title.",
+   "weight": 3
+  },
+  {
+   "slug": "the-times-of",
+   "name": "The Times of",
+   "kind": "outlet",
+   "domain": "indiatimes.com",
+   "website": "https://indiatimes.com",
+   "parent": null,
+   "onExplore": "On Explore: 1 review across 1 title.",
+   "weight": 3
+  },
+  {
+   "slug": "the-verge",
+   "name": "The Verge",
+   "kind": "outlet",
+   "domain": "theverge.com",
+   "website": "https://theverge.com",
+   "parent": null,
+   "onExplore": "On Explore: 1 review across 1 title.",
+   "weight": 3
+  },
+  {
+   "slug": "the-washington-times",
+   "name": "The Washington Times",
+   "kind": "outlet",
+   "domain": "washingtontimes.com",
+   "website": "https://washingtontimes.com",
+   "parent": null,
+   "onExplore": "On Explore: 1 review across 1 title.",
+   "weight": 3
+  },
+  {
+   "slug": "thecable-lifestyle",
+   "name": "TheCable Lifestyle",
+   "kind": "outlet",
+   "domain": "thecable.ng",
+   "website": "https://thecable.ng",
+   "parent": null,
+   "onExplore": "On Explore: 1 review across 1 title.",
+   "weight": 3
+  },
+  {
+   "slug": "time-out-worldwide",
+   "name": "Time Out Worldwide",
+   "kind": "outlet",
+   "domain": "timeout.com",
+   "website": "https://timeout.com",
+   "parent": null,
+   "onExplore": "On Explore: 1 review across 1 title.",
+   "weight": 3
+  },
+  {
+   "slug": "times-herald",
+   "name": "Times Herald",
+   "kind": "outlet",
+   "domain": "timesherald.com",
+   "website": "https://timesherald.com",
+   "parent": null,
+   "onExplore": "On Explore: 1 review across 1 title.",
+   "weight": 3
+  },
+  {
+   "slug": "tvguide-com",
+   "name": "TVGuide.com",
+   "kind": "outlet",
+   "domain": "tvguide.com",
+   "website": "https://tvguide.com",
+   "parent": null,
+   "onExplore": "On Explore: 1 review across 1 title.",
+   "weight": 3
+  },
+  {
+   "slug": "wired",
+   "name": "WIRED",
+   "kind": "outlet",
+   "domain": "wired.com",
+   "website": "https://wired.com",
+   "parent": null,
+   "onExplore": "On Explore: 1 article, 1 press-tour video across 2 titles.",
+   "weight": 3
+  },
+  {
+   "slug": "www-bbc-co-uk",
+   "name": "www.bbc.co.uk",
+   "kind": "outlet",
+   "domain": "bbc.co.uk",
+   "website": "https://bbc.co.uk",
+   "parent": null,
+   "onExplore": "On Explore: 1 review across 1 title.",
+   "weight": 3
+  },
+  {
+   "slug": "www-rogerebert-com",
+   "name": "www.rogerebert.com",
+   "kind": "outlet",
+   "domain": "rogerebert.com",
+   "website": "https://rogerebert.com",
+   "parent": null,
+   "onExplore": "On Explore: 1 review across 1 title.",
+   "weight": 3
+  },
+  {
+   "slug": "vanity-fair-magazine",
+   "name": "[[Vanity Fair (magazine)",
+   "kind": "outlet",
+   "domain": "vanityfair.com",
+   "website": "https://vanityfair.com",
+   "parent": null,
+   "onExplore": "On Explore: 1 article across 1 title.",
+   "weight": 2
+  },
+  {
+   "slug": "abs-cbn-news",
+   "name": "ABS-CBN News",
+   "kind": "outlet",
+   "domain": "abs-cbn.com",
+   "website": "https://abs-cbn.com",
+   "parent": null,
+   "onExplore": "On Explore: 1 article across 1 title.",
+   "weight": 2
+  },
+  {
+   "slug": "afi-catalog-of-feature-films",
+   "name": "AFI Catalog of Feature Films",
+   "kind": "outlet",
+   "domain": "afi.com",
+   "website": "https://afi.com",
+   "parent": null,
+   "onExplore": "On Explore: 1 article across 1 title.",
+   "weight": 2
+  },
+  {
+   "slug": "africa-world-press",
+   "name": "Africa World Press",
+   "kind": "outlet",
+   "domain": null,
+   "website": null,
+   "parent": null,
+   "onExplore": "On Explore: 1 article across 1 title.",
+   "weight": 2
+  },
+  {
+   "slug": "african-folder",
+   "name": "African Folder",
+   "kind": "outlet",
+   "domain": "africanfolder.com",
+   "website": "https://africanfolder.com",
+   "parent": null,
+   "onExplore": "On Explore: 1 article across 1 title.",
+   "weight": 2
+  },
+  {
+   "slug": "altfilmguide-com",
+   "name": "AltFilmGuide.com",
+   "kind": "outlet",
+   "domain": "altfg.com",
+   "website": "https://altfg.com",
+   "parent": null,
+   "onExplore": "On Explore: 1 article across 1 title.",
+   "weight": 2
+  },
+  {
+   "slug": "alumnus-caltech-edu",
+   "name": "alumnus.caltech.edu",
+   "kind": "outlet",
+   "domain": null,
+   "website": null,
+   "parent": null,
+   "onExplore": "On Explore: 1 article across 1 title.",
+   "weight": 2
+  },
+  {
+   "slug": "amc",
+   "name": "AMC",
+   "kind": "outlet",
+   "domain": "filmsite.org",
+   "website": "https://filmsite.org",
+   "parent": null,
+   "onExplore": "On Explore: 1 article across 1 title.",
+   "weight": 2
+  },
+  {
+   "slug": "amc-filmsite",
+   "name": "AMC Filmsite",
+   "kind": "outlet",
+   "domain": "filmsite.org",
+   "website": "https://filmsite.org",
+   "parent": null,
+   "onExplore": "On Explore: 1 article across 1 title.",
+   "weight": 2
+  },
+  {
+   "slug": "animation-world-network",
+   "name": "Animation World Network",
+   "kind": "outlet",
+   "domain": "awn.com",
+   "website": "https://awn.com",
+   "parent": null,
+   "onExplore": "On Explore: 1 article across 1 title.",
+   "weight": 2
+  },
+  {
+   "slug": "arizona-quarterly",
+   "name": "Arizona Quarterly",
+   "kind": "outlet",
+   "domain": "jhu.edu",
+   "website": "https://jhu.edu",
+   "parent": null,
+   "onExplore": "On Explore: 1 article across 1 title.",
+   "weight": 2
+  },
+  {
+   "slug": "bafta",
+   "name": "BAFTA",
+   "kind": "outlet",
+   "domain": null,
+   "website": null,
+   "parent": null,
+   "onExplore": "On Explore: 2 press-tour videos across 2 titles.",
+   "weight": 2
+  },
+  {
+   "slug": "bbc-archive",
+   "name": "BBC Archive",
+   "kind": "broadcaster",
+   "domain": null,
+   "website": null,
+   "parent": null,
+   "onExplore": "On Explore: 2 press-tour videos across 2 titles.",
+   "weight": 2
+  },
+  {
+   "slug": "bbc-newsround",
+   "name": "BBC Newsround",
+   "kind": "broadcaster",
+   "domain": null,
+   "website": null,
+   "parent": null,
+   "onExplore": "On Explore: 2 press-tour videos across 2 titles.",
+   "weight": 2
+  },
+  {
+   "slug": "beaver-county-times",
+   "name": "Beaver County Times",
+   "kind": "outlet",
+   "domain": null,
+   "website": null,
+   "parent": null,
+   "onExplore": "On Explore: 1 article across 1 title.",
+   "weight": 2
+  },
+  {
+   "slug": "berliner-festspiele",
+   "name": "Berliner Festspiele",
+   "kind": "outlet",
+   "domain": "berlinerfestspiele.de",
+   "website": "https://berlinerfestspiele.de",
+   "parent": null,
+   "onExplore": "On Explore: 1 article across 1 title.",
+   "weight": 2
+  },
+  {
+   "slug": "black-camera",
+   "name": "Black Camera",
+   "kind": "outlet",
+   "domain": null,
+   "website": null,
+   "parent": null,
+   "onExplore": "On Explore: 1 article across 1 title.",
+   "weight": 2
+  },
+  {
+   "slug": "blavity",
+   "name": "Blavity",
+   "kind": "outlet",
+   "domain": "blavity.com",
+   "website": "https://blavity.com",
+   "parent": null,
+   "onExplore": "On Explore: 1 article across 1 title.",
+   "weight": 2
+  },
+  {
+   "slug": "bona-magazine",
+   "name": "Bona Magazine",
+   "kind": "outlet",
+   "domain": "bona.co.za",
+   "website": "https://bona.co.za",
+   "parent": null,
+   "onExplore": "On Explore: 1 article across 1 title.",
+   "weight": 2
+  },
+  {
+   "slug": "boston-globe",
+   "name": "Boston Globe",
+   "kind": "outlet",
+   "domain": "bostonglobe.com",
+   "website": "https://bostonglobe.com",
+   "parent": null,
+   "onExplore": "On Explore: 1 article across 1 title.",
+   "weight": 2
+  },
+  {
+   "slug": "box-office-prophets",
+   "name": "Box Office Prophets",
+   "kind": "outlet",
+   "domain": "boxofficeprophets.com",
+   "website": "https://boxofficeprophets.com",
+   "parent": null,
+   "onExplore": "On Explore: 1 article across 1 title.",
+   "weight": 2
+  },
+  {
+   "slug": "briefly-south-african-news",
+   "name": "Briefly - South African News",
+   "kind": "outlet",
+   "domain": "briefly.co.za",
+   "website": "https://briefly.co.za",
+   "parent": null,
+   "onExplore": "On Explore: 1 article across 1 title.",
+   "weight": 2
+  },
+  {
+   "slug": "bright-lights-film-journal",
+   "name": "Bright Lights Film Journal",
+   "kind": "outlet",
+   "domain": "brightlightsfilm.com",
+   "website": "https://brightlightsfilm.com",
+   "parent": null,
+   "onExplore": "On Explore: 1 article across 1 title.",
+   "weight": 2
+  },
+  {
+   "slug": "britannica-presents-all-about-oscar",
+   "name": "Britannica Presents: All About Oscar",
+   "kind": "outlet",
+   "domain": null,
+   "website": null,
+   "parent": null,
+   "onExplore": "On Explore: 1 article across 1 title.",
+   "weight": 2
+  },
+  {
+   "slug": "broadway-books",
+   "name": "Broadway Books",
+   "kind": "outlet",
+   "domain": null,
+   "website": null,
+   "parent": null,
+   "onExplore": "On Explore: 1 article across 1 title.",
+   "weight": 2
+  },
+  {
+   "slug": "business-insider",
+   "name": "Business Insider",
+   "kind": "outlet",
+   "domain": "businessinsider.com",
+   "website": "https://businessinsider.com",
+   "parent": null,
+   "onExplore": "On Explore: 1 article across 1 title.",
+   "weight": 2
+  },
+  {
+   "slug": "cartoon-brew",
+   "name": "Cartoon Brew",
+   "kind": "outlet",
+   "domain": "cartoonbrew.com",
+   "website": "https://cartoonbrew.com",
+   "parent": null,
+   "onExplore": "On Explore: 1 article across 1 title.",
+   "weight": 2
+  },
+  {
+   "slug": "cbs-news",
+   "name": "CBS News",
+   "kind": "broadcaster",
+   "domain": null,
+   "website": null,
+   "parent": null,
+   "onExplore": "On Explore: 2 press-tour videos across 2 titles.",
+   "weight": 2
+  },
+  {
+   "slug": "chris-stuckmann",
+   "name": "Chris Stuckmann",
+   "kind": "outlet",
+   "domain": null,
+   "website": null,
+   "parent": null,
+   "onExplore": "On Explore: 2 press-tour videos across 0 titles.",
+   "weight": 2
+  },
+  {
+   "slug": "cj-enm",
+   "name": "CJ ENM",
+   "kind": "studio",
+   "domain": null,
+   "website": null,
+   "parent": null,
+   "onExplore": "On Explore: 2 press-tour videos across 0 titles.",
+   "weight": 2
+  },
+  {
+   "slug": "cnbc",
+   "name": "CNBC",
+   "kind": "outlet",
+   "domain": "cnbc.com",
+   "website": "https://cnbc.com",
+   "parent": null,
+   "onExplore": "On Explore: 1 article across 1 title.",
+   "weight": 2
+  },
+  {
+   "slug": "collider-ladies-night",
+   "name": "Collider Ladies Night",
+   "kind": "outlet",
+   "domain": null,
+   "website": null,
+   "parent": null,
+   "onExplore": "On Explore: 2 press-tour videos across 2 titles.",
+   "weight": 2
+  },
+  {
+   "slug": "comicbookmovie-com",
+   "name": "ComicBookMovie.com",
+   "kind": "outlet",
+   "domain": "comicbookmovie.com",
+   "website": "https://comicbookmovie.com",
+   "parent": null,
+   "onExplore": "On Explore: 1 article across 1 title.",
+   "weight": 2
+  },
+  {
+   "slug": "complex",
+   "name": "Complex",
+   "kind": "outlet",
+   "domain": "complex.com",
+   "website": "https://complex.com",
+   "parent": null,
+   "onExplore": "On Explore: 1 article across 1 title.",
+   "weight": 2
+  },
+  {
+   "slug": "daily-trust",
+   "name": "Daily Trust",
+   "kind": "outlet",
+   "domain": "dailytrust.com",
+   "website": "https://dailytrust.com",
+   "parent": null,
+   "onExplore": "On Explore: 1 article across 1 title.",
+   "weight": 2
+  },
+  {
+   "slug": "dc",
+   "name": "DC",
+   "kind": "outlet",
+   "domain": null,
+   "website": null,
+   "parent": null,
+   "onExplore": "On Explore: 2 press-tour videos across 2 titles.",
+   "weight": 2
+  },
+  {
+   "slug": "double-toasted",
+   "name": "Double Toasted",
+   "kind": "outlet",
+   "domain": null,
+   "website": null,
+   "parent": null,
+   "onExplore": "On Explore: 2 press-tour videos across 1 title.",
+   "weight": 2
+  },
+  {
+   "slug": "dstv",
+   "name": "DStv",
+   "kind": "outlet",
+   "domain": "dstv.com",
+   "website": "https://dstv.com",
+   "parent": null,
+   "onExplore": "On Explore: 1 article across 1 title.",
+   "weight": 2
+  },
+  {
+   "slug": "eiga-com",
+   "name": "Eiga.com",
+   "kind": "outlet",
+   "domain": "eiga.com",
+   "website": "https://eiga.com",
+   "parent": null,
+   "onExplore": "On Explore: 1 article across 1 title.",
+   "weight": 2
+  },
+  {
+   "slug": "feminism-in",
+   "name": "Feminism in",
+   "kind": "outlet",
+   "domain": "feminisminindia.com",
+   "website": "https://feminisminindia.com",
+   "parent": null,
+   "onExplore": "On Explore: 1 article across 1 title.",
+   "weight": 2
+  },
+  {
+   "slug": "film-stories",
+   "name": "Film Stories",
+   "kind": "outlet",
+   "domain": "filmstories.co.uk",
+   "website": "https://filmstories.co.uk",
+   "parent": null,
+   "onExplore": "On Explore: 1 article across 1 title.",
+   "weight": 2
+  },
+  {
+   "slug": "filmdoo",
+   "name": "FilmDoo",
+   "kind": "outlet",
+   "domain": "filmdoo.com",
+   "website": "https://filmdoo.com",
+   "parent": null,
+   "onExplore": "On Explore: 1 article across 1 title.",
+   "weight": 2
+  },
+  {
+   "slug": "filmhounds",
+   "name": "FilmHounds",
+   "kind": "outlet",
+   "domain": "filmhounds.co.uk",
+   "website": "https://filmhounds.co.uk",
+   "parent": null,
+   "onExplore": "On Explore: 1 article across 1 title.",
+   "weight": 2
+  },
+  {
+   "slug": "filmsite",
+   "name": "Filmsite",
+   "kind": "outlet",
+   "domain": "filmsite.org",
+   "website": "https://filmsite.org",
+   "parent": null,
+   "onExplore": "On Explore: 1 article across 1 title.",
+   "weight": 2
+  },
+  {
+   "slug": "filmsite-org",
+   "name": "filmsite.org",
+   "kind": "outlet",
+   "domain": "filmsite.org",
+   "website": "https://filmsite.org",
+   "parent": null,
+   "onExplore": "On Explore: 1 article across 1 title.",
+   "weight": 2
+  },
+  {
+   "slug": "fotogramas",
+   "name": "Fotogramas",
+   "kind": "outlet",
+   "domain": "fotogramas.es",
+   "website": "https://fotogramas.es",
+   "parent": null,
+   "onExplore": "On Explore: 1 article across 1 title.",
+   "weight": 2
+  },
+  {
+   "slug": "france-24",
+   "name": "FRANCE 24",
+   "kind": "outlet",
+   "domain": null,
+   "website": null,
+   "parent": null,
+   "onExplore": "On Explore: 2 press-tour videos across 1 title.",
+   "weight": 2
+  },
+  {
+   "slug": "gallup",
+   "name": "Gallup",
+   "kind": "outlet",
+   "domain": "gallup.com",
+   "website": "https://gallup.com",
+   "parent": null,
+   "onExplore": "On Explore: 1 article across 1 title.",
+   "weight": 2
+  },
+  {
+   "slug": "gold-derby",
+   "name": "Gold Derby",
+   "kind": "outlet",
+   "domain": "goldderby.com",
+   "website": "https://goldderby.com",
+   "parent": null,
+   "onExplore": "On Explore: 1 article across 1 title.",
+   "weight": 2
+  },
+  {
+   "slug": "hollywoodstreams",
+   "name": "hollywoodstreams",
+   "kind": "outlet",
+   "domain": null,
+   "website": null,
+   "parent": null,
+   "onExplore": "On Explore: 2 press-tour videos across 1 title.",
+   "weight": 2
+  },
+  {
+   "slug": "hypress",
+   "name": "Hypress",
+   "kind": "outlet",
+   "domain": "hypresslive.com",
+   "website": "https://hypresslive.com",
+   "parent": null,
+   "onExplore": "On Explore: 1 article across 1 title.",
+   "weight": 2
+  },
+  {
+   "slug": "i-d",
+   "name": "i-D",
+   "kind": "outlet",
+   "domain": "i-d.co",
+   "website": "https://i-d.co",
+   "parent": null,
+   "onExplore": "On Explore: 1 article across 1 title.",
+   "weight": 2
+  },
+  {
+   "slug": "if-magazine",
+   "name": "IF Magazine",
+   "kind": "outlet",
+   "domain": "if.com.au",
+   "website": "https://if.com.au",
+   "parent": null,
+   "onExplore": "On Explore: 1 article across 1 title.",
+   "weight": 2
+  },
+  {
+   "slug": "jake-s-takes",
+   "name": "Jake's Takes",
+   "kind": "outlet",
+   "domain": null,
+   "website": null,
+   "parent": null,
+   "onExplore": "On Explore: 2 press-tour videos across 2 titles.",
+   "weight": 2
+  },
+  {
+   "slug": "jennifer-hudson-show",
+   "name": "Jennifer Hudson Show",
+   "kind": "outlet",
+   "domain": null,
+   "website": null,
+   "parent": null,
+   "onExplore": "On Explore: 2 press-tour videos across 2 titles.",
+   "weight": 2
+  },
+  {
+   "slug": "jimmy-kimmel-live",
+   "name": "Jimmy Kimmel Live",
+   "kind": "broadcaster",
+   "domain": null,
+   "website": null,
+   "parent": null,
+   "onExplore": "On Explore: 2 press-tour videos across 1 title.",
+   "weight": 2
+  },
+  {
+   "slug": "josh-horowitz",
+   "name": "Josh Horowitz",
+   "kind": "outlet",
+   "domain": null,
+   "website": null,
+   "parent": null,
+   "onExplore": "On Explore: 2 press-tour videos across 2 titles.",
+   "weight": 2
+  },
+  {
+   "slug": "journal-of-african-cultural-studies",
+   "name": "Journal of African Cultural Studies",
+   "kind": "outlet",
+   "domain": "doi.org",
+   "website": "https://doi.org",
+   "parent": null,
+   "onExplore": "On Explore: 1 article across 1 title.",
+   "weight": 2
+  },
+  {
+   "slug": "kermode-and-mayo-s-take",
+   "name": "Kermode and Mayo's Take",
+   "kind": "outlet",
+   "domain": null,
+   "website": null,
+   "parent": null,
+   "onExplore": "On Explore: 2 press-tour videos across 1 title.",
+   "weight": 2
+  },
+  {
+   "slug": "korean-film-council",
+   "name": "Korean Film Council",
+   "kind": "outlet",
+   "domain": "or.kr",
+   "website": "https://or.kr",
+   "parent": null,
+   "onExplore": "On Explore: 1 article across 1 title.",
+   "weight": 2
+  },
+  {
+   "slug": "la-furia-umana",
+   "name": "La Furia Umana",
+   "kind": "outlet",
+   "domain": "lafuriaumana.it",
+   "website": "https://lafuriaumana.it",
+   "parent": null,
+   "onExplore": "On Explore: 1 article across 1 title.",
+   "weight": 2
+  },
+  {
+   "slug": "ladbible-entertainment",
+   "name": "LADbible Entertainment",
+   "kind": "studio",
+   "domain": null,
+   "website": null,
+   "parent": null,
+   "onExplore": "On Explore: 2 press-tour videos across 2 titles.",
+   "weight": 2
+  },
+  {
+   "slug": "liberty",
+   "name": "Liberty",
+   "kind": "outlet",
+   "domain": null,
+   "website": null,
+   "parent": null,
+   "onExplore": "On Explore: 1 article across 1 title.",
+   "weight": 2
+  },
+  {
+   "slug": "life",
+   "name": "Life",
+   "kind": "outlet",
+   "domain": "news24.com",
+   "website": "https://news24.com",
+   "parent": null,
+   "onExplore": "On Explore: 1 article across 1 title.",
+   "weight": 2
+  },
+  {
+   "slug": "los-angeles-times-en-espanol",
+   "name": "Los Angeles Times en Español",
+   "kind": "outlet",
+   "domain": "latimes.com",
+   "website": "https://latimes.com",
+   "parent": null,
+   "onExplore": "On Explore: 1 article across 1 title.",
+   "weight": 2
+  },
+  {
+   "slug": "mandatory",
+   "name": "Mandatory",
+   "kind": "outlet",
+   "domain": "mandatory.com",
+   "website": "https://mandatory.com",
+   "parent": null,
+   "onExplore": "On Explore: 1 article across 1 title.",
+   "weight": 2
+  },
+  {
+   "slug": "margaret-herrick-library-digital-collections",
+   "name": "Margaret Herrick Library Digital Collections",
+   "kind": "outlet",
+   "domain": "oscars.org",
+   "website": "https://oscars.org",
+   "parent": null,
+   "onExplore": "On Explore: 1 article across 1 title.",
+   "weight": 2
+  },
+  {
+   "slug": "marvel-entertainment",
+   "name": "Marvel Entertainment",
+   "kind": "studio",
+   "domain": null,
+   "website": null,
+   "parent": null,
+   "onExplore": "On Explore: 2 press-tour videos across 1 title.",
+   "weight": 2
+  },
+  {
+   "slug": "mashable",
+   "name": "Mashable",
+   "kind": "outlet",
+   "domain": null,
+   "website": null,
+   "parent": null,
+   "onExplore": "On Explore: 2 press-tour videos across 2 titles.",
+   "weight": 2
+  },
+  {
+   "slug": "moma",
+   "name": "MoMA",
+   "kind": "outlet",
+   "domain": "moma.org",
+   "website": "https://moma.org",
+   "parent": null,
+   "onExplore": "On Explore: 1 article across 1 title.",
+   "weight": 2
+  },
+  {
+   "slug": "movieclips-action",
+   "name": "Movieclips Action",
+   "kind": "outlet",
+   "domain": null,
+   "website": null,
+   "parent": null,
+   "onExplore": "On Explore: 2 press-tour videos across 2 titles.",
+   "weight": 2
+  },
+  {
+   "slug": "mtv",
+   "name": "MTV",
+   "kind": "outlet",
+   "domain": null,
+   "website": null,
+   "parent": null,
+   "onExplore": "On Explore: 2 press-tour videos across 2 titles.",
+   "weight": 2
+  },
+  {
+   "slug": "myhearld-magazine",
+   "name": "Myhearld Magazine",
+   "kind": "outlet",
+   "domain": "myheraldmagazine.com",
+   "website": "https://myheraldmagazine.com",
+   "parent": null,
+   "onExplore": "On Explore: 1 article across 1 title.",
+   "weight": 2
+  },
+  {
+   "slug": "new-york-magazine",
+   "name": "New York Magazine",
+   "kind": "outlet",
+   "domain": "vulture.com",
+   "website": "https://vulture.com",
+   "parent": null,
+   "onExplore": "On Explore: 1 article across 1 title.",
+   "weight": 2
+  },
+  {
+   "slug": "new-york-state-writers-institute",
+   "name": "New York State Writers Institute",
+   "kind": "outlet",
+   "domain": "albany.edu",
+   "website": "https://albany.edu",
+   "parent": null,
+   "onExplore": "On Explore: 1 article across 1 title.",
+   "weight": 2
+  },
+  {
+   "slug": "newsround",
+   "name": "Newsround",
+   "kind": "outlet",
+   "domain": "bbc.com",
+   "website": "https://bbc.com",
+   "parent": null,
+   "onExplore": "On Explore: 1 article across 1 title.",
+   "weight": 2
+  },
+  {
+   "slug": "oscars-org",
+   "name": "oscars.org",
+   "kind": "outlet",
+   "domain": "oscars.org",
+   "website": "https://oscars.org",
+   "parent": null,
+   "onExplore": "On Explore: 1 article across 1 title.",
+   "weight": 2
+  },
+  {
+   "slug": "outside",
+   "name": "Outside",
+   "kind": "outlet",
+   "domain": "outsideonline.com",
+   "website": "https://outsideonline.com",
+   "parent": null,
+   "onExplore": "On Explore: 1 article across 1 title.",
+   "weight": 2
+  },
+  {
+   "slug": "panavision",
+   "name": "Panavision",
+   "kind": "outlet",
+   "domain": "panavision.com",
+   "website": "https://panavision.com",
+   "parent": null,
+   "onExplore": "On Explore: 1 article across 1 title.",
+   "weight": 2
+  },
+  {
+   "slug": "paramount-plus-and-yellowstone-universe",
+   "name": "Paramount Plus and Yellowstone Universe",
+   "kind": "studio",
+   "domain": null,
+   "website": null,
+   "parent": null,
+   "onExplore": "On Explore: 2 press-tour videos across 1 title.",
+   "weight": 2
+  },
+  {
+   "slug": "peacock",
+   "name": "Peacock",
+   "kind": "platform",
+   "domain": "peacocktv.com",
+   "website": "https://peacocktv.com",
+   "parent": null,
+   "onExplore": "On Explore: 2 press-tour videos across 1 title.",
+   "weight": 2
+  },
+  {
+   "slug": "proximity-media",
+   "name": "Proximity Media",
+   "kind": "outlet",
+   "domain": null,
+   "website": null,
+   "parent": null,
+   "onExplore": "On Explore: 2 press-tour videos across 2 titles.",
+   "weight": 2
+  },
+  {
+   "slug": "quid-ma",
+   "name": "Quid.ma",
+   "kind": "outlet",
+   "domain": "quid.ma",
+   "website": "https://quid.ma",
+   "parent": null,
+   "onExplore": "On Explore: 1 article across 1 title.",
+   "weight": 2
+  },
+  {
+   "slug": "ready-steady-cut",
+   "name": "Ready Steady Cut",
+   "kind": "outlet",
+   "domain": "readysteadycut.com",
+   "website": "https://readysteadycut.com",
+   "parent": null,
+   "onExplore": "On Explore: 1 article across 1 title.",
+   "weight": 2
+  },
+  {
+   "slug": "reuters",
+   "name": "Reuters",
+   "kind": "outlet",
+   "domain": "reuters.com",
+   "website": "https://reuters.com",
+   "parent": null,
+   "onExplore": "On Explore: 1 article across 1 title.",
+   "weight": 2
+  },
+  {
+   "slug": "rodgers-and-hammerstein",
+   "name": "Rodgers & Hammerstein",
+   "kind": "outlet",
+   "domain": null,
+   "website": null,
+   "parent": null,
+   "onExplore": "On Explore: 2 press-tour videos across 1 title.",
+   "weight": 2
+  },
+  {
+   "slug": "rowman-and-littlefield",
+   "name": "Rowman & Littlefield",
+   "kind": "outlet",
+   "domain": null,
+   "website": null,
+   "parent": null,
+   "onExplore": "On Explore: 1 article across 1 title.",
+   "weight": 2
+  },
+  {
+   "slug": "screen",
+   "name": "Screen",
+   "kind": "outlet",
+   "domain": "composingdigitalmedia.org",
+   "website": "https://composingdigitalmedia.org",
+   "parent": null,
+   "onExplore": "On Explore: 1 article across 1 title.",
+   "weight": 2
+  },
+  {
+   "slug": "screen-global-production",
+   "name": "Screen Global Production",
+   "kind": "outlet",
+   "domain": "screenglobalproduction.com",
+   "website": "https://screenglobalproduction.com",
+   "parent": null,
+   "onExplore": "On Explore: 1 article across 1 title.",
+   "weight": 2
+  },
+  {
+   "slug": "screenslam",
+   "name": "ScreenSlam",
+   "kind": "outlet",
+   "domain": null,
+   "website": null,
+   "parent": null,
+   "onExplore": "On Explore: 2 press-tour videos across 2 titles.",
+   "weight": 2
+  },
+  {
+   "slug": "searchlight-pictures",
+   "name": "Searchlight Pictures",
+   "kind": "studio",
+   "domain": "searchlightpictures.com",
+   "website": "https://searchlightpictures.com",
+   "parent": null,
+   "onExplore": "On Explore: 2 press-tour videos across 0 titles.",
+   "weight": 2
+  },
+  {
+   "slug": "searchlightpictures",
+   "name": "SearchlightPictures",
+   "kind": "outlet",
+   "domain": null,
+   "website": null,
+   "parent": null,
+   "onExplore": "On Explore: 2 press-tour videos across 2 titles.",
+   "weight": 2
+  },
+  {
+   "slug": "seattle-post-intelligencer",
+   "name": "Seattle Post-Intelligencer",
+   "kind": "outlet",
+   "domain": "seattlepi.com",
+   "website": "https://seattlepi.com",
+   "parent": null,
+   "onExplore": "On Explore: 1 article across 1 title.",
+   "weight": 2
+  },
+  {
+   "slug": "sinema-focus",
+   "name": "Sinema Focus",
+   "kind": "outlet",
+   "domain": "sinemafocus.com",
+   "website": "https://sinemafocus.com",
+   "parent": null,
+   "onExplore": "On Explore: 1 article across 1 title.",
+   "weight": 2
+  },
+  {
+   "slug": "sky-tv",
+   "name": "Sky TV",
+   "kind": "broadcaster",
+   "domain": null,
+   "website": null,
+   "parent": null,
+   "onExplore": "On Explore: 2 press-tour videos across 1 title.",
+   "weight": 2
+  },
+  {
+   "slug": "soulhead",
+   "name": "Soulhead",
+   "kind": "outlet",
+   "domain": "soulhead.com",
+   "website": "https://soulhead.com",
+   "parent": null,
+   "onExplore": "On Explore: 1 article across 1 title.",
+   "weight": 2
+  },
+  {
+   "slug": "sputnikmusic",
+   "name": "Sputnikmusic",
+   "kind": "outlet",
+   "domain": "sputnikmusic.com",
+   "website": "https://sputnikmusic.com",
+   "parent": null,
+   "onExplore": "On Explore: 1 article across 1 title.",
+   "weight": 2
+  },
+  {
+   "slug": "sun-sentinel",
+   "name": "Sun Sentinel",
+   "kind": "outlet",
+   "domain": "sun-sentinel.com",
+   "website": "https://sun-sentinel.com",
+   "parent": null,
+   "onExplore": "On Explore: 1 article across 1 title.",
+   "weight": 2
+  },
+  {
+   "slug": "sunday-times",
+   "name": "Sunday Times",
+   "kind": "outlet",
+   "domain": "timeslive.co.za",
+   "website": "https://timeslive.co.za",
+   "parent": null,
+   "onExplore": "On Explore: 1 article across 1 title.",
+   "weight": 2
+  },
+  {
+   "slug": "tcm-movie-database",
+   "name": "TCM movie database",
+   "kind": "outlet",
+   "domain": null,
+   "website": null,
+   "parent": null,
+   "onExplore": "On Explore: 1 article across 1 title.",
+   "weight": 2
+  },
+  {
+   "slug": "the-arab-american-news",
+   "name": "The Arab American News",
+   "kind": "outlet",
+   "domain": "arabamericannews.com",
+   "website": "https://arabamericannews.com",
+   "parent": null,
+   "onExplore": "On Explore: 1 article across 1 title.",
+   "weight": 2
+  },
+  {
+   "slug": "the-daily-show",
+   "name": "The Daily Show",
+   "kind": "broadcaster",
+   "domain": null,
+   "website": null,
+   "parent": null,
+   "onExplore": "On Explore: 2 press-tour videos across 0 titles.",
+   "weight": 2
+  },
+  {
+   "slug": "the-drew-barrymore-show",
+   "name": "The Drew Barrymore Show",
+   "kind": "outlet",
+   "domain": null,
+   "website": null,
+   "parent": null,
+   "onExplore": "On Explore: 2 press-tour videos across 2 titles.",
+   "weight": 2
+  },
+  {
+   "slug": "the-guardian-nigeria",
+   "name": "The Guardian Nigeria",
+   "kind": "outlet",
+   "domain": "guardian.ng",
+   "website": "https://guardian.ng",
+   "parent": null,
+   "onExplore": "On Explore: 1 article across 1 title.",
+   "weight": 2
+  },
+  {
+   "slug": "the-library-of-america",
+   "name": "The Library of America",
+   "kind": "outlet",
+   "domain": null,
+   "website": null,
+   "parent": null,
+   "onExplore": "On Explore: 1 article across 1 title.",
+   "weight": 2
+  },
+  {
+   "slug": "the-manchester-guardian",
+   "name": "The Manchester Guardian",
+   "kind": "outlet",
+   "domain": "theguardian.com",
+   "website": "https://theguardian.com",
+   "parent": null,
+   "onExplore": "On Explore: 1 article across 1 title.",
+   "weight": 2
+  },
+  {
+   "slug": "the-saturday-evening-post",
+   "name": "The Saturday Evening Post",
+   "kind": "outlet",
+   "domain": "saturdayeveningpost.com",
+   "website": "https://saturdayeveningpost.com",
+   "parent": null,
+   "onExplore": "On Explore: 1 article across 1 title.",
+   "weight": 2
+  },
+  {
+   "slug": "the-sound-of-music-salzburg",
+   "name": "The Sound of Music Salzburg",
+   "kind": "outlet",
+   "domain": "sound-of-music.com",
+   "website": "https://sound-of-music.com",
+   "parent": null,
+   "onExplore": "On Explore: 1 article across 1 title.",
+   "weight": 2
+  },
+  {
+   "slug": "the-straits-times",
+   "name": "The Straits Times",
+   "kind": "outlet",
+   "domain": "straitstimes.com",
+   "website": "https://straitstimes.com",
+   "parent": null,
+   "onExplore": "On Explore: 1 article across 1 title.",
+   "weight": 2
+  },
+  {
+   "slug": "the-toronto-star",
+   "name": "The Toronto Star",
+   "kind": "outlet",
+   "domain": null,
+   "website": null,
+   "parent": null,
+   "onExplore": "On Explore: 1 article across 1 title.",
+   "weight": 2
+  },
+  {
+   "slug": "thecinemaholic",
+   "name": "TheCinemaHolic",
+   "kind": "outlet",
+   "domain": "thecinemaholic.com",
+   "website": "https://thecinemaholic.com",
+   "parent": null,
+   "onExplore": "On Explore: 1 article across 1 title.",
+   "weight": 2
+  },
+  {
+   "slug": "theellenshow",
+   "name": "TheEllenShow",
+   "kind": "outlet",
+   "domain": null,
+   "website": null,
+   "parent": null,
+   "onExplore": "On Explore: 2 press-tour videos across 2 titles.",
+   "weight": 2
+  },
+  {
+   "slug": "thespec-com",
+   "name": "thespec.com",
+   "kind": "outlet",
+   "domain": "thespec.com",
+   "website": "https://thespec.com",
+   "parent": null,
+   "onExplore": "On Explore: 1 article across 1 title.",
+   "weight": 2
+  },
+  {
+   "slug": "time-out-johannesburg",
+   "name": "Time Out Johannesburg",
+   "kind": "outlet",
+   "domain": "timeout.com",
+   "website": "https://timeout.com",
+   "parent": null,
+   "onExplore": "On Explore: 1 article across 1 title.",
+   "weight": 2
+  },
+  {
+   "slug": "tribeca-festival",
+   "name": "Tribeca Festival",
+   "kind": "festival",
+   "domain": "tribecafilm.com",
+   "website": "https://tribecafilm.com",
+   "parent": null,
+   "onExplore": "On Explore: 1 article across 1 title.",
+   "weight": 2
+  },
+  {
+   "slug": "tucson-citizen",
+   "name": "Tucson Citizen",
+   "kind": "outlet",
+   "domain": "tucsoncitizen.com",
+   "website": "https://tucsoncitizen.com",
+   "parent": null,
+   "onExplore": "On Explore: 1 article across 1 title.",
+   "weight": 2
+  },
+  {
+   "slug": "unifrance",
+   "name": "Unifrance",
+   "kind": "outlet",
+   "domain": "unifrance.org",
+   "website": "https://unifrance.org",
+   "parent": null,
+   "onExplore": "On Explore: 1 article across 1 title.",
+   "weight": 2
+  },
+  {
+   "slug": "united-press-international",
+   "name": "United Press International",
+   "kind": "outlet",
+   "domain": "upi.com",
+   "website": "https://upi.com",
+   "parent": null,
+   "onExplore": "On Explore: 1 article across 1 title.",
+   "weight": 2
+  },
+  {
+   "slug": "www-rinkelfilm-com",
+   "name": "www.rinkelfilm.com",
+   "kind": "outlet",
+   "domain": "rinkelfilm.com",
+   "website": "https://rinkelfilm.com",
+   "parent": null,
+   "onExplore": "On Explore: 1 article across 1 title.",
+   "weight": 2
+  },
+  {
+   "slug": "yomzansi",
+   "name": "YoMzansi",
+   "kind": "outlet",
+   "domain": "yomzansi.com",
+   "website": "https://yomzansi.com",
+   "parent": null,
+   "onExplore": "On Explore: 1 article across 1 title.",
+   "weight": 2
+  },
+  {
+   "slug": "yomzansi-documenting-the-culture",
+   "name": "YOMZANSI. Documenting THE CULTURE",
+   "kind": "outlet",
+   "domain": "yomzansi.com",
+   "website": "https://yomzansi.com",
+   "parent": null,
+   "onExplore": "On Explore: 1 article across 1 title.",
+   "weight": 2
+  },
+  {
+   "slug": "access-hollywood",
+   "name": "Access Hollywood",
+   "kind": "broadcaster",
+   "domain": null,
+   "website": null,
+   "parent": null,
+   "onExplore": "On Explore: 1 press-tour video across 1 title.",
+   "weight": 1
+  },
+  {
+   "slug": "africanews",
+   "name": "africanews",
+   "kind": "outlet",
+   "domain": null,
+   "website": null,
+   "parent": null,
+   "onExplore": "On Explore: 1 press-tour video across 1 title.",
+   "weight": 1
+  },
+  {
+   "slug": "allhiphoptv",
+   "name": "AllHipHopTV",
+   "kind": "outlet",
+   "domain": null,
+   "website": null,
+   "parent": null,
+   "onExplore": "On Explore: 1 press-tour video across 1 title.",
+   "weight": 1
+  },
+  {
+   "slug": "altitude-films",
+   "name": "Altitude Films",
+   "kind": "studio",
+   "domain": null,
+   "website": null,
+   "parent": null,
+   "onExplore": "On Explore: 1 press-tour video across 1 title.",
+   "weight": 1
+  },
+  {
+   "slug": "american-masters-pbs",
+   "name": "American Masters PBS",
+   "kind": "broadcaster",
+   "domain": null,
+   "website": null,
+   "parent": null,
+   "onExplore": "On Explore: 1 press-tour video across 1 title.",
+   "weight": 1
+  },
+  {
+   "slug": "ap-entertainment",
+   "name": "AP Entertainment",
+   "kind": "studio",
+   "domain": null,
+   "website": null,
+   "parent": null,
+   "onExplore": "On Explore: 1 press-tour video across 1 title.",
+   "weight": 1
+  },
+  {
+   "slug": "arrichannel",
+   "name": "ARRIChannel",
+   "kind": "outlet",
+   "domain": null,
+   "website": null,
+   "parent": null,
+   "onExplore": "On Explore: 1 press-tour video across 1 title.",
+   "weight": 1
+  },
+  {
+   "slug": "bbc-radio-1",
+   "name": "BBC Radio 1",
+   "kind": "broadcaster",
+   "domain": null,
+   "website": null,
+   "parent": null,
+   "onExplore": "On Explore: 1 press-tour video across 1 title.",
+   "weight": 1
+  },
+  {
+   "slug": "bet",
+   "name": "BET",
+   "kind": "outlet",
+   "domain": null,
+   "website": null,
+   "parent": null,
+   "onExplore": "On Explore: 1 press-tour video across 1 title.",
+   "weight": 1
+  },
+  {
+   "slug": "black-bear",
+   "name": "Black Bear",
+   "kind": "outlet",
+   "domain": null,
+   "website": null,
+   "parent": null,
+   "onExplore": "On Explore: 1 press-tour video across 1 title.",
+   "weight": 1
+  },
+  {
+   "slug": "boardroom",
+   "name": "Boardroom",
+   "kind": "outlet",
+   "domain": null,
+   "website": null,
+   "parent": null,
+   "onExplore": "On Explore: 1 press-tour video across 1 title.",
+   "weight": 1
+  },
+  {
+   "slug": "bollywood-hungama",
+   "name": "Bollywood Hungama",
+   "kind": "outlet",
+   "domain": null,
+   "website": null,
+   "parent": null,
+   "onExplore": "On Explore: 1 press-tour video across 1 title.",
+   "weight": 1
+  },
+  {
+   "slug": "buzzfeed",
+   "name": "BuzzFeed",
+   "kind": "outlet",
+   "domain": null,
+   "website": null,
+   "parent": null,
+   "onExplore": "On Explore: 1 press-tour video across 1 title.",
+   "weight": 1
+  },
+  {
+   "slug": "capital-buzz",
+   "name": "Capital Buzz",
+   "kind": "outlet",
+   "domain": null,
+   "website": null,
+   "parent": null,
+   "onExplore": "On Explore: 1 press-tour video across 1 title.",
+   "weight": 1
+  },
+  {
+   "slug": "cbs-sunday-morning",
+   "name": "CBS Sunday Morning",
+   "kind": "broadcaster",
+   "domain": null,
+   "website": null,
+   "parent": null,
+   "onExplore": "On Explore: 1 press-tour video across 1 title.",
+   "weight": 1
+  },
+  {
+   "slug": "channels-television",
+   "name": "Channels Television",
+   "kind": "outlet",
+   "domain": null,
+   "website": null,
+   "parent": null,
+   "onExplore": "On Explore: 1 press-tour video across 1 title.",
+   "weight": 1
+  },
+  {
+   "slug": "charlie-rose",
+   "name": "Charlie Rose",
+   "kind": "outlet",
+   "domain": null,
+   "website": null,
+   "parent": null,
+   "onExplore": "On Explore: 1 press-tour video across 1 title.",
+   "weight": 1
+  },
+  {
+   "slug": "chris-hemsworth",
+   "name": "Chris Hemsworth",
+   "kind": "outlet",
+   "domain": null,
+   "website": null,
+   "parent": null,
+   "onExplore": "On Explore: 1 press-tour video across 1 title.",
+   "weight": 1
+  },
+  {
+   "slug": "cosmopolitan",
+   "name": "Cosmopolitan",
+   "kind": "outlet",
+   "domain": null,
+   "website": null,
+   "parent": null,
+   "onExplore": "On Explore: 1 press-tour video across 1 title.",
+   "weight": 1
+  },
+  {
+   "slug": "coyote-vs-acme",
+   "name": "Coyote vs. Acme",
+   "kind": "outlet",
+   "domain": null,
+   "website": null,
+   "parent": null,
+   "onExplore": "On Explore: 1 press-tour video across 1 title.",
+   "weight": 1
+  },
+  {
+   "slug": "creative-control",
+   "name": "Creative Control",
+   "kind": "outlet",
+   "domain": null,
+   "website": null,
+   "parent": null,
+   "onExplore": "On Explore: 1 press-tour video across 1 title.",
+   "weight": 1
+  },
+  {
+   "slug": "creeptime",
+   "name": "CreepTime",
+   "kind": "outlet",
+   "domain": null,
+   "website": null,
+   "parent": null,
+   "onExplore": "On Explore: 1 press-tour video across 1 title.",
+   "weight": 1
+  },
+  {
+   "slug": "dan-patrick-show",
+   "name": "Dan Patrick Show",
+   "kind": "outlet",
+   "domain": null,
+   "website": null,
+   "parent": null,
+   "onExplore": "On Explore: 1 press-tour video across 1 title.",
+   "weight": 1
+  },
+  {
+   "slug": "digital-spy",
+   "name": "Digital Spy",
+   "kind": "outlet",
+   "domain": null,
+   "website": null,
+   "parent": null,
+   "onExplore": "On Explore: 1 press-tour video across 0 titles.",
+   "weight": 1
+  },
+  {
+   "slug": "dispatch",
+   "name": "Dispatch",
+   "kind": "outlet",
+   "domain": null,
+   "website": null,
+   "parent": null,
+   "onExplore": "On Explore: 1 press-tour video across 0 titles.",
+   "weight": 1
+  },
+  {
+   "slug": "dolby",
+   "name": "Dolby",
+   "kind": "outlet",
+   "domain": null,
+   "website": null,
+   "parent": null,
+   "onExplore": "On Explore: 1 press-tour video across 1 title.",
+   "weight": 1
+  },
+  {
+   "slug": "elle",
+   "name": "ELLE",
+   "kind": "outlet",
+   "domain": null,
+   "website": null,
+   "parent": null,
+   "onExplore": "On Explore: 1 press-tour video across 1 title.",
+   "weight": 1
+  },
+  {
+   "slug": "empire-movies",
+   "name": "Empire Movies",
+   "kind": "outlet",
+   "domain": null,
+   "website": null,
+   "parent": null,
+   "onExplore": "On Explore: 1 press-tour video across 1 title.",
+   "weight": 1
+  },
+  {
+   "slug": "esquire",
+   "name": "Esquire",
+   "kind": "outlet",
+   "domain": null,
+   "website": null,
+   "parent": null,
+   "onExplore": "On Explore: 1 press-tour video across 1 title.",
+   "weight": 1
+  },
+  {
+   "slug": "essence",
+   "name": "ESSENCE",
+   "kind": "outlet",
+   "domain": null,
+   "website": null,
+   "parent": null,
+   "onExplore": "On Explore: 1 press-tour video across 0 titles.",
+   "weight": 1
+  },
+  {
+   "slug": "family-entourage",
+   "name": "Family Entourage",
+   "kind": "outlet",
+   "domain": null,
+   "website": null,
+   "parent": null,
+   "onExplore": "On Explore: 1 press-tour video across 1 title.",
+   "weight": 1
+  },
+  {
+   "slug": "film-movement",
+   "name": "Film Movement",
+   "kind": "studio",
+   "domain": null,
+   "website": null,
+   "parent": null,
+   "onExplore": "On Explore: 1 press-tour video across 1 title.",
+   "weight": 1
+  },
+  {
+   "slug": "flicks-and-the-city",
+   "name": "Flicks And The City",
+   "kind": "outlet",
+   "domain": null,
+   "website": null,
+   "parent": null,
+   "onExplore": "On Explore: 1 press-tour video across 1 title.",
+   "weight": 1
+  },
+  {
+   "slug": "galaxycon",
+   "name": "GalaxyCon",
+   "kind": "outlet",
+   "domain": null,
+   "website": null,
+   "parent": null,
+   "onExplore": "On Explore: 1 press-tour video across 1 title.",
+   "weight": 1
+  },
+  {
+   "slug": "gameofthrones",
+   "name": "GameofThrones",
+   "kind": "outlet",
+   "domain": null,
+   "website": null,
+   "parent": null,
+   "onExplore": "On Explore: 1 press-tour video across 1 title.",
+   "weight": 1
+  },
+  {
+   "slug": "glaad",
+   "name": "GLAAD",
+   "kind": "outlet",
+   "domain": null,
+   "website": null,
+   "parent": null,
+   "onExplore": "On Explore: 1 press-tour video across 1 title.",
+   "weight": 1
+  },
+  {
+   "slug": "glamour",
+   "name": "Glamour",
+   "kind": "outlet",
+   "domain": null,
+   "website": null,
+   "parent": null,
+   "onExplore": "On Explore: 1 press-tour video across 1 title.",
+   "weight": 1
+  },
+  {
+   "slug": "godzilla-official-by-toho",
+   "name": "GODZILLA OFFICIAL by TOHO",
+   "kind": "studio",
+   "domain": null,
+   "website": null,
+   "parent": null,
+   "onExplore": "On Explore: 1 press-tour video across 1 title.",
+   "weight": 1
+  },
+  {
+   "slug": "goldmynetv",
+   "name": "GoldMyneTV",
+   "kind": "outlet",
+   "domain": null,
+   "website": null,
+   "parent": null,
+   "onExplore": "On Explore: 1 press-tour video across 1 title.",
+   "weight": 1
+  },
+  {
+   "slug": "harry-potter",
+   "name": "Harry Potter",
+   "kind": "outlet",
+   "domain": null,
+   "website": null,
+   "parent": null,
+   "onExplore": "On Explore: 1 press-tour video across 1 title.",
+   "weight": 1
+  },
+  {
+   "slug": "hbo",
+   "name": "HBO",
+   "kind": "platform",
+   "domain": null,
+   "website": null,
+   "parent": null,
+   "onExplore": "On Explore: 1 press-tour video across 1 title.",
+   "weight": 1
+  },
+  {
+   "slug": "hits-radio",
+   "name": "Hits Radio",
+   "kind": "outlet",
+   "domain": null,
+   "website": null,
+   "parent": null,
+   "onExplore": "On Explore: 1 press-tour video across 1 title.",
+   "weight": 1
+  },
+  {
+   "slug": "iheartradioca",
+   "name": "iHeartRadioCA",
+   "kind": "outlet",
+   "domain": null,
+   "website": null,
+   "parent": null,
+   "onExplore": "On Explore: 1 press-tour video across 1 title.",
+   "weight": 1
+  },
+  {
+   "slug": "illumination",
+   "name": "Illumination",
+   "kind": "outlet",
+   "domain": null,
+   "website": null,
+   "parent": null,
+   "onExplore": "On Explore: 1 press-tour video across 1 title.",
+   "weight": 1
+  },
+  {
+   "slug": "imax",
+   "name": "IMAX",
+   "kind": "outlet",
+   "domain": null,
+   "website": null,
+   "parent": null,
+   "onExplore": "On Explore: 1 press-tour video across 1 title.",
+   "weight": 1
+  },
+  {
+   "slug": "instyle",
+   "name": "InStyle",
+   "kind": "outlet",
+   "domain": null,
+   "website": null,
+   "parent": null,
+   "onExplore": "On Explore: 1 press-tour video across 0 titles.",
+   "weight": 1
+  },
+  {
+   "slug": "island-news",
+   "name": "Island News",
+   "kind": "outlet",
+   "domain": null,
+   "website": null,
+   "parent": null,
+   "onExplore": "On Explore: 1 press-tour video across 1 title.",
+   "weight": 1
+  },
+  {
+   "slug": "jimmy-fallon",
+   "name": "Jimmy Fallon",
+   "kind": "outlet",
+   "domain": null,
+   "website": null,
+   "parent": null,
+   "onExplore": "On Explore: 1 press-tour video across 1 title.",
+   "weight": 1
+  },
+  {
+   "slug": "joblo-movie-network",
+   "name": "JoBlo Movie Network",
+   "kind": "outlet",
+   "domain": null,
+   "website": null,
+   "parent": null,
+   "onExplore": "On Explore: 1 press-tour video across 1 title.",
+   "weight": 1
+  },
+  {
+   "slug": "johnny-carson",
+   "name": "Johnny Carson",
+   "kind": "outlet",
+   "domain": null,
+   "website": null,
+   "parent": null,
+   "onExplore": "On Explore: 1 press-tour video across 1 title.",
+   "weight": 1
+  },
+  {
+   "slug": "kanye-west",
+   "name": "Kanye West",
+   "kind": "outlet",
+   "domain": null,
+   "website": null,
+   "parent": null,
+   "onExplore": "On Explore: 1 press-tour video across 1 title.",
+   "weight": 1
+  },
+  {
+   "slug": "kbs-world",
+   "name": "KBS World",
+   "kind": "broadcaster",
+   "domain": null,
+   "website": null,
+   "parent": null,
+   "onExplore": "On Explore: 1 press-tour video across 0 titles.",
+   "weight": 1
+  },
+  {
+   "slug": "kiss",
+   "name": "KISS",
+   "kind": "outlet",
+   "domain": null,
+   "website": null,
+   "parent": null,
+   "onExplore": "On Explore: 1 press-tour video across 1 title.",
+   "weight": 1
+  },
+  {
+   "slug": "laika-studios",
+   "name": "LAIKA Studios",
+   "kind": "studio",
+   "domain": null,
+   "website": null,
+   "parent": null,
+   "onExplore": "On Explore: 1 press-tour video across 1 title.",
+   "weight": 1
+  },
+  {
+   "slug": "letterboxd",
+   "name": "Letterboxd",
+   "kind": "outlet",
+   "domain": null,
+   "website": null,
+   "parent": null,
+   "onExplore": "On Explore: 1 press-tour video across 1 title.",
+   "weight": 1
+  },
+  {
+   "slug": "louise-pentland",
+   "name": "Louise Pentland",
+   "kind": "outlet",
+   "domain": null,
+   "website": null,
+   "parent": null,
+   "onExplore": "On Explore: 1 press-tour video across 1 title.",
+   "weight": 1
+  },
+  {
+   "slug": "mama-s-geeky",
+   "name": "Mama's Geeky",
+   "kind": "outlet",
+   "domain": null,
+   "website": null,
+   "parent": null,
+   "onExplore": "On Explore: 1 press-tour video across 1 title.",
+   "weight": 1
+  },
+  {
+   "slug": "mbc",
+   "name": "MBC مصر",
+   "kind": "outlet",
+   "domain": null,
+   "website": null,
+   "parent": null,
+   "onExplore": "On Explore: 1 press-tour video across 1 title.",
+   "weight": 1
+  },
+  {
+   "slug": "military-com",
+   "name": "Military.com",
+   "kind": "outlet",
+   "domain": null,
+   "website": null,
+   "parent": null,
+   "onExplore": "On Explore: 1 press-tour video across 1 title.",
+   "weight": 1
+  },
+  {
+   "slug": "miramax",
+   "name": "Miramax",
+   "kind": "studio",
+   "domain": null,
+   "website": null,
+   "parent": null,
+   "onExplore": "On Explore: 1 press-tour video across 0 titles.",
+   "weight": 1
+  },
+  {
+   "slug": "mtv-asia",
+   "name": "MTV ASIA",
+   "kind": "outlet",
+   "domain": null,
+   "website": null,
+   "parent": null,
+   "onExplore": "On Explore: 1 press-tour video across 1 title.",
+   "weight": 1
+  },
+  {
+   "slug": "new-rockstars",
+   "name": "New Rockstars",
+   "kind": "outlet",
+   "domain": null,
+   "website": null,
+   "parent": null,
+   "onExplore": "On Explore: 1 press-tour video across 1 title.",
+   "weight": 1
+  },
+  {
+   "slug": "new-york-asian-film-festival",
+   "name": "New York Asian Film Festival",
+   "kind": "festival",
+   "domain": null,
+   "website": null,
+   "parent": null,
+   "onExplore": "On Explore: 1 press-tour video across 0 titles.",
+   "weight": 1
+  },
+  {
+   "slug": "paramountgermany",
+   "name": "ParamountGermany",
+   "kind": "outlet",
+   "domain": null,
+   "website": null,
+   "parent": null,
+   "onExplore": "On Explore: 1 press-tour video across 1 title.",
+   "weight": 1
+  },
+  {
+   "slug": "pathe-cinemas",
+   "name": "Pathé Cinémas",
+   "kind": "outlet",
+   "domain": null,
+   "website": null,
+   "parent": null,
+   "onExplore": "On Explore: 1 press-tour video across 1 title.",
+   "weight": 1
+  },
+  {
+   "slug": "pbs-newshour",
+   "name": "PBS NewsHour",
+   "kind": "broadcaster",
+   "domain": null,
+   "website": null,
+   "parent": null,
+   "onExplore": "On Explore: 1 press-tour video across 1 title.",
+   "weight": 1
+  },
+  {
+   "slug": "popverse",
+   "name": "Popverse",
+   "kind": "outlet",
+   "domain": null,
+   "website": null,
+   "parent": null,
+   "onExplore": "On Explore: 1 press-tour video across 1 title.",
+   "weight": 1
+  },
+  {
+   "slug": "queen-latifah",
+   "name": "Queen Latifah",
+   "kind": "outlet",
+   "domain": null,
+   "website": null,
+   "parent": null,
+   "onExplore": "On Explore: 1 press-tour video across 1 title.",
+   "weight": 1
+  },
+  {
+   "slug": "raiders-of-the-lost-podcast",
+   "name": "Raiders Of The Lost Podcast",
+   "kind": "outlet",
+   "domain": null,
+   "website": null,
+   "parent": null,
+   "onExplore": "On Explore: 1 press-tour video across 1 title.",
+   "weight": 1
+  },
+  {
+   "slug": "rogers-tv",
+   "name": "Rogers tv",
+   "kind": "outlet",
+   "domain": null,
+   "website": null,
+   "parent": null,
+   "onExplore": "On Explore: 1 press-tour video across 1 title.",
+   "weight": 1
+  },
+  {
+   "slug": "sammy-flex-tv",
+   "name": "Sammy Flex TV",
+   "kind": "outlet",
+   "domain": null,
+   "website": null,
+   "parent": null,
+   "onExplore": "On Explore: 1 press-tour video across 1 title.",
+   "weight": 1
+  },
+  {
+   "slug": "showsha",
+   "name": "SHOWSHA",
+   "kind": "outlet",
+   "domain": null,
+   "website": null,
+   "parent": null,
+   "onExplore": "On Explore: 1 press-tour video across 1 title.",
+   "weight": 1
+  },
+  {
+   "slug": "south-african-film-festival-saff",
+   "name": "South African Film Festival (SAFF)",
+   "kind": "festival",
+   "domain": null,
+   "website": null,
+   "parent": null,
+   "onExplore": "On Explore: 1 press-tour video across 1 title.",
+   "weight": 1
+  },
+  {
+   "slug": "star-wars",
+   "name": "Star Wars",
+   "kind": "outlet",
+   "domain": null,
+   "website": null,
+   "parent": null,
+   "onExplore": "On Explore: 1 press-tour video across 1 title.",
+   "weight": 1
+  },
+  {
+   "slug": "studio-10",
+   "name": "Studio 10",
+   "kind": "studio",
+   "domain": null,
+   "website": null,
+   "parent": null,
+   "onExplore": "On Explore: 1 press-tour video across 1 title.",
+   "weight": 1
+  },
+  {
+   "slug": "studiocanaluk",
+   "name": "StudiocanalUK",
+   "kind": "outlet",
+   "domain": null,
+   "website": null,
+   "parent": null,
+   "onExplore": "On Explore: 1 press-tour video across 1 title.",
+   "weight": 1
+  },
+  {
+   "slug": "sucharita-tyagi",
+   "name": "Sucharita Tyagi",
+   "kind": "outlet",
+   "domain": null,
+   "website": null,
+   "parent": null,
+   "onExplore": "On Explore: 1 press-tour video across 1 title.",
+   "weight": 1
+  },
+  {
+   "slug": "sundance-institute",
+   "name": "Sundance Institute",
+   "kind": "festival",
+   "domain": null,
+   "website": null,
+   "parent": null,
+   "onExplore": "On Explore: 1 press-tour video across 0 titles.",
+   "weight": 1
+  },
+  {
+   "slug": "talks-at-google",
+   "name": "Talks at Google",
+   "kind": "outlet",
+   "domain": null,
+   "website": null,
+   "parent": null,
+   "onExplore": "On Explore: 1 press-tour video across 1 title.",
+   "weight": 1
+  },
+  {
+   "slug": "tammy-tuckey",
+   "name": "Tammy Tuckey",
+   "kind": "outlet",
+   "domain": null,
+   "website": null,
+   "parent": null,
+   "onExplore": "On Explore: 1 press-tour video across 1 title.",
+   "weight": 1
+  },
+  {
+   "slug": "teen-vogue",
+   "name": "Teen Vogue",
+   "kind": "outlet",
+   "domain": null,
+   "website": null,
+   "parent": null,
+   "onExplore": "On Explore: 1 press-tour video across 1 title.",
+   "weight": 1
+  },
+  {
+   "slug": "the-back-focus",
+   "name": "The Back Focus",
+   "kind": "outlet",
+   "domain": null,
+   "website": null,
+   "parent": null,
+   "onExplore": "On Explore: 1 press-tour video across 1 title.",
+   "weight": 1
+  },
+  {
+   "slug": "the-ed-sullivan-show",
+   "name": "The Ed Sullivan Show",
+   "kind": "outlet",
+   "domain": null,
+   "website": null,
+   "parent": null,
+   "onExplore": "On Explore: 1 press-tour video across 1 title.",
+   "weight": 1
+  },
+  {
+   "slug": "the-los-angeles-film-school",
+   "name": "The Los Angeles Film School",
+   "kind": "studio",
+   "domain": null,
+   "website": null,
+   "parent": null,
+   "onExplore": "On Explore: 1 press-tour video across 1 title.",
+   "weight": 1
+  },
+  {
+   "slug": "the-mary-sue",
+   "name": "The Mary Sue",
+   "kind": "outlet",
+   "domain": null,
+   "website": null,
+   "parent": null,
+   "onExplore": "On Explore: 1 press-tour video across 1 title.",
+   "weight": 1
+  },
+  {
+   "slug": "the-midnight-horror-society",
+   "name": "The Midnight Horror Society",
+   "kind": "outlet",
+   "domain": null,
+   "website": null,
+   "parent": null,
+   "onExplore": "On Explore: 1 press-tour video across 1 title.",
+   "weight": 1
+  },
+  {
+   "slug": "the-walt-disney-family-museum",
+   "name": "The Walt Disney Family Museum",
+   "kind": "studio",
+   "domain": null,
+   "website": null,
+   "parent": null,
+   "onExplore": "On Explore: 1 press-tour video across 1 title.",
+   "weight": 1
+  },
+  {
+   "slug": "thecoconettv",
+   "name": "TheCoconetTV",
+   "kind": "outlet",
+   "domain": null,
+   "website": null,
+   "parent": null,
+   "onExplore": "On Explore: 1 press-tour video across 1 title.",
+   "weight": 1
+  },
+  {
+   "slug": "this-morning",
+   "name": "This Morning",
+   "kind": "outlet",
+   "domain": null,
+   "website": null,
+   "parent": null,
+   "onExplore": "On Explore: 1 press-tour video across 0 titles.",
+   "weight": 1
+  },
+  {
+   "slug": "universal-kids",
+   "name": "Universal Kids",
+   "kind": "studio",
+   "domain": null,
+   "website": null,
+   "parent": null,
+   "onExplore": "On Explore: 1 press-tour video across 1 title.",
+   "weight": 1
+  },
+  {
+   "slug": "vertigo-releasing",
+   "name": "Vertigo Releasing",
+   "kind": "outlet",
+   "domain": null,
+   "website": null,
+   "parent": null,
+   "onExplore": "On Explore: 1 press-tour video across 1 title.",
+   "weight": 1
+  },
+  {
+   "slug": "vogue",
+   "name": "Vogue",
+   "kind": "outlet",
+   "domain": null,
+   "website": null,
+   "parent": null,
+   "onExplore": "On Explore: 1 press-tour video across 1 title.",
+   "weight": 1
+  },
+  {
+   "slug": "vvs-films",
+   "name": "VVS Films",
+   "kind": "studio",
+   "domain": null,
+   "website": null,
+   "parent": null,
+   "onExplore": "On Explore: 1 press-tour video across 1 title.",
+   "weight": 1
+  },
+  {
+   "slug": "wbns-10tv",
+   "name": "WBNS 10TV",
+   "kind": "outlet",
+   "domain": null,
+   "website": null,
+   "parent": null,
+   "onExplore": "On Explore: 1 press-tour video across 1 title.",
+   "weight": 1
+  },
+  {
+   "slug": "wcpo-9",
+   "name": "WCPO 9",
+   "kind": "outlet",
+   "domain": null,
+   "website": null,
+   "parent": null,
+   "onExplore": "On Explore: 1 press-tour video across 1 title.",
+   "weight": 1
+  },
+  {
+   "slug": "wdsu-news",
+   "name": "WDSU News",
+   "kind": "outlet",
+   "domain": null,
+   "website": null,
+   "parent": null,
+   "onExplore": "On Explore: 1 press-tour video across 1 title.",
+   "weight": 1
+  },
+  {
+   "slug": "well-go-usa-entertainment",
+   "name": "Well Go USA Entertainment",
+   "kind": "studio",
+   "domain": null,
+   "website": null,
+   "parent": null,
+   "onExplore": "On Explore: 1 press-tour video across 1 title.",
+   "weight": 1
+  },
+  {
+   "slug": "wendigang",
+   "name": "Wendigang",
+   "kind": "outlet",
+   "domain": null,
+   "website": null,
+   "parent": null,
+   "onExplore": "On Explore: 1 press-tour video across 1 title.",
+   "weight": 1
+  },
+  {
+   "slug": "wendigoon",
+   "name": "Wendigoon",
+   "kind": "outlet",
+   "domain": null,
+   "website": null,
+   "parent": null,
+   "onExplore": "On Explore: 1 press-tour video across 1 title.",
+   "weight": 1
+  },
+  {
+   "slug": "whatsonstage",
+   "name": "WhatsOnStage",
+   "kind": "outlet",
+   "domain": null,
+   "website": null,
+   "parent": null,
+   "onExplore": "On Explore: 1 press-tour video across 1 title.",
+   "weight": 1
+  },
+  {
+   "slug": "wwltv",
+   "name": "WWLTV",
+   "kind": "outlet",
+   "domain": null,
+   "website": null,
+   "parent": null,
+   "onExplore": "On Explore: 1 press-tour video across 1 title.",
+   "weight": 1
+  },
+  {
+   "slug": "youth-inc",
+   "name": "Youth Inc.",
+   "kind": "outlet",
+   "domain": null,
+   "website": null,
+   "parent": null,
+   "onExplore": "On Explore: 1 press-tour video across 1 title.",
+   "weight": 1
+  },
+  {
+   "slug": "amblin-entertainment",
+   "name": "Amblin Entertainment",
+   "kind": "studio",
+   "domain": null,
+   "website": null,
+   "parent": "amblin-partners",
+   "onExplore": null,
+   "weight": 0
+  },
+  {
+   "slug": "amblin-partners",
+   "name": "Amblin Partners",
+   "kind": "studio",
+   "domain": null,
+   "website": null,
+   "parent": null,
+   "onExplore": null,
+   "weight": 0
+  },
+  {
+   "slug": "american-zoetrope",
+   "name": "American Zoetrope",
+   "kind": "studio",
+   "domain": null,
+   "website": null,
+   "parent": null,
+   "onExplore": null,
+   "weight": 0
+  },
+  {
+   "slug": "anonymous-content",
+   "name": "Anonymous Content",
+   "kind": "studio",
+   "domain": null,
+   "website": null,
+   "parent": null,
+   "onExplore": null,
+   "weight": 0
+  },
+  {
+   "slug": "appian-way",
+   "name": "Appian Way",
+   "kind": "studio",
+   "domain": null,
+   "website": null,
+   "parent": null,
+   "onExplore": null,
+   "weight": 0
+  },
+  {
+   "slug": "arte",
+   "name": "ARTE",
+   "kind": "broadcaster",
+   "domain": null,
+   "website": null,
+   "parent": null,
+   "onExplore": null,
+   "weight": 0
+  },
+  {
+   "slug": "beluga-tree",
+   "name": "Beluga Tree",
+   "kind": "studio",
+   "domain": null,
+   "website": null,
+   "parent": null,
+   "onExplore": null,
+   "weight": 0
+  },
+  {
+   "slug": "burnt-onion-productions",
+   "name": "Burnt Onion Productions",
+   "kind": "studio",
+   "domain": null,
+   "website": null,
+   "parent": null,
+   "onExplore": null,
+   "weight": 0
+  },
+  {
+   "slug": "canal",
+   "name": "Canal+",
+   "kind": "broadcaster",
+   "domain": null,
+   "website": null,
+   "parent": null,
+   "onExplore": null,
+   "weight": 0
+  },
+  {
+   "slug": "cinekap",
+   "name": "Cinekap",
+   "kind": "studio",
+   "domain": null,
+   "website": null,
+   "parent": null,
+   "onExplore": null,
+   "weight": 0
+  },
+  {
+   "slug": "columbia-pictures",
+   "name": "Columbia Pictures",
+   "kind": "studio",
+   "domain": null,
+   "website": null,
+   "parent": "sony-pictures",
+   "onExplore": null,
+   "weight": 0
+  },
+  {
+   "slug": "dreamworks-pictures",
+   "name": "DreamWorks Pictures",
+   "kind": "studio",
+   "domain": null,
+   "website": null,
+   "parent": "amblin-partners",
+   "onExplore": null,
+   "weight": 0
+  },
+  {
+   "slug": "element-pictures",
+   "name": "Element Pictures",
+   "kind": "studio",
+   "domain": null,
+   "website": null,
+   "parent": null,
+   "onExplore": null,
+   "weight": 0
+  },
+  {
+   "slug": "eon-productions",
+   "name": "EON Productions",
+   "kind": "studio",
+   "domain": null,
+   "website": null,
+   "parent": null,
+   "onExplore": null,
+   "weight": 0
+  },
+  {
+   "slug": "fespaco",
+   "name": "FESPACO",
+   "kind": "festival",
+   "domain": "fespaco.bf",
+   "website": "https://fespaco.bf",
+   "parent": null,
+   "onExplore": null,
+   "weight": 0
+  },
+  {
+   "slug": "gambit-films",
+   "name": "Gambit Films",
+   "kind": "studio",
+   "domain": null,
+   "website": null,
+   "parent": null,
+   "onExplore": null,
+   "weight": 0
+  },
+  {
+   "slug": "heyday-films",
+   "name": "Heyday Films",
+   "kind": "studio",
+   "domain": null,
+   "website": null,
+   "parent": null,
+   "onExplore": null,
+   "weight": 0
+  },
+  {
+   "slug": "imagine-entertainment",
+   "name": "Imagine Entertainment",
+   "kind": "studio",
+   "domain": null,
+   "website": null,
+   "parent": null,
+   "onExplore": null,
+   "weight": 0
+  },
+  {
+   "slug": "indigenous-film-distribution",
+   "name": "Indigenous Film Distribution",
+   "kind": "studio",
+   "domain": null,
+   "website": null,
+   "parent": null,
+   "onExplore": null,
+   "weight": 0
+  },
+  {
+   "slug": "jerry-bruckheimer-films",
+   "name": "Jerry Bruckheimer Films",
+   "kind": "studio",
+   "domain": null,
+   "website": null,
+   "parent": null,
+   "onExplore": null,
+   "weight": 0
+  },
+  {
+   "slug": "les-films-du-bal",
+   "name": "Les Films du Bal",
+   "kind": "studio",
+   "domain": null,
+   "website": null,
+   "parent": null,
+   "onExplore": null,
+   "weight": 0
+  },
+  {
+   "slug": "lightstorm-entertainment",
+   "name": "Lightstorm Entertainment",
+   "kind": "studio",
+   "domain": null,
+   "website": null,
+   "parent": null,
+   "onExplore": null,
+   "weight": 0
+  },
+  {
+   "slug": "lucasfilm",
+   "name": "Lucasfilm",
+   "kind": "studio",
+   "domain": null,
+   "website": null,
+   "parent": "disney",
+   "onExplore": null,
+   "weight": 0
+  },
+  {
+   "slug": "marvel-studios",
+   "name": "Marvel Studios",
+   "kind": "studio",
+   "domain": null,
+   "website": null,
+   "parent": "disney",
+   "onExplore": null,
+   "weight": 0
+  },
+  {
+   "slug": "metro-goldwyn-mayer",
+   "name": "Metro-Goldwyn-Mayer",
+   "kind": "studio",
+   "domain": null,
+   "website": null,
+   "parent": "amazon-mgm-studios",
+   "onExplore": null,
+   "weight": 0
+  },
+  {
+   "slug": "multichoice",
+   "name": "MultiChoice",
+   "kind": "broadcaster",
+   "domain": null,
+   "website": null,
+   "parent": null,
+   "onExplore": null,
+   "weight": 0
+  },
+  {
+   "slug": "nbcuniversal",
+   "name": "NBCUniversal",
+   "kind": "studio",
+   "domain": null,
+   "website": null,
+   "parent": null,
+   "onExplore": null,
+   "weight": 0
+  },
+  {
+   "slug": "new-line-cinema",
+   "name": "New Line Cinema",
+   "kind": "studio",
+   "domain": null,
+   "website": null,
+   "parent": "warner-bros",
+   "onExplore": null,
+   "weight": 0
+  },
+  {
+   "slug": "paramount-skydance",
+   "name": "Paramount Skydance",
+   "kind": "studio",
+   "domain": null,
+   "website": null,
+   "parent": null,
+   "onExplore": null,
+   "weight": 0
+  },
+  {
+   "slug": "quizzical-pictures",
+   "name": "Quizzical Pictures",
+   "kind": "studio",
+   "domain": null,
+   "website": null,
+   "parent": null,
+   "onExplore": null,
+   "weight": 0
+  },
+  {
+   "slug": "rko-radio-pictures",
+   "name": "RKO Radio Pictures",
+   "kind": "studio",
+   "domain": null,
+   "website": null,
+   "parent": null,
+   "onExplore": null,
+   "weight": 0
+  },
+  {
+   "slug": "scott-free-productions",
+   "name": "Scott Free Productions",
+   "kind": "studio",
+   "domain": null,
+   "website": null,
+   "parent": null,
+   "onExplore": null,
+   "weight": 0
+  },
+  {
+   "slug": "showmax",
+   "name": "Showmax",
+   "kind": "platform",
+   "domain": null,
+   "website": null,
+   "parent": "multichoice",
+   "onExplore": null,
+   "weight": 0
+  },
+  {
+   "slug": "studiocanal",
+   "name": "StudioCanal",
+   "kind": "studio",
+   "domain": null,
+   "website": null,
+   "parent": "canal",
+   "onExplore": null,
+   "weight": 0
+  },
+  {
+   "slug": "sundance-film-festival",
+   "name": "Sundance Film Festival",
+   "kind": "festival",
+   "domain": "festival.sundance.org",
+   "website": "https://festival.sundance.org",
+   "parent": null,
+   "onExplore": null,
+   "weight": 0
+  },
+  {
+   "slug": "syncopy",
+   "name": "Syncopy",
+   "kind": "studio",
+   "domain": null,
+   "website": null,
+   "parent": null,
+   "onExplore": null,
+   "weight": 0
+  },
+  {
+   "slug": "telluride-film-festival",
+   "name": "Telluride Film Festival",
+   "kind": "festival",
+   "domain": "telluridefilmfestival.org",
+   "website": "https://telluridefilmfestival.org",
+   "parent": null,
+   "onExplore": null,
+   "weight": 0
+  },
+  {
+   "slug": "the-kennedy-marshall-company",
+   "name": "The Kennedy/Marshall Company",
+   "kind": "studio",
+   "domain": null,
+   "website": null,
+   "parent": null,
+   "onExplore": null,
+   "weight": 0
+  },
+  {
+   "slug": "united-artists",
+   "name": "United Artists",
+   "kind": "studio",
+   "domain": null,
+   "website": null,
+   "parent": "amazon-mgm-studios",
+   "onExplore": null,
+   "weight": 0
+  },
+  {
+   "slug": "urucu-media",
+   "name": "Urucu Media",
+   "kind": "studio",
+   "domain": null,
+   "website": null,
+   "parent": null,
+   "onExplore": null,
+   "weight": 0
+  },
+  {
+   "slug": "venice-film-festival",
+   "name": "Venice Film Festival",
+   "kind": "festival",
+   "domain": "labiennale.org",
+   "website": "https://labiennale.org",
+   "parent": null,
+   "onExplore": null,
+   "weight": 0
+  },
+  {
+   "slug": "walt-disney-pictures",
+   "name": "Walt Disney Pictures",
+   "kind": "studio",
+   "domain": null,
+   "website": null,
+   "parent": "disney",
+   "onExplore": null,
+   "weight": 0
+  },
+  {
+   "slug": "wingnut-films",
+   "name": "WingNut Films",
+   "kind": "studio",
+   "domain": null,
+   "website": null,
+   "parent": null,
+   "onExplore": null,
+   "weight": 0
+  },
+  {
+   "slug": "working-title",
+   "name": "Working Title",
+   "kind": "studio",
+   "domain": null,
+   "website": null,
+   "parent": "nbcuniversal",
+   "onExplore": null,
+   "weight": 0
+  }
+ ]
+}
