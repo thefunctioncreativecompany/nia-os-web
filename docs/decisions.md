@@ -1469,3 +1469,7 @@ onboarding's Import profile and Follow creators describe features removed in the
   ones with the most titles first, shaped like Studios. A genre only creator films have (Fashion
   Film, Branded Content, Editorial, Behind the Scenes) used to be left out because the tile picker
   took posters only; it now takes one of those films' stills, cropped to the tile. Not in Figma yet.
+- (2026-12-02) NiaPR in the navbar: a plain "PR" tab after Explore (megaphone icon, opens Media), shown
+  only to people who can open the licensed PR directory, on desktop only for now (the phone and tablet
+  dock stays as it is). The Production · PR surface switcher from the NiaPR plan replaces it once it is
+  designed. Not in Figma yet.

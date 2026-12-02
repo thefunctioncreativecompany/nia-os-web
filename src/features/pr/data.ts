@@ -1,4 +1,5 @@
 import "server-only";
+import { cache } from "react";
 
 import { getSession } from "@/lib/supabase/session";
 import type { ContactDetail, ContactRow, EventRow, LeadRow, OrganizationRow, OrgKind, PrAccess } from "./types";
@@ -26,6 +27,9 @@ export async function getPrAccess(): Promise<PrAccess & { supabase: Client }> {
   if (missing(error)) return { supabase, ready: false, directory: false };
   return { supabase, ready: !error, directory: data === true };
 }
+
+/** Whether the signed-in person can open the licensed directory: the navbar's PR tab shows only then. */
+export const hasPrDirectory = cache(async () => (await getPrAccess()).directory);
 
 type SearchRow = {
   id: string;
