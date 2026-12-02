@@ -62,6 +62,11 @@ const nextConfig: NextConfig = {
       { source: "/marketplace/:path*", destination: "/home", permanent: false },
       { source: "/explore/feed", destination: "/explore", permanent: false },
       { source: "/explore/all/quick", destination: "/explore/all", permanent: false },
+      // PR's lists moved under one row of categories (Ika, 2026-12-02).
+      { source: "/pr/media", destination: "/pr/contacts", permanent: false },
+      { source: "/pr/intelligence", destination: "/pr/events", permanent: false },
+      { source: "/pr/intelligence/events", destination: "/pr/events", permanent: false },
+      { source: "/pr/intelligence/leads", destination: "/pr/leads", permanent: false },
     ];
   },
   turbopack: {

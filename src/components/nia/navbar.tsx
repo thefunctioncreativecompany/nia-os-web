@@ -40,7 +40,7 @@ const tabs: Tab[] = [
   { label: "Projects", icon: "/app/folder.svg", glyph: Folder, href: "/projects", match: ["projects"] },
   { label: "Templates", icon: "/app/file-text.svg", glyph: FileText, href: "/templates", match: ["templates"] },
   { label: "Explore", icon: "/app/explore.svg", glyph: LoaderPinwheel, href: "/explore", match: ["explore"] },
-  { label: "PR", icon: "/app/pr.svg", glyph: Megaphone, href: "/pr/media", match: ["pr"], prOnly: true },
+  { label: "PR", icon: "/app/pr.svg", glyph: Megaphone, href: "/pr/contacts", match: ["pr"], prOnly: true },
   { label: "Inbox", icon: "/app/inbox.svg", glyph: Inbox, href: null, match: [] },
 ];
 // The phone and tablet dock leaves PR out for now.

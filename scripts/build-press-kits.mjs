@@ -101,7 +101,8 @@ async function findPage(it) {
 }
 
 function field(cite, name) {
-  const m = cite.match(new RegExp(`\\|\\s*${name}\\s*=\\s*([^|}]*)`, "i"));
+  // A value can hold a piped link ([[Variety (magazine)|Variety]]): its | isn't the next field's.
+  const m = cite.match(new RegExp(`\\|\\s*${name}\\s*=\\s*((?:\\[\\[[^\\]]*\\]\\]|[^|}])*)`, "i"));
   return m ? m[1].replace(/\[\[(?:[^|\]]*\|)?([^\]]*)\]\]/g, "$1").replace(/''+/g, "").trim() : "";
 }
 
