@@ -9,6 +9,7 @@ import { SidePanel } from "@/components/nia/side-panel";
 import { PersonPicture } from "@/components/nia/cast-crew-row";
 import { LinkedText } from "@/components/pr/linked-text";
 import { ReachButtons } from "@/components/pr/reach-buttons";
+import { OrgLogo } from "@/components/pr/org-logo";
 
 // An organization in the right-hand panel (Ika, 2026-12-02): what it is, where it's based, its
 // people (each opening their own panel, with Email, Call and Text) and its recent press: what it
@@ -22,9 +23,12 @@ export function OrganizationPanel({ organization: o, onClose, onOpenContact }: {
   return (
     <SidePanel label={o.name} onClose={onClose}>
       <div className="flex flex-1 flex-col gap-6 overflow-y-auto p-5">
-        <header className="flex flex-col gap-0.5">
-          <h2 className="text-subtitle font-semibold text-foreground">{o.name}</h2>
-          <p className="text-small text-muted-foreground">{ORG_KIND[o.kind]}</p>
+        <header className="flex items-center gap-3">
+          <OrgLogo name={o.name} logo={o.logo} className="size-14 [&_span]:text-small" />
+          <div className="flex min-w-0 flex-col gap-0.5">
+            <h2 className="text-subtitle font-semibold text-foreground">{o.name}</h2>
+            <p className="text-small text-muted-foreground">{ORG_KIND[o.kind]}</p>
+          </div>
         </header>
 
         {o.description && (

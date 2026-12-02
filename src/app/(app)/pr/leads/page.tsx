@@ -1,6 +1,7 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
 
+import { getSession } from "@/lib/supabase/session";
 import { getPrAccess, listLeads } from "@/features/pr/data";
 import { LEAD_KIND } from "@/features/pr/labels";
 import type { LeadKind } from "@/features/pr/types";
@@ -26,7 +27,8 @@ async function Leads({ searchParams }: Pick<PageProps<"/pr/leads">, "searchParam
   const params = await searchParams;
   const q = one(params.q).slice(0, 120);
   const kind = one(params.kind) in LEAD_KIND ? (one(params.kind) as LeadKind) : null;
-  const { supabase, ready } = await getPrAccess();
+  const { supabase } = await getSession();
+  const [{ ready }, rows] = await Promise.all([getPrAccess(), listLeads(supabase, { q, kind })]);
   if (!ready) return <PrNotReady />;
-  return <LeadsList q={q} kind={kind} rows={await listLeads(supabase, { q, kind })} />;
+  return <LeadsList q={q} kind={kind} rows={rows} />;
 }

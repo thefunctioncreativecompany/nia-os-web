@@ -1480,3 +1480,12 @@ onboarding's Import profile and Follow creators describe features removed in the
   panel (grey on hover); contacts get Email, Call and Text buttons like Cast & crew; addresses in
   the directory's text are links. An organization opens a right panel: about, where it's based,
   its people, and recent press from Explore's press kits. Not in Figma yet.
+- (2026-12-02) NiaPR organization logos, where publicly available: each website's own icon (the
+  largest it declares), else DuckDuckGo's public icon service; saved small in `public/pr-logos/`
+  and served by Nia, so browsers never call the organizations' sites and Supabase traffic is
+  untouched. Shown round, like a profile picture; initials otherwise. Left out: stock website-builder
+  icons, WordPress's icon, and a person's photo (pictures of people only with consent). People in
+  the directory keep their initials. `node --env-file=.env.local scripts/build-pr-logos.mjs` picks up
+  new organizations. Only Explore's organizations for now: the repository is public, and the licensed
+  directory's organizations (their list and logos) can't be committed to it; theirs wait for a private
+  home (Ika to decide).

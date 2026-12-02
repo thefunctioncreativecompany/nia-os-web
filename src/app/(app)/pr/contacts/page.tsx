@@ -1,6 +1,7 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
 
+import { getSession } from "@/lib/supabase/session";
 import { CONTACTS_PAGE, getContact, getOrganization, getPrAccess, listOrganizations, ORGS_PAGE, searchContacts } from "@/features/pr/data";
 import { ORG_KIND } from "@/features/pr/labels";
 import type { OrgKind } from "@/features/pr/types";
@@ -33,15 +34,16 @@ async function Contacts({ searchParams }: Pick<PageProps<"/pr/contacts">, "searc
   const contactId = one(params.contact);
   const orgId = contactId ? "" : one(params.org);
 
-  const { supabase, ready, directory } = await getPrAccess();
-  if (!ready) return <PrNotReady />;
-
-  const [people, organizations, contact, organization] = await Promise.all([
+  // The access check and the list are asked side by side (performance audit, 2026-12-02).
+  const { supabase } = await getSession();
+  const [{ ready, directory }, people, organizations, contact, organization] = await Promise.all([
+    getPrAccess(),
     view === "people" ? searchContacts(supabase, { q, kind, hasEmail, page }) : Promise.resolve({ rows: [], total: 0 }),
     view === "organizations" ? listOrganizations(supabase, { q, kind, page }) : Promise.resolve({ rows: [], total: 0 }),
     contactId ? getContact(supabase, contactId) : Promise.resolve(null),
     orgId ? getOrganization(supabase, orgId) : Promise.resolve(null),
   ]);
+  if (!ready) return <PrNotReady />;
 
   return (
     <ContactsBrowser

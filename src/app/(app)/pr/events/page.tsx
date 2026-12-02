@@ -1,6 +1,7 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
 
+import { getSession } from "@/lib/supabase/session";
 import { EVENTS_PAGE, getPrAccess, listEvents } from "@/features/pr/data";
 import { EVENT_CATEGORY } from "@/features/pr/labels";
 import type { EventCategory } from "@/features/pr/types";
@@ -30,11 +31,11 @@ async function Events({ searchParams }: Pick<PageProps<"/pr/events">, "searchPar
   const within = one(params.within) || null;
   const page = Math.max(1, Math.min(200, Number.parseInt(one(params.page), 10) || 1));
 
-  const { supabase, ready } = await getPrAccess();
-  if (!ready) return <PrNotReady />;
   // Today's date where the team works (Talia's list is Los Angeles time).
   const today = new Date().toLocaleDateString("en-CA", { timeZone: "America/Los_Angeles" });
-  const result = await listEvents(supabase, { q, category, when, within, page }, today);
+  const { supabase } = await getSession();
+  const [{ ready }, result] = await Promise.all([getPrAccess(), listEvents(supabase, { q, category, when, within, page }, today)]);
+  if (!ready) return <PrNotReady />;
 
   return <EventsBrowser q={q} when={when} category={category} page={page} pageSize={EVENTS_PAGE} total={result.total} rows={result.rows} within={result.within} />;
 }
