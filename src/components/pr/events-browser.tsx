@@ -10,9 +10,11 @@ import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/component
 import { ChipMenu, ChipRow, ResultCount, SearchField } from "@/components/nia/filter-bar";
 import { EmptyState } from "@/components/nia/empty-state";
 import { Pager } from "@/components/pr/pager";
+import { LinkedText } from "@/components/pr/linked-text";
+import { PrListHeader } from "@/components/pr/pr-categories";
 import { useDebouncedSearch, useUrlFilters } from "@/components/pr/use-url-filters";
 
-// PR → Intelligence → Events: what's coming up (or what happened, for "who handled it last year"),
+// PR → Events: what's coming up (or what happened, for "who handled it last year"),
 // by month. An umbrella such as Miami Art Week is one row; its own events open inside it. A venue
 // shared only on RSVP or approval shows as that, never as an address.
 
@@ -49,14 +51,15 @@ export function EventsBrowser({ q, when, category, page, pageSize, total, rows, 
 
   return (
     <div className="flex flex-col gap-6">
-      <div className="flex flex-col gap-3">
-        {within && (
-          <Link href="/pr/intelligence/events" className="self-start text-small font-semibold text-muted-foreground hover:text-foreground">
-            ← All events
-          </Link>
-        )}
-        <SearchField label="Search events" placeholder={within ? `Search ${within.name}` : "Event, award, festival or show"} value={search} onChange={(e) => setSearch(e.target.value)} />
-        <ChipRow>
+      {within && (
+        <Link href="/pr/events" className="-mb-2 self-start text-small font-semibold text-muted-foreground hover:text-foreground">
+          ← All events
+        </Link>
+      )}
+      <PrListHeader
+        search={<SearchField label="Search events" placeholder={within ? `Search ${within.name}` : "Event, award, festival or show"} value={search} onChange={(e) => setSearch(e.target.value)} />}
+        filters={
+        <ChipRow role="group" aria-label="Filters">
           <ChipMenu label="When" value={when} defaultValue="upcoming" options={WHEN} onChange={(v) => set({ when: v === "upcoming" ? null : v })} />
           <ChipMenu label="Category" value={category ?? "all"} defaultValue="all" options={CATEGORIES} columns={2} onChange={(v) => set({ category: v === "all" ? null : v })} />
           <ResultCount className={cn("ml-auto transition-opacity duration-fast", pending && "opacity-50")}>
@@ -64,7 +67,8 @@ export function EventsBrowser({ q, when, category, page, pageSize, total, rows, 
             {within ? ` in ${within.name}` : ""}
           </ResultCount>
         </ChipRow>
-      </div>
+        }
+      />
 
       {rows.length === 0 ? (
         <EmptyState icon={CalendarDays} message={q || category ? "No event matches these filters." : "No events here yet."} />
@@ -113,7 +117,7 @@ function EventItem({ event: e }: { event: EventRow }) {
           </span>
           <span className="flex shrink-0 items-center gap-2">
             {e.children > 0 && (
-              <Link href={`/pr/intelligence/events?within=${e.id}`} className="rounded-full border border-border px-3 py-1.5 text-caption font-bold text-foreground hover:border-ring">
+              <Link href={`/pr/events?within=${e.id}`} className="rounded-full border border-border px-3 py-1.5 text-caption font-bold text-foreground hover:border-ring">
                 {e.children} events
               </Link>
             )}
@@ -135,19 +139,19 @@ function EventItem({ event: e }: { event: EventRow }) {
               {e.summary && (
                 <>
                   <dt className="font-semibold text-muted-foreground">About</dt>
-                  <dd className="text-foreground">{e.summary}</dd>
+                  <dd className="text-foreground"><LinkedText text={e.summary} /></dd>
                 </>
               )}
               {e.talent && (
                 <>
                   <dt className="font-semibold text-muted-foreground">Talent</dt>
-                  <dd className="text-foreground">{e.talent}</dd>
+                  <dd className="text-foreground"><LinkedText text={e.talent} /></dd>
                 </>
               )}
               {e.contactText && (
                 <>
                   <dt className="font-semibold text-muted-foreground">Contacts</dt>
-                  <dd className="break-words text-foreground">{e.contactText}</dd>
+                  <dd className="break-words text-foreground"><LinkedText text={e.contactText} /></dd>
                 </>
               )}
             </dl>

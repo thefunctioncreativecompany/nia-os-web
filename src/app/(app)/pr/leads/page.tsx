@@ -12,7 +12,7 @@ export const metadata: Metadata = {
   title: "Story leads · PR · Nia OS",
 };
 
-export default function Page({ searchParams }: PageProps<"/pr/intelligence/leads">) {
+export default function Page({ searchParams }: PageProps<"/pr/leads">) {
   return (
     <Suspense fallback={<PrListSkeleton label="Loading story leads" />}>
       <Leads searchParams={searchParams} />
@@ -22,7 +22,7 @@ export default function Page({ searchParams }: PageProps<"/pr/intelligence/leads
 
 const one = (v: string | string[] | undefined) => (typeof v === "string" ? v : "");
 
-async function Leads({ searchParams }: Pick<PageProps<"/pr/intelligence/leads">, "searchParams">) {
+async function Leads({ searchParams }: Pick<PageProps<"/pr/leads">, "searchParams">) {
   const params = await searchParams;
   const q = one(params.q).slice(0, 120);
   const kind = one(params.kind) in LEAD_KIND ? (one(params.kind) as LeadKind) : null;

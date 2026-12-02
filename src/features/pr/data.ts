@@ -2,7 +2,8 @@ import "server-only";
 import { cache } from "react";
 
 import { getSession } from "@/lib/supabase/session";
-import type { ContactDetail, ContactRow, EventRow, LeadRow, OrganizationRow, OrgKind, PrAccess } from "./types";
+import type { ContactDetail, ContactRow, EventRow, LeadRow, OrganizationDetail, OrganizationRow, OrgKind, PrAccess } from "./types";
+import { pressByOutlet } from "./press-kits";
 
 // NiaPR's reads (20261130000000_pr_directory.sql). Everything runs as the signed-in person, so the
 // database's own rules decide what comes back: the licensed directory only for people Talia has let
@@ -51,6 +52,14 @@ export async function searchContacts(
 ): Promise<{ rows: ContactRow[]; total: number }> {
   const { data: result } = await supabase.rpc("pr_search_contacts", { q: term(q), org_kind: kind, has_email: hasEmail, lim: CONTACTS_PAGE, off: (page - 1) * CONTACTS_PAGE });
   const data = (result ?? []) as unknown as SearchRow[];
+  // Phone numbers for the page's contacts (the search returns email and website only), for the
+  // row's Call and Text buttons: one more query for the whole page.
+  const ids = data.map((r) => r.id);
+  const { data: phones } = ids.length
+    ? await supabase.from("pr_contact_channels").select("contact_id, value, is_primary").eq("kind", "phone").is("flag", null).in("contact_id", ids).returns<{ contact_id: string; value: string; is_primary: boolean }[]>()
+    : { data: [] };
+  const phoneOf = new Map<string, string>();
+  for (const p of (phones ?? []).toSorted((a, b) => Number(b.is_primary) - Number(a.is_primary))) if (!phoneOf.has(p.contact_id)) phoneOf.set(p.contact_id, p.value);
   const rows = data.map((r) => ({
     id: r.id,
     name: r.full_name,
@@ -58,6 +67,7 @@ export async function searchContacts(
     title: r.job_title,
     organization: r.organization_id ? { id: r.organization_id, name: r.organization_name ?? "", kind: r.organization_kind ?? "other" } : null,
     email: r.email,
+    phone: phoneOf.get(r.id) ?? null,
     website: r.website,
     flags: r.flags ?? [],
   }));
@@ -96,6 +106,7 @@ export async function getContact(supabase: Client, id: string): Promise<ContactD
     title: data.job_title,
     organization: data.organization,
     email: channels.find((c) => c.kind === "email")?.value ?? null,
+    phone: channels.find((c) => c.kind === "phone")?.value ?? null,
     website: channels.find((c) => c.kind === "website" || c.kind === "form")?.value ?? null,
     flags: data.flags ?? [],
     notes: data.notes,
@@ -144,6 +155,60 @@ export async function listOrganizations(
       fromExplore: o.source_id === "nia-explore",
     })),
     total: count ?? 0,
+  };
+}
+
+type OrgDetailRow = {
+  id: string;
+  name: string;
+  kind: OrgKind;
+  description: string | null;
+  website: string | null;
+  phone: string | null;
+  address: string | null;
+  city: string | null;
+  region: string | null;
+  country_code: string | null;
+  origin: string | null;
+  contacts: { id: string; full_name: string; job_title: string | null; kind: "person" | "desk"; deleted_at: string | null; channels: { kind: string; value: string; is_primary: boolean; flag: string | null }[] }[];
+};
+
+const countryName = (code: string | null) => {
+  if (!code) return null;
+  try {
+    return new Intl.DisplayNames(["en"], { type: "region" }).of(code) ?? code;
+  } catch {
+    return code;
+  }
+};
+
+/** One organization for the right-hand panel: what it is, where it's based, its people (those this
+ * person may see, by the database's rules) and what it wrote for titles on Explore. */
+export async function getOrganization(supabase: Client, id: string): Promise<OrganizationDetail | null> {
+  if (!/^[0-9a-f-]{36}$/.test(id)) return null;
+  const { data } = await supabase
+    .from("pr_organizations")
+    .select("id, name, kind, description, website, phone, address, city, region, country_code, origin, contacts:pr_contacts(id, full_name, job_title, kind, deleted_at, channels:pr_contact_channels(kind, value, is_primary, flag))")
+    .eq("id", id)
+    .maybeSingle<OrgDetailRow>();
+  if (!data) return null;
+  const first = (c: OrgDetailRow["contacts"][number], kind: string) =>
+    c.channels.filter((ch) => ch.kind === kind && !ch.flag).toSorted((a, b) => Number(b.is_primary) - Number(a.is_primary))[0]?.value ?? null;
+  return {
+    id: data.id,
+    name: data.name,
+    kind: data.kind,
+    description: data.description,
+    website: data.website,
+    phone: data.phone,
+    address: data.address,
+    based: [data.city, data.region, countryName(data.country_code)].filter(Boolean).join(", ") || null,
+    origin: data.origin,
+    contacts: data.contacts
+      .filter((c) => !c.deleted_at)
+      .map((c) => ({ id: c.id, name: c.full_name, title: c.job_title, desk: c.kind === "desk", email: first(c, "email"), phone: first(c, "phone") }))
+      .sort((a, b) => Number(a.desk) - Number(b.desk) || a.name.localeCompare(b.name)),
+    press: pressByOutlet(data.name),
   };
 }
 

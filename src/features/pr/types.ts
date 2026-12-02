@@ -14,6 +14,8 @@ export type ContactRow = {
   title: string | null;
   organization: { id: string; name: string; kind: OrgKind } | null;
   email: string | null;
+  /** The first phone number, for the row's Call and Text buttons. */
+  phone: string | null;
   website: string | null;
   flags: string[];
 };
@@ -73,6 +75,37 @@ export type LeadRow = {
   summary: string | null;
   materialsUrl: string | null;
   contactText: string | null;
+};
+
+export type OrganizationDetail = {
+  id: string;
+  name: string;
+  kind: OrgKind;
+  description: string | null;
+  website: string | null;
+  phone: string | null;
+  address: string | null;
+  /** City, region and country, as one line. */
+  based: string | null;
+  origin: string | null;
+  contacts: { id: string; name: string; title: string | null; desk: boolean; email: string | null; phone: string | null }[];
+  /** Reviews and articles it wrote for titles on Explore (their press kits). */
+  press: PressMention[];
+};
+
+/** A review or article an outlet wrote, from an Explore press kit. */
+export type PressMention = { outlet: string; title: string; href: string; about: string; aboutHref: string | null; year: number | null; review: boolean };
+
+export type PressKitRow = {
+  slug: string;
+  title: string;
+  meta: string;
+  image: string | null;
+  href: string;
+  reviews: number;
+  articles: number;
+  videos: number;
+  outlets: string[];
 };
 
 /** Whether the PR tables exist yet, and whether this person reads the licensed directory. */

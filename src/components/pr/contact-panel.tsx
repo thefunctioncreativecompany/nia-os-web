@@ -7,6 +7,8 @@ import type { ContactDetail } from "@/features/pr/types";
 import { SidePanel } from "@/components/nia/side-panel";
 import { PersonPicture } from "@/components/nia/cast-crew-row";
 import { NotYet } from "@/components/nia/not-yet";
+import { LinkedText } from "@/components/pr/linked-text";
+import { ReachButtons } from "@/components/pr/reach-buttons";
 
 // A contact in the right-hand panel (the Cast & crew profile panel's pattern): who they are, how to
 // reach them one at a time, the events and story leads they handle, and the directory's notes. No
@@ -15,7 +17,7 @@ import { NotYet } from "@/components/nia/not-yet";
 const ICON = { email: Mail, phone: Phone, website: Globe, form: FileText, instagram: Globe, other: Globe } as const;
 const href = (kind: string, value: string) => (kind === "email" ? `mailto:${value}` : kind === "phone" ? `tel:${value.replace(/[^\d+]/g, "")}` : value);
 
-export function ContactPanel({ contact, onClose }: { contact: ContactDetail; onClose: () => void }) {
+export function ContactPanel({ contact, onClose, onOpenOrganization }: { contact: ContactDetail; onClose: () => void; onOpenOrganization?: (id: string) => void }) {
   return (
     <SidePanel label={contact.name} onClose={onClose}>
       <div className="flex flex-1 flex-col gap-6 overflow-y-auto p-5">
@@ -24,10 +26,22 @@ export function ContactPanel({ contact, onClose }: { contact: ContactDetail; onC
           <div className="flex min-w-0 flex-col gap-0.5">
             <h2 className="text-subtitle font-semibold text-foreground">{contact.name}</h2>
             <p className="text-small text-muted-foreground">
-              {[contact.desk ? "Desk" : contact.title, contact.organization && `${contact.organization.name} · ${ORG_KIND[contact.organization.kind]}`].filter(Boolean).join(" · ")}
+              {contact.desk ? "Desk" : contact.title}
+              {(contact.desk || contact.title) && contact.organization && " · "}
+              {contact.organization &&
+                (onOpenOrganization ? (
+                  <button type="button" onClick={() => onOpenOrganization(contact.organization!.id)} className="rounded-sm text-foreground underline underline-offset-2 outline-none hover:text-nia-blue focus-visible:ring-3 focus-visible:ring-ring/50">
+                    {contact.organization.name}
+                  </button>
+                ) : (
+                  contact.organization.name
+                ))}
+              {contact.organization && ` · ${ORG_KIND[contact.organization.kind]}`}
             </p>
           </div>
         </header>
+
+        <ReachButtons name={contact.name} email={contact.email} phone={contact.phone} className="-mt-2 -ml-2" />
 
         {contact.flags.length > 0 && (
           <ul className="flex flex-wrap gap-1.5">
@@ -102,7 +116,9 @@ export function ContactPanel({ contact, onClose }: { contact: ContactDetail; onC
             <h3 id="notes" className="text-small font-bold text-foreground">Notes</h3>
             <ul className="flex flex-col gap-1 text-small text-muted-foreground">
               {contact.notes.split(" | ").map((n, i) => (
-                <li key={i}>{n}</li>
+                <li key={i} className="break-words">
+                  <LinkedText text={n} />
+                </li>
               ))}
             </ul>
           </section>

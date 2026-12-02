@@ -67,9 +67,10 @@ const GROUPS: { kind: Kind; label: string; Icon: LucideIcon }[] = [
 ];
 // PR's pages, for people with the PR directory (the navbar's PR tab shows for them too).
 const PR_PAGES: Result[] = [
-  { key: "pr:media", kind: "pr", title: "Media", meta: "PR · Contacts and organizations", words: "pr press journalists outlets editors desks contacts organizations", href: "/pr/media" },
-  { key: "pr:events", kind: "pr", title: "Events", meta: "PR · Intelligence", words: "pr press events calendar festivals awards deadlines", href: "/pr/intelligence/events" },
-  { key: "pr:leads", kind: "pr", title: "Story leads", meta: "PR · Intelligence", words: "pr press stories leads releases trailers interviews", href: "/pr/intelligence/leads" },
+  { key: "pr:contacts", kind: "pr", title: "Contacts", meta: "PR · People and organizations", words: "pr press media journalists outlets editors desks contacts people organizations agencies", href: "/pr/contacts" },
+  { key: "pr:events", kind: "pr", title: "Events", meta: "PR", words: "pr press events calendar festivals awards deadlines", href: "/pr/events" },
+  { key: "pr:press-kits", kind: "pr", title: "Press kits", meta: "PR · From Explore", words: "pr press kits reviews articles coverage outlets critics", href: "/pr/press-kits" },
+  { key: "pr:leads", kind: "pr", title: "Story leads", meta: "PR", words: "pr press stories leads releases trailers interviews", href: "/pr/leads" },
 ];
 const FILE_ICONS = { image: FileImage, document: FileText, audio: FileAudio, video: FileVideo } as const;
 const TAGS: Record<string, string> = { reference: "Reference", raw: "Raw file", wip: "Work in progress", final: "Final asset", brief: "Brief" };

@@ -1473,3 +1473,10 @@ onboarding's Import profile and Follow creators describe features removed in the
   only to people who can open the licensed PR directory, on desktop only for now (the phone and tablet
   dock stays as it is). The Production · PR surface switcher from the NiaPR plan replaces it once it is
   designed. Not in Figma yet.
+- (2026-12-02) NiaPR layout, like Explore: the title, the search, the categories (Contacts, Events,
+  Press kits; Story leads and Brand signals under More ▾), then the list's filters. The Today /
+  Pipeline / Campaigns tab row is gone until they're built. Organizations are a People /
+  Organizations switch inside Contacts. "Press kits" means Explore's press kits. A whole row opens its
+  panel (grey on hover); contacts get Email, Call and Text buttons like Cast & crew; addresses in
+  the directory's text are links. An organization opens a right panel: about, where it's based,
+  its people, and recent press from Explore's press kits. Not in Figma yet.

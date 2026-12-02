@@ -12,7 +12,7 @@ export const metadata: Metadata = {
   title: "Events · PR · Nia OS",
 };
 
-export default function Page({ searchParams }: PageProps<"/pr/intelligence/events">) {
+export default function Page({ searchParams }: PageProps<"/pr/events">) {
   return (
     <Suspense fallback={<PrListSkeleton label="Loading events" />}>
       <Events searchParams={searchParams} />
@@ -22,7 +22,7 @@ export default function Page({ searchParams }: PageProps<"/pr/intelligence/event
 
 const one = (v: string | string[] | undefined) => (typeof v === "string" ? v : "");
 
-async function Events({ searchParams }: Pick<PageProps<"/pr/intelligence/events">, "searchParams">) {
+async function Events({ searchParams }: Pick<PageProps<"/pr/events">, "searchParams">) {
   const params = await searchParams;
   const q = one(params.q).slice(0, 120);
   const when = one(params.when) === "past" ? "past" : one(params.when) === "all" ? "all" : "upcoming";
