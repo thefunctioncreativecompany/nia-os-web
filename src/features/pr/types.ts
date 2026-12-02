@@ -12,7 +12,7 @@ export type ContactRow = {
   name: string;
   desk: boolean;
   title: string | null;
-  organization: { id: string; name: string; kind: OrgKind } | null;
+  organization: { id: string; name: string; kind: OrgKind; logo: string | null } | null;
   email: string | null;
   /** The first phone number, for the row's Call and Text buttons. */
   phone: string | null;
@@ -32,6 +32,8 @@ export type OrganizationRow = {
   id: string;
   name: string;
   kind: OrgKind;
+  /** Its logo (public/pr-logos), when its website has one. */
+  logo: string | null;
   website: string | null;
   city: string | null;
   description: string | null;
@@ -81,6 +83,7 @@ export type OrganizationDetail = {
   id: string;
   name: string;
   kind: OrgKind;
+  logo: string | null;
   description: string | null;
   website: string | null;
   phone: string | null;

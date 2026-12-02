@@ -4,6 +4,7 @@ import { cache } from "react";
 import { getSession } from "@/lib/supabase/session";
 import type { ContactDetail, ContactRow, EventRow, LeadRow, OrganizationDetail, OrganizationRow, OrgKind, PrAccess } from "./types";
 import { pressByOutlet } from "./press-kits";
+import { logoFor } from "./logos";
 
 // NiaPR's reads (20261130000000_pr_directory.sql). Everything runs as the signed-in person, so the
 // database's own rules decide what comes back: the licensed directory only for people Talia has let
@@ -22,12 +23,13 @@ const missing = (error: DbError) => Boolean(error && ["PGRST202", "PGRST205", "4
 /** Words for an `ilike` pattern: `%`, `_` and PostgREST's separators taken out. */
 const term = (q: string) => q.replace(/[%_,()*\\]/g, " ").trim().slice(0, 80);
 
-export async function getPrAccess(): Promise<PrAccess & { supabase: Client }> {
+/** Asked once per request: the navbar's PR tab and the page share the answer. */
+export const getPrAccess = cache(async (): Promise<PrAccess & { supabase: Client }> => {
   const { supabase } = await getSession();
   const { data, error } = await supabase.rpc("pr_has_directory");
   if (missing(error)) return { supabase, ready: false, directory: false };
   return { supabase, ready: !error, directory: data === true };
-}
+});
 
 /** Whether the signed-in person can open the licensed directory: the navbar's PR tab shows only then. */
 export const hasPrDirectory = cache(async () => (await getPrAccess()).directory);
@@ -53,11 +55,17 @@ export async function searchContacts(
   const { data: result } = await supabase.rpc("pr_search_contacts", { q: term(q), org_kind: kind, has_email: hasEmail, lim: CONTACTS_PAGE, off: (page - 1) * CONTACTS_PAGE });
   const data = (result ?? []) as unknown as SearchRow[];
   // Phone numbers for the page's contacts (the search returns email and website only), for the
-  // row's Call and Text buttons: one more query for the whole page.
+  // row's Call and Text buttons, and their organizations' logos: two more queries, side by side.
   const ids = data.map((r) => r.id);
-  const { data: phones } = ids.length
-    ? await supabase.from("pr_contact_channels").select("contact_id, value, is_primary").eq("kind", "phone").is("flag", null).in("contact_id", ids).returns<{ contact_id: string; value: string; is_primary: boolean }[]>()
-    : { data: [] };
+  const orgIds = [...new Set(data.flatMap((r) => (r.organization_id ? [r.organization_id] : [])))];
+  const [{ data: phones }, { data: orgs }] = await Promise.all([
+    ids.length
+      ? supabase.from("pr_contact_channels").select("contact_id, value, is_primary").eq("kind", "phone").is("flag", null).in("contact_id", ids).returns<{ contact_id: string; value: string; is_primary: boolean }[]>()
+      : Promise.resolve({ data: [] as { contact_id: string; value: string; is_primary: boolean }[] }),
+    // The organizations' websites, for their logos.
+    orgIds.length ? supabase.from("pr_organizations").select("id, domain").in("id", orgIds).returns<{ id: string; domain: string | null }[]>() : Promise.resolve({ data: [] as { id: string; domain: string | null }[] }),
+  ]);
+  const logoOf = new Map((orgs ?? []).map((o) => [o.id, logoFor(o.domain)]));
   const phoneOf = new Map<string, string>();
   for (const p of (phones ?? []).toSorted((a, b) => Number(b.is_primary) - Number(a.is_primary))) if (!phoneOf.has(p.contact_id)) phoneOf.set(p.contact_id, p.value);
   const rows = data.map((r) => ({
@@ -65,7 +73,7 @@ export async function searchContacts(
     name: r.full_name,
     desk: r.kind === "desk",
     title: r.job_title,
-    organization: r.organization_id ? { id: r.organization_id, name: r.organization_name ?? "", kind: r.organization_kind ?? "other" } : null,
+    organization: r.organization_id ? { id: r.organization_id, name: r.organization_name ?? "", kind: r.organization_kind ?? "other", logo: logoOf.get(r.organization_id) ?? null } : null,
     email: r.email,
     phone: phoneOf.get(r.id) ?? null,
     website: r.website,
@@ -82,7 +90,7 @@ type ContactDetailRow = {
   notes: string | null;
   origin: string | null;
   flags: string[];
-  organization: { id: string; name: string; kind: OrgKind } | null;
+  organization: { id: string; name: string; kind: OrgKind; domain: string | null } | null;
   channels: { kind: ContactDetail["channels"][number]["kind"]; value: string; label: string | null; flag: string | null; is_primary: boolean }[];
   events: { event: { id: string; name: string; starts_on: string | null } | null }[];
   leads: { lead: { id: string; title: string; lead_date: string | null } | null }[];
@@ -93,7 +101,7 @@ export async function getContact(supabase: Client, id: string): Promise<ContactD
   const { data } = await supabase
     .from("pr_contacts")
     .select(
-      "id, full_name, kind, job_title, notes, origin, flags, organization:pr_organizations(id, name, kind), channels:pr_contact_channels(kind, value, label, flag, is_primary), events:pr_event_contacts(event:pr_events(id, name, starts_on)), leads:pr_lead_contacts(lead:pr_leads(id, title, lead_date))",
+      "id, full_name, kind, job_title, notes, origin, flags, organization:pr_organizations(id, name, kind, domain), channels:pr_contact_channels(kind, value, label, flag, is_primary), events:pr_event_contacts(event:pr_events(id, name, starts_on)), leads:pr_lead_contacts(lead:pr_leads(id, title, lead_date))",
     )
     .eq("id", id)
     .maybeSingle<ContactDetailRow>();
@@ -104,7 +112,7 @@ export async function getContact(supabase: Client, id: string): Promise<ContactD
     name: data.full_name,
     desk: data.kind === "desk",
     title: data.job_title,
-    organization: data.organization,
+    organization: data.organization && { id: data.organization.id, name: data.organization.name, kind: data.organization.kind, logo: logoFor(data.organization.domain) },
     email: channels.find((c) => c.kind === "email")?.value ?? null,
     phone: channels.find((c) => c.kind === "phone")?.value ?? null,
     website: channels.find((c) => c.kind === "website" || c.kind === "form")?.value ?? null,
@@ -126,6 +134,7 @@ type OrgRow = {
   website: string | null;
   city: string | null;
   description: string | null;
+  domain: string | null;
   source_id: string | null;
   contacts: { count: number }[];
 };
@@ -136,7 +145,7 @@ export async function listOrganizations(
 ): Promise<{ rows: OrganizationRow[]; total: number }> {
   let query = supabase
     .from("pr_organizations")
-    .select("id, name, kind, website, city, description, source_id, contacts:pr_contacts(count)", { count: "exact" })
+    .select("id, name, kind, website, city, description, domain, source_id, contacts:pr_contacts(count)", { count: "exact" })
     .order("name")
     .range((page - 1) * ORGS_PAGE, page * ORGS_PAGE - 1);
   if (kind) query = query.eq("kind", kind);
@@ -148,6 +157,7 @@ export async function listOrganizations(
       id: o.id,
       name: o.name,
       kind: o.kind,
+      logo: logoFor(o.domain),
       website: o.website,
       city: o.city,
       description: o.description,
@@ -162,6 +172,7 @@ type OrgDetailRow = {
   id: string;
   name: string;
   kind: OrgKind;
+  domain: string | null;
   description: string | null;
   website: string | null;
   phone: string | null;
@@ -188,7 +199,7 @@ export async function getOrganization(supabase: Client, id: string): Promise<Org
   if (!/^[0-9a-f-]{36}$/.test(id)) return null;
   const { data } = await supabase
     .from("pr_organizations")
-    .select("id, name, kind, description, website, phone, address, city, region, country_code, origin, contacts:pr_contacts(id, full_name, job_title, kind, deleted_at, channels:pr_contact_channels(kind, value, is_primary, flag))")
+    .select("id, name, kind, domain, description, website, phone, address, city, region, country_code, origin, contacts:pr_contacts(id, full_name, job_title, kind, deleted_at, channels:pr_contact_channels(kind, value, is_primary, flag))")
     .eq("id", id)
     .maybeSingle<OrgDetailRow>();
   if (!data) return null;
@@ -198,6 +209,7 @@ export async function getOrganization(supabase: Client, id: string): Promise<Org
     id: data.id,
     name: data.name,
     kind: data.kind,
+    logo: logoFor(data.domain),
     description: data.description,
     website: data.website,
     phone: data.phone,
