@@ -4,7 +4,7 @@ import { useState } from "react";
 import dynamic from "next/dynamic";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { Archive, Download, FilePlus2, FolderMinus, Trash2 } from "lucide-react";
+import { Archive, Download, FilePlus2, FolderMinus } from "lucide-react";
 import { toast } from "sonner";
 
 import type { ProjectDocument, ProjectFile } from "@/lib/projects-data";
@@ -13,6 +13,10 @@ import { createClient } from "@/lib/supabase/client";
 import { Button } from "@/components/ui/button";
 import { FlatIcon } from "@/features/templates/components/flat-icon";
 import { PageIcon, useProjectFiles } from "@/components/projects/project-files";
+import { FileShareButton } from "./file-share-button";
+import { DeleteButton } from "@/components/arc/delete-button/delete-button";
+import { ShareButton } from "@/components/arc/share-button/share-button";
+import { copyLinkAction, emailAction, niaUrl } from "@/lib/share";
 
 // The dialog and the template suggestions behind it load the first time it opens.
 const AddDocumentDialog = dynamic(() => import("./add-document-dialog").then((m) => m.AddDocumentDialog), { ssr: false });
@@ -28,7 +32,6 @@ export const FREE_DOCUMENT_LIMIT = 5;
 // first with the rest (Ika, 2026-11-21, UB1: they were only in Files, so hard to find); they stay
 // in Files as well and don't count toward the free plan's documents.
 export function ProjectDocuments({ projectId, documents, uploads, icons, canEdit, isOwner, userId, now }: { projectId: string; documents: ProjectDocument[]; uploads: ProjectFile[]; icons: Record<string, string>; canEdit: boolean; isOwner: boolean; userId: string; now: number }) {
-  const [confirming, setConfirming] = useState<string | null>(null);
   const router = useRouter();
   const [adding, setAdding] = useState(false);
   const [removed, setRemoved] = useState<string[]>([]);
@@ -52,14 +55,15 @@ export function ProjectDocuments({ projectId, documents, uploads, icons, canEdit
 
   // Deleting: the person who made it, or the project owner (audit #3).
   const destroy = async (doc: ProjectDocument) => {
-    setRemoved((r) => [...r, doc.id]);
-    setConfirming(null);
     const { error } = await createClient().rpc("soft_delete_document", { doc_id: doc.id });
     if (error) {
-      setRemoved((r) => r.filter((id) => id !== doc.id));
-      return void toast.error(`Couldn't delete ${doc.title}: ${error.message}`);
+      toast.error(`Couldn't delete ${doc.title}: ${error.message}`);
+      throw error;
     }
-    toast.success(`${doc.title} deleted`);
+  };
+  // After the delete button has shown Deleted, the row goes.
+  const destroyed = (doc: ProjectDocument) => {
+    setRemoved((r) => [...r, doc.id]);
     router.refresh();
   };
 
@@ -86,7 +90,7 @@ export function ProjectDocuments({ projectId, documents, uploads, icons, canEdit
         <ul className="grid grid-cols-1 gap-2 sm:grid-cols-2">
           {entries.map(({ doc, file }) =>
             file ? (
-              <li key={file.id} className="hover-sweep group flex items-center gap-3 rounded-xl border border-border bg-card p-3">
+              <li key={file.id} className="hover-sweep group flex items-center gap-3 rounded-xl border border-border bg-card p-3 has-[[aria-expanded=true]]:z-40">
                 <span className="flex size-10 shrink-0 items-center justify-center">
                   <PageIcon name={file.name} kind={file.kind} />
                 </span>
@@ -101,6 +105,7 @@ export function ProjectDocuments({ projectId, documents, uploads, icons, canEdit
                     <span className="block truncate text-caption text-muted-foreground">Uploaded · {timeAgo(file.createdAt, now)}</span>
                   </span>
                 )}
+                <FileShareButton file={file} tab="documents" />
                 {file.url && (
                   <Button asChild variant="ghost" size="icon-sm" aria-label={`Download ${file.name}`}>
                     <a href={`${file.url}&download=${encodeURIComponent(file.name)}`}>
@@ -116,7 +121,7 @@ export function ProjectDocuments({ projectId, documents, uploads, icons, canEdit
               </li>
             ) : (
               doc && (
-            <li key={doc.id} className="hover-sweep group flex flex-col gap-2 rounded-xl border border-border bg-card p-3">
+            <li key={doc.id} className="hover-sweep group flex flex-col gap-2 rounded-xl border border-border bg-card p-3 has-[[aria-expanded=true]]:z-40">
               <div className="flex items-center gap-3">
               <span className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-nia-panel">
                 <FlatIcon name={icons[doc.templateCode] ?? "file"} size="sm" className="size-5" />
@@ -127,30 +132,28 @@ export function ProjectDocuments({ projectId, documents, uploads, icons, canEdit
                   {STATUS[doc.status] ?? doc.status} · {timeAgo(doc.updatedAt, now)}
                 </span>
               </Link>
+              <ShareButton
+                size="sm"
+                variant="ghost"
+                actions={[
+                  copyLinkAction(() => niaUrl(`/templates/${doc.templateCode}?doc=${doc.id}`)),
+                  emailAction(doc.title, () => niaUrl(`/templates/${doc.templateCode}?doc=${doc.id}`)),
+                ]}
+              />
               {canEdit && (
                 <Button variant="ghost" size="icon-sm" aria-label={`Remove ${doc.title} from this project`} onClick={() => remove(doc)}>
                   <FolderMinus />
                 </Button>
               )}
               {(isOwner || doc.createdBy === userId) && (
-                <Button variant="ghost" size="icon-sm" aria-label={`Delete ${doc.title}`} onClick={() => setConfirming(doc.id)}>
-                  <Trash2 />
-                </Button>
+                <DeleteButton
+                  label={`Delete ${doc.title}`}
+                  question="For everyone on the project?"
+                  onDelete={() => destroy(doc)}
+                  onDeleted={() => destroyed(doc)}
+                />
               )}
               </div>
-              {confirming === doc.id && (
-                <div role="alert" className="flex flex-wrap items-center justify-between gap-2 rounded-lg bg-destructive/8 p-2">
-                  <span className="text-small text-foreground">Delete for everyone on the project?</span>
-                  <span className="flex gap-2">
-                    <Button variant="ghost" size="compact" onClick={() => setConfirming(null)}>
-                      Keep
-                    </Button>
-                    <Button variant="destructive" size="compact" onClick={() => destroy(doc)}>
-                      Delete
-                    </Button>
-                  </span>
-                </div>
-              )}
             </li>
               )
             ),

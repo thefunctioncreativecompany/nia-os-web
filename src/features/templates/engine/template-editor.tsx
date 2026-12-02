@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { BadgeCheck, Download, Eye, FileText, FileType, FolderCheck, FolderPlus, ListPlus, Plus, Printer, Redo2, Trash2, Undo2 } from 'lucide-react';
+import { BadgeCheck, Eye, FileText, FileType, FolderCheck, FolderPlus, ListPlus, Plus, Printer, Redo2, Undo2 } from 'lucide-react';
 import { createClient } from '@/lib/supabase/client';
 import { recordEvent } from '@/lib/product-events';
 import { cn } from '@/lib/utils';
@@ -15,7 +15,10 @@ import { SavedIndicator } from '@/components/nia/saved-indicator';
 import { Button } from '@/components/ui/button';
 import { Switch } from '@/components/ui/switch';
 import { openUpgrade } from '@/components/nia/upgrade-dialog';
-import { SplitButton } from '@/components/arc/split-button/split-button';
+import { DownloadButton } from '@/components/arc/download-button/download-button';
+import { DeleteButton } from '@/components/arc/delete-button/delete-button';
+import { ShareButton, type ShareAction } from '@/components/arc/share-button/share-button';
+import { copyLinkAction, emailAction, niaUrl, sendAction, useCanSend } from '@/lib/share';
 import type { NextTemplate } from '../catalog';
 import type { TemplateSchema } from '../types';
 import { downloadFile, fileName, toMarkdown, toPdf, toPlainText, toWord } from './export';
@@ -67,7 +70,6 @@ export function TemplateEditor({
   tutorial?: TutorialProps | null;
 }) {
   const router = useRouter();
-  const [confirmDelete, setConfirmDelete] = useState(false);
   const doc = useDocument(schema, documentId, initialData, initialPaid, initialProject);
   const [choosing, setChoosing] = useState(false);
   const askProject = useCallback(() => setChoosing(true), []);
@@ -98,6 +100,7 @@ export function TemplateEditor({
   // The Nia footer on downloads: always on for Free (turning it off offers the upgrade).
   const [branded, setBranded] = useState(true);
   const [paidPlan, setPaidPlan] = useState(false);
+  const canSendFile = useCanSend(true);
   const projectId = doc.project?.id ?? null;
   useEffect(() => {
     let live = true;
@@ -108,6 +111,7 @@ export function TemplateEditor({
     };
   }, [projectId]);
 
+  // Makes the file and saves it. Throws when it can't, so the download button goes back to rest.
   const download = async (kind: 'pdf' | 'md' | 'docx' | 'txt') => {
     try {
       if (kind === 'pdf') downloadFile(fileName(schema, 'pdf'), await toPdf(schema, doc.data, branded, exportOptions));
@@ -115,10 +119,20 @@ export function TemplateEditor({
       if (kind === 'txt') downloadFile(fileName(schema, 'txt'), toPlainText(schema, doc.data, branded, exportOptions));
       if (kind === 'docx') downloadFile(fileName(schema, 'docx'), await toWord(schema, doc.data, branded, exportOptions));
       recordEvent('document_downloaded', { projectId, props: { template: schema.code, format: kind } });
-    } catch {
+    } catch (error) {
       toast.error("Couldn't make that file. Try again.");
+      throw error;
     }
   };
+
+  // Share: the document's link for people on its project, and the PDF through the device's share sheet.
+  const docUrl = () => niaUrl(`/templates/${schema.code}?doc=${doc.id}`);
+  const shareActions: ShareAction[] = [
+    ...(doc.id && doc.project ? [copyLinkAction(docUrl), emailAction(schema.name, docUrl)] : []),
+    ...(canSendFile
+      ? [sendAction(schema.name, { file: async () => new File([await toPdf(schema, doc.data, branded, exportOptions)], fileName(schema, 'pdf'), { type: 'application/pdf' }) }, 'Send PDF')]
+      : []),
+  ];
 
   return (
     <DocumentContext.Provider value={{ schema, data: doc.data }}>
@@ -129,7 +143,7 @@ export function TemplateEditor({
           backHref={doc.project ? `/projects/${doc.project.id}` : '/templates'}
           backLabel={doc.project ? `Back to ${doc.project.title}` : 'Back to Templates'}
           title={schema.name}
-          status={doc.savedAt ? <SavedIndicator savedAt={doc.savedAt} className="print:hidden" /> : undefined}
+          status={doc.savedAt || doc.saveState !== 'saved' ? <SavedIndicator savedAt={doc.savedAt ?? undefined} state={doc.saveState} className="print:hidden" /> : undefined}
         />
 
         {tutorial && !readOnly && !documentId && <FirstUseTutorial code={schema.code} tutorial={tutorial} />}
@@ -273,16 +287,15 @@ export function TemplateEditor({
               return ok;
             }}
           />
-          <SplitButton
+          <DownloadButton
             variant="secondary"
             className="w-full"
             label="Download PDF"
-            icon={<Download />}
-            onClick={() => void download('pdf')}
+            onDownload={() => download('pdf')}
             actions={[
-              { label: 'Word (.docx)', icon: <FileType />, onSelect: () => void download('docx') },
-              { label: 'Markdown (.md)', icon: <FileText />, onSelect: () => void download('md') },
-              { label: 'Plain text (.txt)', icon: <FileText />, onSelect: () => void download('txt') },
+              { label: 'Word (.docx)', icon: <FileType />, onDownload: () => download('docx') },
+              { label: 'Markdown (.md)', icon: <FileText />, onDownload: () => download('md') },
+              { label: 'Plain text (.txt)', icon: <FileText />, onDownload: () => download('txt') },
               ...(schema.actions.includes('Print') ? [{ label: 'Print', icon: <Printer />, onSelect: () => window.print() }] : []),
             ]}
           />
@@ -297,35 +310,21 @@ export function TemplateEditor({
               aria-label="Nia footer on downloads"
             />
           </label>
+          {shareActions.length > 0 && <ShareButton fullWidth variant="outline" actions={shareActions} />}
           {canDelete && doc.id && (
-            <div className="flex flex-col gap-2">
-              {confirmDelete ? (
-                <div role="alert" className="flex flex-col gap-2 rounded-xl bg-destructive/8 p-3">
-                  <span className="text-small text-foreground">Delete this {schema.name.toLowerCase()}? It&rsquo;s removed for everyone{doc.project ? ' on the project' : ''}.</span>
-                  <span className="flex gap-2">
-                    <Button variant="ghost" size="compact" onClick={() => setConfirmDelete(false)}>
-                      Keep it
-                    </Button>
-                    <Button
-                      variant="destructive"
-                      size="compact"
-                      onClick={async () => {
-                        const { error } = await createClient().rpc('soft_delete_document', { doc_id: doc.id });
-                        if (error) return void toast.error(`Couldn't delete it: ${error.message}`);
-                        toast.success(`${schema.name} deleted`);
-                        router.push(doc.project ? `/projects/${doc.project.id}` : '/templates');
-                      }}
-                    >
-                      Delete document
-                    </Button>
-                  </span>
-                </div>
-              ) : (
-                <Button variant="ghost" size="compact" className="w-fit self-center text-muted-foreground" onClick={() => setConfirmDelete(true)}>
-                  <Trash2 aria-hidden /> Delete document
-                </Button>
-              )}
-            </div>
+            <DeleteButton
+              className="self-center"
+              label={`Delete this ${schema.name.toLowerCase()}`}
+              question={doc.project ? 'Delete for everyone on the project?' : 'Delete this document?'}
+              onDelete={async () => {
+                const { error } = await createClient().rpc('soft_delete_document', { doc_id: doc.id });
+                if (error) {
+                  toast.error(`Couldn't delete it: ${error.message}`);
+                  throw error;
+                }
+              }}
+              onDeleted={() => router.push(doc.project ? `/projects/${doc.project.id}` : '/templates')}
+            />
           )}
         </div>
       </aside>

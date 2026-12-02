@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { ArrowDown, ArrowUp, Check, Copy, ExternalLink, X } from "lucide-react";
+import { ArrowDown, ArrowUp, Check, ExternalLink, X } from "lucide-react";
 import { toast } from "sonner";
 
 import { cn } from "@/lib/utils";
@@ -14,6 +14,8 @@ import { Label } from "@/components/ui/label";
 import { BackLink } from "@/components/nia/back-link";
 import { ChoicePills } from "@/components/nia/choice-pills";
 import { SectionTabs } from "@/components/nia/section-tabs";
+import { ShareButton } from "@/components/arc/share-button/share-button";
+import { copyLinkAction, emailAction, niaUrl, sendAction, useCanSend } from "@/lib/share";
 import { UploadWork } from "./upload-work";
 import { CoverFramer } from "./cover-framer";
 import { PieceOrder } from "./piece-order";
@@ -92,10 +94,7 @@ export function PortfolioEditor({ initial, initialChosen, projects }: { initial:
     if (!inOrder.length) return void toast.error("Add a project with final assets first.");
     if (await save({ published_at: new Date().toISOString() }, { publishedAt: new Date().toISOString() })) toast.success("Published");
   };
-  const copyLink = async () => {
-    await navigator.clipboard.writeText(`${window.location.origin}${href}`);
-    toast.success("Link copied");
-  };
+  const canSendLink = useCanSend();
   // Deleting goes through soft_delete_portfolio: the database hides deleted portfolios, so a plain
   // update that sets deleted_at is refused (20261116000000_portfolios_delete.sql).
   const deletePortfolio = async () => {
@@ -125,9 +124,15 @@ export function PortfolioEditor({ initial, initialChosen, projects }: { initial:
             </Link>
           </Button>
           {portfolio.publishedAt ? (
-            <Button variant="secondary" onClick={copyLink}>
-              <Copy aria-hidden /> Copy link
-            </Button>
+            <ShareButton
+              variant="secondary"
+              side="bottom"
+              actions={[
+                copyLinkAction(() => niaUrl(href)),
+                emailAction(portfolio.title, () => niaUrl(href)),
+                ...(canSendLink ? [sendAction(portfolio.title, { url: () => niaUrl(href) })] : []),
+              ]}
+            />
           ) : (
             <Button onClick={publish}>Publish</Button>
           )}

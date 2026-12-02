@@ -1,13 +1,13 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import { CalendarDays, RotateCcw, Trash2, Users, Video } from "lucide-react";
+import { CalendarDays, RotateCcw, Users, Video } from "lucide-react";
 import { toast } from "sonner";
 
 import { formatDay, parseDay, toDay } from "@/lib/dates";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
-import { ConfirmDialog } from "@/components/nia/confirm-dialog";
+import { DeleteButton } from "@/components/arc/delete-button/delete-button";
 import { DateField } from "@/components/nia/date-time-fields";
 import { SavedIndicator } from "@/components/nia/saved-indicator";
 import { SearchInput } from "@/components/nia/search-input";
@@ -121,26 +121,20 @@ export function MeetingPanel({
         tools={
           <>
             <PrevNext prev={prev} next={next} onNavigate={onNavigate} />
-            <ConfirmDialog
-              title="Remove this meeting?"
-              description="Its notes and transcript are removed from the project for everyone."
-              confirmLabel="Remove"
-              pendingLabel="Removing…"
-              onConfirm={async () => {
+            <DeleteButton
+              label={`Remove ${row.title}`}
+              question="Remove notes and transcript for everyone?"
+              labels={{ confirm: "Confirm remove", deleting: "Removing", deleted: "Removed" }}
+              onDelete={async () => {
                 try {
                   await removeMeeting(row.id);
                 } catch (e) {
                   toast.error(`Couldn't remove it: ${e instanceof Error ? e.message : "please try again"}`);
                   throw e;
                 }
-                toast.success(`${row.title} removed`);
-                onRemoved(row.id);
               }}
-            >
-              <Button variant="ghost" size="icon-sm" aria-label={`Remove ${row.title}`}>
-                <Trash2 />
-              </Button>
-            </ConfirmDialog>
+              onDeleted={() => onRemoved(row.id)}
+            />
           </>
         }
       >

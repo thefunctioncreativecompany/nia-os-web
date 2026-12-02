@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { X } from "lucide-react";
 import { toast } from "sonner";
@@ -54,15 +54,25 @@ export function ShareProjectDialog({
   role,
   shareToken: initialToken,
   children,
+  open: openProp,
+  onOpenChange,
 }: {
   projectId: string;
   role: ProjectRole;
   shareToken: string | null;
-  children: React.ReactNode;
+  /** The button that opens it. Leave out and pass `open` to open it from elsewhere (the Share button). */
+  children?: React.ReactNode;
+  open?: boolean;
+  onOpenChange?: (open: boolean) => void;
 }) {
   const router = useRouter();
   const isOwner = role === "owner";
-  const [open, setOpen] = useState(false);
+  const [ownOpen, setOwnOpen] = useState(false);
+  const open = openProp ?? ownOpen;
+  const setOpen = (next: boolean) => {
+    setOwnOpen(next);
+    onOpenChange?.(next);
+  };
   const [people, setPeople] = useState<Person[] | null>(null);
   const [email, setEmail] = useState("");
   const [inviteRole, setInviteRole] = useState<"editor" | "viewer">("viewer");
@@ -115,12 +125,20 @@ export function ShareProjectDialog({
 
   const handleOpenChange = (next: boolean) => {
     setOpen(next);
-    if (next) {
-      setToken(initialToken);
-      load();
-      void loadRequests();
-    }
   };
+  // Opening, from its own button or from outside, starts from the project's link and loads who
+  // has access.
+  const [wasOpen, setWasOpen] = useState(open);
+  if (open !== wasOpen) {
+    setWasOpen(open);
+    if (open) setToken(initialToken);
+  }
+  useEffect(() => {
+    if (!open) return;
+    // Both set state only after their request answers, never during the effect itself.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    void Promise.all([load(), loadRequests()]);
+  }, [open, load, loadRequests]);
 
   const run = async (work: () => PromiseLike<{ error: { message: string } | null }>, success?: string) => {
     setBusy(true);
@@ -189,7 +207,7 @@ export function ShareProjectDialog({
 
   return (
     <Dialog open={open} onOpenChange={handleOpenChange}>
-      <DialogTrigger asChild>{children}</DialogTrigger>
+      {children ? <DialogTrigger asChild>{children}</DialogTrigger> : null}
       <DialogContent className="flex max-h-[calc(100svh-2rem)] w-[calc(100%-2rem)] max-w-[520px] flex-col gap-6 overflow-y-auto rounded-2xl p-6 sm:max-w-[520px] sm:p-8">
         <DialogTitle className="text-subtitle font-bold">Share project</DialogTitle>
         <DialogDescription className="sr-only">

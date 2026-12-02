@@ -36,6 +36,8 @@ export function useDocument(schema: TemplateSchema, documentId: string | null, i
   const [paid, setPaidState] = useState(initialPaid);
   const paidRef = useRef(initialPaid);
   const [savedAt, setSavedAt] = useState<number | null>(null);
+  // What the saved indicator shows: a save under way, done, or refused.
+  const [saveState, setSaveState] = useState<'saving' | 'saved' | 'failed'>('saved');
   const lastEdit = useRef<{ key: string; at: number } | null>(null);
   const id = useRef(documentId);
   const [savedId, setSavedId] = useState(documentId);
@@ -75,26 +77,28 @@ export function useDocument(schema: TemplateSchema, documentId: string | null, i
   const save = useCallback(() => {
     changed.current = false;
     queue.current = queue.current.then(async () => {
+      setSaveState('saving');
       const data = latest.current;
       const filled = filledCount(schema, data);
       const status = paidRef.current ? 'paid' : filled > 0 ? 'ready' : 'draft';
       const supabase = createClient();
       if (!id.current) {
-        if (filled === 0) return;
+        if (filled === 0) return void setSaveState('saved');
         const { data: row, error } = await supabase
           .from('documents')
           .insert({ template_code: schema.code, title: schema.name, data, added: [], status, schema_version: schema.version, project_id: projectRef.current?.id ?? null })
           .select('id')
           .single();
-        if (error) return void (limitReached(error) || toast.error(`Couldn't save: ${error.message}`));
+        if (error) return void (setSaveState('failed'), limitReached(error) || toast.error(`Couldn't save: ${error.message}`));
         id.current = row.id;
         setSavedId(row.id);
         recordEvent('document_created', { projectId: projectRef.current?.id, props: { template: schema.code } });
         window.history.replaceState(window.history.state, '', `?doc=${row.id}`);
       } else {
         const { error } = await supabase.from('documents').update({ data, status }).eq('id', id.current);
-        if (error) return void toast.error(`Couldn't save: ${error.message}`);
+        if (error) return void (setSaveState('failed'), toast.error(`Couldn't save: ${error.message}`));
       }
+      setSaveState('saved');
       setSavedAt(Date.now());
     });
   }, [schema]);
@@ -169,6 +173,7 @@ export function useDocument(schema: TemplateSchema, documentId: string | null, i
     canUndo: history.past.length > 0,
     canRedo: history.future.length > 0,
     savedAt,
+    saveState,
     paid,
     setPaid,
     project,

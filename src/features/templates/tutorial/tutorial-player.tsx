@@ -2,7 +2,8 @@
 
 import { useEffect, useRef, useState } from "react";
 import { Player, type PlayerRef } from "@remotion/player";
-import { RotateCcw, Volume2, VolumeX } from "lucide-react";
+import { RotateCcw } from "lucide-react";
+import { MuteToggle } from "@/components/arc/mute-toggle/mute-toggle";
 
 import { Button } from "@/components/ui/button";
 import { TemplateTutorial, TUTORIAL_FPS, TUTORIAL_SIZE, tutorialTiming, type TutorialProps } from "./template-tutorial";
@@ -106,16 +107,12 @@ export function TutorialPlayer({ tutorial, className }: { tutorial: TutorialProp
           className="overflow-hidden rounded-xl"
         />
         {voice && (
-          <Button
-            variant="outline"
-            size="icon"
-            onClick={toggleSound}
-            aria-pressed={sound}
-            aria-label={sound ? "Turn the voice-over off" : "Turn the voice-over on"}
+          <MuteToggle
+            muted={!sound}
+            onMutedChange={toggleSound}
+            label="Mute the voice-over"
             className="absolute top-3 right-3 bg-card/90 backdrop-blur-sm"
-          >
-            {sound ? <Volume2 aria-hidden /> : <VolumeX aria-hidden />}
-          </Button>
+          />
         )}
         {ended && (
           <Button variant="outline" size="compact" onClick={again} className="absolute right-3 bottom-3 bg-card/90 backdrop-blur-sm">

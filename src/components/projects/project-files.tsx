@@ -2,8 +2,8 @@
 
 import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
-import { m, useReducedMotion } from "framer-motion";
-import { Archive, ArchiveRestore, Check, ChevronLeft, ChevronRight, Download, Trash2, Upload as UpIcon, X } from "lucide-react";
+import { AnimatePresence, m, useReducedMotion } from "framer-motion";
+import { Archive, ArchiveRestore, Check, ChevronLeft, ChevronRight, Download, Upload as UpIcon, X } from "lucide-react";
 import { toast } from "sonner";
 
 import { pdfFirstPage } from "@/lib/pdf-preview";
@@ -20,6 +20,10 @@ import { openUpgrade } from "@/components/nia/upgrade-dialog";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { SegmentedControl } from "@/components/nia/segmented-control";
+import { FileShareButton } from "./file-share-button";
+import { AttachmentRow, type AttachmentStatus } from "@/components/nia/attachment-row";
+import { motionTokens } from "@/components/arc/motion-tokens";
+import { DeleteButton } from "@/components/arc/delete-button/delete-button";
 
 // Files on a project (BUILD_PLAN 2.4, Ika 2026-10-19): upload stills, documents, voice memos and
 // video, tagged by what they are for (references, raw files, work in progress, final assets,
@@ -94,7 +98,19 @@ function Roll({ value }: { value: number }) {
   );
 }
 
-type Upload = { key: string; name: string; kind: FileKind; bytes: number; progress: number; done: boolean };
+type Upload = {
+  key: string;
+  name: string;
+  kind: FileKind;
+  bytes: number;
+  progress: number;
+  status: AttachmentStatus;
+  error?: string;
+  /** Kept so a failed upload can be tried again. */
+  file: File;
+  /** A local copy of a picture or voice memo, for its preview; freed when the row goes. */
+  url?: string;
+};
 
 /** Sends one file to the private bucket with progress (the Supabase library has no progress). */
 function send(file: File, path: string, token: string, onProgress: (p: number) => void) {
@@ -145,7 +161,7 @@ async function imagePreview(file: File): Promise<Blob | null> {
  * PDF (best effort: a locked PDF just shows its icon), then its record with a tag. Used by the upload box, the
  * New project form (audit #12) and a shot list's pictures. Returns the file's id; throws with a readable message if it fails.
  */
-export async function uploadProjectFile(projectId: string, file: File, token: string, tag: FileTag | "auto" = "auto", onProgress: (p: number) => void = () => {}, key: string = crypto.randomUUID()) {
+export async function uploadProjectFile(projectId: string, file: File, token: string, tag: FileTag | "auto" = "auto", onProgress: (p: number) => void = () => {}, key: string = crypto.randomUUID(), folderId: string | null = null) {
   const supabase = createClient();
   const kind = kindOf(file.type);
   const safe = file.name.replace(/[^\w.\-]+/g, "-").slice(-120) || "file";
@@ -178,6 +194,8 @@ export async function uploadProjectFile(projectId: string, file: File, token: st
       kind,
       tag: tag === "auto" ? AUTO_TAG[kind] : tag,
       thumb_path: thumb,
+      // Into a reference folder (PR1); left out otherwise, so uploads work before its migration.
+      ...(folderId ? { folder_id: folderId } : {}),
     })
     .select("id")
     .single();
@@ -191,7 +209,7 @@ export const MAX_UPLOAD_MB = MAX_MB;
 export { ACCEPT as UPLOAD_ACCEPT };
 
 /** The upload box. `tag`: what new files are tagged ("auto" picks by kind). Also used by Add document. */
-export function Dropzone({ projectId, onUploaded, tag = "auto", accept = ACCEPT, hint }: { projectId: string; /** How many of the files went in. */ onUploaded: (count: number) => void; tag?: FileTag | "auto"; accept?: string; hint?: string }) {
+export function Dropzone({ projectId, onUploaded, tag = "auto", accept = ACCEPT, hint, folderId = null, compact = false }: { projectId: string; /** How many of the files went in. */ onUploaded: (count: number) => void; tag?: FileTag | "auto"; accept?: string; hint?: string; /** A reference folder new files go into. */ folderId?: string | null; /** One line instead of a panel (References' always-open bar, UX25). */ compact?: boolean }) {
   const reduced = useReducedMotion() ?? false;
   const input = useRef<HTMLInputElement>(null);
   // Each refusal replays the shake (a new key restarts it).
@@ -210,6 +228,45 @@ export function Dropzone({ projectId, onUploaded, tag = "auto", accept = ACCEPT,
     };
   }, [projectId]);
 
+  // Free the local previews when the box goes.
+  const urls = useRef(new Set<string>());
+  useEffect(() => {
+    const owned = urls.current;
+    return () => owned.forEach((url) => URL.revokeObjectURL(url));
+  }, []);
+  const drop = (key: string) =>
+    setUploads((list) => {
+      const gone = list.find((u) => u.key === key);
+      if (gone?.url) {
+        URL.revokeObjectURL(gone.url);
+        urls.current.delete(gone.url);
+      }
+      return list.filter((u) => u.key !== key);
+    });
+  const set = (key: string, patch: Partial<Upload>) => setUploads((list) => list.map((u) => (u.key === key ? { ...u, ...patch } : u)));
+
+  // Sends one row's file. A failure stays in the list with its reason, to try again or remove.
+  const send = async (up: Upload, token: string) => {
+    try {
+      await uploadProjectFile(projectId, up.file, token, tag, (p) => set(up.key, { progress: p }), up.key, folderId);
+      set(up.key, { progress: 1, status: "done" });
+      // Each finished row ticks, then leaves.
+      window.setTimeout(() => drop(up.key), 1500);
+      return true;
+    } catch (e) {
+      set(up.key, { status: "failed", error: e instanceof Error ? e.message : "Couldn't upload" });
+      playSound("problem");
+      return false;
+    }
+  };
+  const token = async () => {
+    const {
+      data: { session },
+    } = await createClient().auth.getSession();
+    if (!session) toast.error("Sign in again to upload.");
+    return session?.access_token ?? null;
+  };
+
   const take = async (files: File[]) => {
     const tooBig = files.filter((f) => f.size > limitMb * 1e6);
     const ok = files.filter((f) => f.size <= limitMb * 1e6);
@@ -222,86 +279,98 @@ export function Dropzone({ projectId, onUploaded, tag = "auto", accept = ACCEPT,
       if (limitMb < MAX_MB && tooBig.some((f) => f.size <= MAX_MB * 1e6)) openUpgrade("upload");
     }
     if (!ok.length) return;
-    const supabase = createClient();
-    const {
-      data: { session },
-    } = await supabase.auth.getSession();
-    if (!session) return void toast.error("Sign in again to upload.");
-    const batch = ok.map((f) => ({ file: f, up: { key: crypto.randomUUID(), name: f.name, kind: kindOf(f.type), bytes: f.size, progress: 0, done: false } }));
-    setUploads((list) => [...list, ...batch.map((b) => b.up)]);
-    const set = (key: string, patch: Partial<Upload>) => setUploads((list) => list.map((u) => (u.key === key ? { ...u, ...patch } : u)));
-    const went = await Promise.all(
-      batch.map(async ({ file, up }) => {
-        try {
-          await uploadProjectFile(projectId, file, session.access_token, tag, (p) => set(up.key, { progress: p }), up.key);
-          set(up.key, { progress: 1, done: true });
-          return true;
-        } catch (e) {
-          toast.error(`${file.name}: ${e instanceof Error ? e.message : "couldn't upload"}`);
-          setUploads((list) => list.filter((u) => u.key !== up.key));
-          return false;
-        }
-      }),
-    );
+    const access = await token();
+    if (!access) return;
+    const batch: Upload[] = ok.map((file) => {
+      const kind = kindOf(file.type);
+      const url = kind === "image" || kind === "audio" ? URL.createObjectURL(file) : undefined;
+      if (url) urls.current.add(url);
+      return { key: crypto.randomUUID(), name: file.name, kind, bytes: file.size, progress: 0, status: "uploading", file, url };
+    });
+    setUploads((list) => [...list, ...batch]);
+    const went = await Promise.all(batch.map((up) => send(up, access)));
     onUploaded(went.filter(Boolean).length);
-    // Each finished row ticks, then leaves.
-    window.setTimeout(() => setUploads((list) => list.filter((u) => !u.done)), 1500);
+  };
+
+  const retry = async (up: Upload) => {
+    const access = await token();
+    if (!access) return;
+    set(up.key, { status: "uploading", progress: 0, error: undefined });
+    if (await send(up, access)) onUploaded(1);
   };
 
   return (
     <div className="flex flex-col gap-2">
       <input ref={input} type="file" multiple accept={accept} className="sr-only" tabIndex={-1} aria-hidden onChange={(e) => { void take([...(e.target.files ?? [])]); e.target.value = ""; }} />
       <m.div key={shakes} initial={{ x: 0 }} animate={shakes ? { x: [0, -7, 6, -4, 2, 0] } : { x: 0 }} transition={{ duration: 0.42 }}>
-      <button
+      {/* beUI's dropzone (Ika, 2026-11-29): a grey sleeve around a white well with a dashed edge;
+          a file carried over it darkens the edge and lifts the arrow before it's let go. */}
+      <m.button
         type="button"
+        data-dragging={over}
         onClick={() => input.current?.click()}
         onDragEnter={(e) => { e.preventDefault(); depth.current += 1; setOver(true); }}
-        onDragOver={(e) => e.preventDefault()}
+        onDragOver={(e) => { e.preventDefault(); e.dataTransfer.dropEffect = "copy"; }}
         onDragLeave={() => { depth.current -= 1; if (depth.current <= 0) setOver(false); }}
         onDrop={(e) => { e.preventDefault(); depth.current = 0; setOver(false); void take([...e.dataTransfer.files]); }}
         aria-describedby="upload-limit"
+        animate={reduced ? undefined : { scale: over ? 1.006 : 1 }}
+        whileTap={reduced ? undefined : { scale: 0.995 }}
+        transition={motionTokens.spring.snappy}
         className={cn(
-          // A plain filled box, no edge; it answers a file carried over it before it's let go.
-          "group flex min-h-28 w-full flex-col items-center justify-center gap-2 rounded-2xl bg-nia-panel p-5 text-center outline-none transition-[transform,background-color] duration-base ease-out hover:bg-muted focus-visible:ring-3 focus-visible:ring-ring/50",
-          over && "scale-[1.02] bg-muted",
-          refuse && "bg-destructive/8",
+          "group relative isolate flex w-full items-center overflow-hidden bg-muted/65 p-2 outline-none transition-colors duration-base hover:bg-muted/85 focus-visible:ring-3 focus-visible:ring-ring/50 data-[dragging=true]:bg-muted",
+          compact ? "min-h-12 flex-row gap-3 rounded-full py-1.5 pr-5 pl-2.5 text-left" : "min-h-40 flex-col justify-center rounded-3xl text-center",
+          refuse && "bg-destructive/8 hover:bg-destructive/8",
         )}
       >
-        <span className={cn("flex size-9 items-center justify-center rounded-full bg-card text-foreground shadow-sm transition-transform duration-base ease-out", over && "-translate-y-1")}>
-          <UpIcon aria-hidden className="size-4.5" />
+        <span
+          aria-hidden
+          className={cn(
+            "absolute inset-1.5 -z-10 border border-dashed border-muted-foreground/25 bg-background transition-[border-color,background-color] duration-base group-hover:border-muted-foreground/45 group-data-[dragging=true]:border-foreground/65 group-data-[dragging=true]:bg-muted/20",
+            compact ? "rounded-full" : "rounded-2xl",
+            refuse && "border-destructive/40",
+          )}
+        />
+        <m.span
+          aria-hidden
+          animate={reduced ? undefined : { y: over ? -4 : 0, scale: over ? 1.08 : 1 }}
+          transition={motionTokens.spring.snappy}
+          className={cn(
+            "grid shrink-0 place-items-center rounded-full bg-muted text-foreground transition-colors duration-base group-data-[dragging=true]:bg-nia-blue group-data-[dragging=true]:text-nia-blue-foreground",
+            compact ? "size-8" : "mb-3 size-11",
+          )}
+        >
+          <UpIcon className="size-4.5" />
+        </m.span>
+        <span aria-live="polite" className={cn("text-sm font-semibold", refuse ? "text-destructive" : "text-foreground")}>
+          {refuse ?? (over ? "Drop to upload" : compact ? "Drop files or choose" : "Drag and drop, or choose files")}
         </span>
-        <span aria-live="polite" className={cn("text-sm font-bold", refuse ? "text-destructive" : "text-foreground")}>
-          {refuse ?? (over ? "Drop to upload" : "Drag files here, or choose files")}
-        </span>
-        <span id="upload-limit" className="text-caption text-muted-foreground">
+        <span id="upload-limit" className={cn("text-caption text-muted-foreground", compact ? "ml-auto hidden truncate sm:block" : "mt-1")}>
           {hint ?? "Stills, PDFs and documents, voice memos, video"} · up to {MAX_MB} MB each
         </span>
-      </button>
+      </m.button>
       </m.div>
       {uploads.length > 0 && (
         <ul className="flex flex-col gap-2" aria-label="Uploading">
-          {uploads.map((u) => (
-            <li key={u.key} className="flex items-center gap-3 rounded-xl border border-border bg-card p-3">
-              <PageIcon name={u.name} kind={u.kind} />
-              <span className="min-w-0 flex-1">
-                <span className="block truncate text-sm font-semibold text-foreground">{u.name}</span>
-                <span className="block text-caption text-muted-foreground">
-                  {size(u.bytes)} · {u.done ? "Uploaded" : <Roll value={u.progress * 100} />}
-                </span>
-                <span className="mt-1.5 block h-1 overflow-hidden rounded-full bg-muted">
-                  <span className="block h-full origin-left rounded-full bg-foreground transition-transform duration-fast ease-out" style={{ transform: `scaleX(${u.done ? 1 : u.progress})` }} />
-                </span>
-              </span>
-              {/* the tick's room is kept from the start, so nothing moves when it arrives */}
-              <span className="flex size-6 shrink-0 items-center justify-center">
-                {u.done && (
-                  <m.span initial={reduced ? false : { scale: 0.4, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} className="flex size-6 items-center justify-center rounded-full bg-foreground text-background">
-                    <Check aria-hidden className="size-3.5" />
-                  </m.span>
-                )}
-              </span>
-            </li>
-          ))}
+          <AnimatePresence initial={false}>
+            {uploads.map((u, index) => (
+              <AttachmentRow
+                key={u.key}
+                name={u.name}
+                icon={<PageIcon name={u.name} kind={u.kind} size={28} />}
+                meta={u.status === "done" ? `${size(u.bytes)} · Uploaded` : <>{size(u.bytes)} · <Roll value={u.progress * 100} /></>}
+                status={u.status}
+                progress={u.progress}
+                error={u.error}
+                pictureUrl={u.kind === "image" ? u.url : undefined}
+                audioUrl={u.kind === "audio" ? u.url : undefined}
+                arrival={index}
+                reduce={reduced}
+                onRetry={() => void retry(u)}
+                onRemove={() => drop(u.key)}
+              />
+            ))}
+          </AnimatePresence>
         </ul>
       )}
     </div>
@@ -448,6 +517,7 @@ function FileGroups({ files, canEdit, now, remove, retag, picking }: { files: Pr
 
   const actions = (file: ProjectFile) => (
     <span className="flex shrink-0 items-center gap-1">
+      <FileShareButton file={file} tab="overview" />
       {file.url && (
         <Button asChild variant="ghost" size="icon-sm" aria-label={`Download ${file.name}`}>
           <a href={`${file.url}&download=${encodeURIComponent(file.name)}`}>
@@ -473,7 +543,7 @@ function FileGroups({ files, canEdit, now, remove, retag, picking }: { files: Pr
   );
 
   const row = (file: ProjectFile, extra?: React.ReactNode) => (
-    <li key={file.id} className="relative flex flex-col gap-2 rounded-xl border border-border bg-card p-3">
+    <li key={file.id} className="relative flex flex-col gap-2 rounded-xl border border-border bg-card p-3 has-[[aria-expanded=true]]:z-40">
       {pickLayer(file)}
       <div className="flex items-center gap-3">
         <PageIcon name={file.name} kind={file.kind} />
@@ -534,7 +604,7 @@ function FileGroups({ files, canEdit, now, remove, retag, picking }: { files: Pr
         // Documents as covers: the first page where there is one, otherwise the file's icon.
         <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3">
           {of("document").map((file) => (
-            <li key={file.id} className="group relative flex min-w-0 flex-col gap-2">
+            <li key={file.id} className="group relative flex min-w-0 flex-col gap-2 has-[[aria-expanded=true]]:z-40">
               {pickLayer(file)}
               <a
                 href={file.url ?? undefined}
@@ -581,6 +651,7 @@ function FileGroups({ files, canEdit, now, remove, retag, picking }: { files: Pr
               {/* eslint-disable-next-line @next/next/no-img-element -- see above */}
               <img src={stills[viewing].thumbUrl ?? stills[viewing].url!} alt={stills[viewing].name} className="max-h-[86svh] w-auto rounded-lg object-contain" />
               <span className="absolute top-3 left-3 flex gap-2">
+                <FileShareButton file={stills[viewing]} tab="overview" side="bottom" variant="secondary" />
                 <a
                   href={`${stills[viewing].url}&download=${encodeURIComponent(stills[viewing].name)}`}
                   aria-label={`Download ${stills[viewing].name}`}
@@ -766,7 +837,6 @@ type Archived = { id: string; name: string; path: string; thumb_path: string | n
 function ArchiveButton({ projectId, onChanged, onRestored }: { projectId: string; onChanged: () => void; onRestored: (id: string) => void }) {
   const [open, setOpen] = useState(false);
   const [items, setItems] = useState<Archived[] | null>(null);
-  const [confirming, setConfirming] = useState<string | null>(null);
   const [loadedAt, setLoadedAt] = useState(0);
 
   const load = async () => {
@@ -792,12 +862,15 @@ function ArchiveButton({ projectId, onChanged, onRestored }: { projectId: string
   const purge = async (file: Archived) => {
     const supabase = createClient();
     const { error: storageError } = await supabase.storage.from("project-files").remove([file.path, ...(file.thumb_path ? [file.thumb_path] : [])]);
-    if (storageError) return void toast.error(`Couldn't delete ${file.name}: ${storageError.message}`);
+    if (storageError) {
+      toast.error(`Couldn't delete ${file.name}: ${storageError.message}`);
+      throw storageError;
+    }
     const { error } = await supabase.rpc("purge_project_file", { file_id: file.id });
-    if (error) return void toast.error(`Couldn't delete ${file.name}: ${error.message}`);
-    setItems((list) => (list ?? []).filter((f) => f.id !== file.id));
-    setConfirming(null);
-    toast.success(`${file.name} deleted for good`);
+    if (error) {
+      toast.error(`Couldn't delete ${file.name}: ${error.message}`);
+      throw error;
+    }
   };
 
   return (
@@ -813,7 +886,7 @@ function ArchiveButton({ projectId, onChanged, onRestored }: { projectId: string
       >
         <Archive aria-hidden /> Archive
       </Button>
-      <Dialog open={open} onOpenChange={(o) => { setOpen(o); if (!o) setConfirming(null); }}>
+      <Dialog open={open} onOpenChange={setOpen}>
         <DialogContent className="flex max-h-[calc(100svh-2rem)] w-[calc(100%-2rem)] max-w-130 flex-col gap-4 overflow-y-auto rounded-2xl p-6 sm:max-w-130">
           <DialogTitle className="text-subtitle font-bold">Archive</DialogTitle>
           <DialogDescription className="-mt-2 text-small text-muted-foreground">
@@ -836,23 +909,13 @@ function ArchiveButton({ projectId, onChanged, onRestored }: { projectId: string
                     <Button variant="ghost" size="icon-sm" aria-label={`Restore ${file.name}`} onClick={() => restore(file)}>
                       <ArchiveRestore />
                     </Button>
-                    <Button variant="ghost" size="icon-sm" aria-label={`Delete ${file.name} for good`} onClick={() => setConfirming(file.id)}>
-                      <Trash2 />
-                    </Button>
+                    <DeleteButton
+                      label={`Delete ${file.name} for good`}
+                      question="Delete for good?"
+                      onDelete={() => purge(file)}
+                      onDeleted={() => setItems((list) => (list ?? []).filter((f) => f.id !== file.id))}
+                    />
                   </div>
-                  {confirming === file.id && (
-                    <div role="alert" className="flex flex-wrap items-center justify-between gap-2 rounded-lg bg-destructive/8 p-2.5">
-                      <span className="text-small text-foreground">Delete for good? This can&rsquo;t be undone.</span>
-                      <span className="flex gap-2">
-                        <Button variant="ghost" size="compact" onClick={() => setConfirming(null)}>
-                          Keep
-                        </Button>
-                        <Button variant="destructive" size="compact" onClick={() => purge(file)}>
-                          Delete for good
-                        </Button>
-                      </span>
-                    </div>
-                  )}
                 </li>
               ))}
             </ul>
