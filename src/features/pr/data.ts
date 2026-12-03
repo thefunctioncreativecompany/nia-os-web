@@ -3,6 +3,7 @@ import { cache } from "react";
 
 import { getSession } from "@/lib/supabase/session";
 import type { ContactDetail, ContactRow, EventPoster, EventRow, LeadRow, OrganizationDetail, OrganizationRow, OrgKind, PrAccess } from "./types";
+import { eventDetails } from "./event-details";
 import { pressByOutlet } from "./press-kits";
 
 // NiaPR's reads (20261130000000_pr_directory.sql). Everything runs as the signed-in person, so the
@@ -236,7 +237,7 @@ type EventDbRow = {
   deadlines: { kind: string; due_at: string }[];
 };
 
-export type EventFilters = { q: string; category: EventRow["category"]; when: "upcoming" | "past" | "all"; within: string | null; page: number };
+export type EventFilters = { q: string; category: EventRow["category"]; tag: string | null; when: "upcoming" | "past" | "all"; within: string | null; page: number };
 
 /** Events, by date. Without `within`, the events inside an umbrella (Miami Art Week's 100) fold
  * into it; with it, only that umbrella's events. */
@@ -251,6 +252,7 @@ export async function listEvents(supabase: Client, f: EventFilters, today: strin
   const within = f.within && /^[0-9a-f-]{36}$/.test(f.within) ? f.within : null;
   query = within ? query.eq("parent_event_id", within) : query.is("parent_event_id", null);
   if (f.category) query = query.eq("category", f.category);
+  if (f.tag) query = query.contains("tags", [f.tag]);
   const words = term(f.q);
   if (words) query = query.ilike("name", `%${words}%`);
   if (f.when === "upcoming") query = query.or(`starts_on.gte.${today},ends_on.gte.${today},starts_on.is.null`).order("starts_on", { ascending: true, nullsFirst: false });
@@ -284,8 +286,18 @@ export async function listEvents(supabase: Client, f: EventFilters, today: strin
     rsvpUrl: e.rsvp_url,
     rsvpStatus: e.rsvp_status,
     talent: e.talent,
-    summary: e.summary,
-    contactText: e.contact_text,
+    details: eventDetails({
+      summary: e.summary,
+      contactText: e.contact_text,
+      talent: e.talent,
+      tags: e.tags ?? [],
+      cost: e.cost_text,
+      time: e.time_note,
+      venueName: e.venue_name,
+      address: e.address,
+      city: e.city,
+      rsvpUrl: e.rsvp_url,
+    }),
     parent: within && umbrella.data ? umbrella.data : null,
     children: childCount.get(e.id) ?? 0,
     deadlines: (e.deadlines ?? []).map((d) => ({ kind: d.kind, dueAt: d.due_at })),

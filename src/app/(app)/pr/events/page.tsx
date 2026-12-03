@@ -28,6 +28,7 @@ async function Events({ searchParams }: Pick<PageProps<"/pr/events">, "searchPar
   const q = one(params.q).slice(0, 120);
   const when = one(params.when) === "past" ? "past" : one(params.when) === "all" ? "all" : "upcoming";
   const category = one(params.category) in EVENT_CATEGORY ? (one(params.category) as EventCategory) : null;
+  const tag = one(params.tag).slice(0, 60) || null;
   const view = one(params.view) === "list" ? "list" : "gallery";
   const within = one(params.within) || null;
   const page = Math.max(1, Math.min(200, Number.parseInt(one(params.page), 10) || 1));
@@ -37,9 +38,9 @@ async function Events({ searchParams }: Pick<PageProps<"/pr/events">, "searchPar
   // Today's date where the team works (Talia's list is Los Angeles time).
   const today = new Date().toLocaleDateString("en-CA", { timeZone: "America/Los_Angeles" });
   // The poster rows lead the plain upcoming view only, not a search, a filter or an umbrella's own events.
-  const showPosters = when === "upcoming" && !q && !category && !within && page === 1;
+  const showPosters = when === "upcoming" && !q && !category && !tag && !within && page === 1;
   const [result, posters] = await Promise.all([
-    listEvents(supabase, { q, category, when, within, page }, today),
+    listEvents(supabase, { q, category, tag, when, within, page }, today),
     showPosters ? listEventPosters(supabase, today) : Promise.resolve([]),
   ]);
 
@@ -48,6 +49,7 @@ async function Events({ searchParams }: Pick<PageProps<"/pr/events">, "searchPar
       q={q}
       when={when}
       category={category}
+      tag={tag}
       view={view}
       page={page}
       pageSize={EVENTS_PAGE}
