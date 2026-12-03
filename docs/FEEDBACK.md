@@ -1,6 +1,6 @@
 # Nia master list
 
-**Updated 2026-11-27.** The one place for what's shipped, what's open, feedback and future features.
+**Updated 2026-12-02.** The one place for what's shipped, what's open, feedback and future features.
 Each item runs as its own fix, one at a time (below). Elsewhere, and kept there:
 
 - Why each decision was made: [decisions.md](decisions.md).
