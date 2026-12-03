@@ -62,7 +62,15 @@ function parseCsv(text) {
   const [header, ...body] = rows.filter((r) => r.some((f) => f.trim()));
   return body.map((r) => Object.fromEntries(header.map((h, i) => [h.trim(), (r[i] ?? "").trim()])));
 }
-const csv = async (name) => parseCsv((await readFile(join(DIR, name), "utf8")).replace(/^﻿/, ""));
+// Later exports spell a few columns differently (Dec 2 update): read either spelling.
+const ALIASES = { "Purpose / Details": "Purpose / Cost · Tags", "Brand / Company / Link": "Brand / Company" };
+const withAliases = (r) => {
+  for (const [from, to] of Object.entries(ALIASES)) if (!(to in r) && from in r) r[to] = r[from];
+  // festivals_and_conferences.csv: "Start Date" and "End Date" instead of one "Dates" column.
+  if (!("Dates" in r) && "Start Date" in r) r.Dates = r["End Date"] ? `${r["Start Date"]} to ${r["End Date"]}` : r["Start Date"];
+  return r;
+};
+const csv = async (name) => parseCsv((await readFile(join(DIR, name), "utf8")).replace(/^\ufeff/, "")).map(withAliases);
 
 // Small helpers -----------------------------------------------------------------------------
 
@@ -150,11 +158,11 @@ function rsvpStatusOf(text) {
 }
 function costOf(text) {
   if (!text) return {};
-  if (/^free/i.test(text)) return { cost_text: text, cost_min: 0, cost_max: 0, currency: "USD" };
+  if (/^free/i.test(text)) return { cost_text: cap(text, 120), cost_min: 0, cost_max: 0, currency: "USD" };
   const m = text.match(/\$\s?([\d,.]+)(?:\s*[-–]\s*\$?\s?([\d,.]+))?(\+)?/);
-  if (!m) return { cost_text: text };
+  if (!m) return { cost_text: cap(text, 120) };
   const a = Number(m[1].replace(/,/g, "")), b = m[2] ? Number(m[2].replace(/,/g, "")) : m[3] ? null : a;
-  return { cost_text: text, cost_min: a, cost_max: b, currency: "USD" };
+  return { cost_text: cap(text, 120), cost_min: a, cost_max: b, currency: "USD" };
 }
 function orgKindOf(name, origin) {
   const n = name;
@@ -290,28 +298,36 @@ const venueFor = (text) => {
 
 // 4. Events, richest list first; later lists only add what's new or fill gaps.
 const tokens = (s) =>
-  new Set(norm(s).split(" ").filter((w) => w.length > 2 && !["the", "and", "for", "with", "show", "event", "nyfw", "2026", "2027", "2028"].includes(w)).map((w) => w.replace(/s$/, "")));
+  new Set(norm(s).split(" ").filter((w) => w.length > 2 && !["the", "and", "for", "with", "show", "event", "nyfw", "2026", "2027", "2028", "art", "basel", "miami", "beach", "week"].includes(w)).map((w) => w.replace(/s$/, "")));
 const similar = (a, b) => {
   const A = tokens(a), B = tokens(b);
   const inter = [...A].filter((w) => B.has(w)).length;
   return inter / Math.max(1, Math.min(A.size, B.size));
 };
-function findEvent(name, starts_on) {
+// The same event in two lists merges into one; two rows of one list only when their names match
+// exactly. (Dec 2: the looser rule merged different events on the same day, e.g. "Art Basel
+// Awards" took in four other Art Basel events and two Coral Gables Museum events became one.)
+function findEvent(name, starts_on, file) {
   for (const e of events.values()) {
     if (e.starts_on !== starts_on) continue;
-    if (norm(e.name) === norm(name) || similar(e.name, name) >= 0.6) return e;
+    if (norm(e.name) === norm(name)) return e;
+    if (file && e._file === file) continue;
+    // Across lists: every word of the shorter name (two or more) is in the longer one, as in
+    // "DINASTÍA Tour" and "DINASTÍA Tour — Peso Pluma".
+    const [short, long] = [tokens(e.name), tokens(name)].sort((a, b) => a.size - b.size);
+    if (short.size >= 2 && [...short].every((w) => long.has(w))) return e;
   }
   return null;
 }
 function addEvent(row, links = {}) {
-  const existing = findEvent(row.name, row.starts_on);
+  const existing = findEvent(row.name, row.starts_on, links.origin);
   if (existing) {
     for (const [k, v] of Object.entries(row)) if (existing[k] == null || (Array.isArray(existing[k]) && !existing[k].length)) existing[k] = v;
     linkEventContacts(existing._key, links);
     return { event: existing, merged: true };
   }
   const key = `${row.source_id}:${slug(row.name).slice(0, 80)}-${row.starts_on ?? "tba"}`;
-  const event = { _key: key, source_ref: key.split(":")[1], ...row };
+  const event = { _key: key, source_ref: key.split(":")[1], _file: links.origin, ...row };
   events.set(key, event);
   linkEventContacts(key, links);
   return { event, merged: false };

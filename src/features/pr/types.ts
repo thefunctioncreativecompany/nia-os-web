@@ -62,6 +62,36 @@ export type EventRow = {
   parent: { id: string; name: string } | null;
   children: number;
   deadlines: { kind: string; dueAt: string }[];
+  /** Its poster, as a link that lasts an hour (P1.6); null without one. */
+  image: string | null;
+  /** The poster's width ÷ height. */
+  aspect: number | null;
+  /** "Poster: TMDB" for film posters. */
+  credit: string | null;
+};
+
+/** An upcoming directory event with its poster (P1.6), for the poster rows on Events. */
+export type EventPoster = {
+  id: string;
+  name: string;
+  startsOn: string;
+  endsOn: string | null;
+  time: string | null;
+  /** Minutes after midnight it starts, from `time` (1440 when unknown): orders a day. */
+  start: number;
+  /** Never an address shared only on RSVP or approval. */
+  place: string | null;
+  city: string | null;
+  href: string | null;
+  /** A short-lived private link to the card-size picture. */
+  image: string;
+  /** width ÷ height. */
+  aspect: number;
+  credit: string | null;
+  /** The day it went into the directory. */
+  listedOn: string | null;
+  /** The umbrella it belongs to (Miami Art Week). */
+  parent: { id: string; name: string } | null;
 };
 
 export type LeadRow = {
