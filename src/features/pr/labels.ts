@@ -90,3 +90,17 @@ export function monthLabel(date: string): string {
   const [y, m] = date.split("-").map(Number);
   return `${["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"][m - 1]} ${y}`;
 }
+
+/** Where a poster row's View all lands on Events: the events under the rows. */
+export const EVENTS_LIST_ID = "all-events";
+
+/** Acronyms that stay in capitals; so do words without a vowel (MPTF, LVMH). */
+const KEEP_CAPS = new Set(["VIP", "ICA", "AFI", "ACE", "BET", "ABC", "HBO", "NBA", "USA", "NYC", "DJ", "AI", "LA", "TV", "KIIS"]);
+
+/** An event's name as shown: names stored in capitals ("DUNE: PART THREE Premiere") in normal
+ * case (Ika: no all-caps copy), acronyms kept. The stored name doesn't change. */
+export function eventTitle(name: string): string {
+  return name
+    .replace(/[A-Z][A-Z'’]{2,}/g, (w) => (KEEP_CAPS.has(w) || !/[AEIOU]/.test(w) ? w : w[0] + w.slice(1).toLowerCase()))
+    .replace(/\b(IS|IN|OF|AT|ON|TO|BY|AN|OR|UP)\b/g, (w) => w[0] + w[1].toLowerCase());
+}

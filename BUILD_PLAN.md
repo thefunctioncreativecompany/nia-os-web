@@ -138,6 +138,10 @@ Next.js (App Router) + TypeScript + Tailwind + shadcn/ui, Supabase (Postgres, Au
 - [ ] **6.6 Wrap moment.** When a project is marked wrapped: a summary card with the cover image, days shot, scenes and crew count, shareable as an image.
 - [ ] **6.7 Launch checks.** Separate Supabase project for development; error tracking (Sentry) and Vercel Analytics; Privacy Policy and Terms pages linked from sign up (Ika provides the reviewed text); a full security review of every RLS policy and API route, reported to Ika in plain English.
 
+## Milestone 7 — PR (NiaPR)
+
+The PR surface has its own step list: **[docs/PR_BUILD_PLAN.md](docs/PR_BUILD_PLAN.md)** (P1 to P6), broken down from the "NiaPR — rebuild plan" doc. Same way of working as above: one unchecked step at a time, plan first, wait for Ika's OK. Work on it when Ika asks for the next PR step.
+
 ## After the beta (do not build yet)
 
 Explore and community, Follow creators, Import profile (IMDb, LinkedIn, Vimeo), connected apps, developer API and webhooks, encryption/NDA/watermark settings, login history, live co-editing, automatic weather, desktop app (Tauri), bespoke icon set.

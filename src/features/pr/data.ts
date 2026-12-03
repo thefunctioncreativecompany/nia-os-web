@@ -2,7 +2,7 @@ import "server-only";
 import { cache } from "react";
 
 import { getSession } from "@/lib/supabase/session";
-import type { ContactDetail, ContactRow, EventRow, LeadRow, OrganizationDetail, OrganizationRow, OrgKind, PrAccess } from "./types";
+import type { ContactDetail, ContactRow, EventPoster, EventRow, LeadRow, OrganizationDetail, OrganizationRow, OrgKind, PrAccess } from "./types";
 import { pressByOutlet } from "./press-kits";
 
 // NiaPR's reads (20261130000000_pr_directory.sql). Everything runs as the signed-in person, so the
@@ -290,7 +290,106 @@ export async function listEvents(supabase: Client, f: EventFilters, today: strin
     children: childCount.get(e.id) ?? 0,
     deadlines: (e.deadlines ?? []).map((d) => ({ kind: d.kind, dueAt: d.due_at })),
   }));
-  return { rows, total: count ?? 0, within: umbrella.data ?? null };
+  const posters = await postersFor(supabase, rows.map((e) => e.id));
+  return {
+    rows: rows.map((e) => ({ ...e, image: posters.get(e.id)?.image ?? null, aspect: posters.get(e.id)?.aspect ?? null, credit: posters.get(e.id)?.credit ?? null })),
+    total: count ?? 0,
+    within: umbrella.data ?? null,
+  };
+}
+
+type PosterFields = { id: string; poster_path: string; poster_width: number | null; poster_height: number | null; poster_credit: string | null };
+
+/** Private links (an hour) to the posters of these events (P1.6, 20261202000000_pr_event_posters.sql).
+ * Before that migration has been run, none. */
+async function signPosters(supabase: Client, rows: PosterFields[]): Promise<Map<string, { image: string; aspect: number; credit: string | null }>> {
+  const out = new Map<string, { image: string; aspect: number; credit: string | null }>();
+  if (!rows.length) return out;
+  const { data } = await supabase.storage.from("pr-posters").createSignedUrls(rows.map((r) => r.poster_path), 60 * 60);
+  const links = new Map((data ?? []).flatMap((s) => (s.signedUrl && s.path ? [[s.path, s.signedUrl] as const] : [])));
+  for (const r of rows) {
+    const image = links.get(r.poster_path);
+    if (image) out.set(r.id, { image, aspect: r.poster_width && r.poster_height ? r.poster_width / r.poster_height : 268 / 373, credit: r.poster_credit });
+  }
+  return out;
+}
+
+async function postersFor(supabase: Client, ids: string[]) {
+  if (!ids.length) return new Map<string, { image: string; aspect: number; credit: string | null }>();
+  const { data, error } = await supabase
+    .from("pr_events")
+    .select("id, poster_path, poster_width, poster_height, poster_credit")
+    .in("id", ids)
+    .not("poster_path", "is", null)
+    .returns<PosterFields[]>();
+  return error ? new Map<string, { image: string; aspect: number; credit: string | null }>() : signPosters(supabase, data ?? []);
+}
+
+/** "7:30 PM - 10 PM" → 1170: minutes after midnight, 1440 when there's no time. */
+function startMinutes(time: string | null): number {
+  const m = time?.match(/(\d{1,2})(?::(\d{2}))?\s*([AP]M)/i);
+  if (!m) return 1440;
+  return ((Number(m[1]) % 12) + (m[3].toUpperCase() === "PM" ? 12 : 0)) * 60 + Number(m[2] ?? 0);
+}
+
+type PosterDbRow = PosterFields & {
+  name: string;
+  starts_on: string;
+  ends_on: string | null;
+  time_note: string | null;
+  venue_name: string | null;
+  address: string | null;
+  city: string | null;
+  venue_disclosure: EventRow["disclosure"];
+  rsvp_url: string | null;
+  parent_event_id: string | null;
+  listed_on: string | null;
+};
+
+/** Upcoming events with a poster, soonest first, for the poster rows (P1.6). Empty before the
+ * migration has been run or when nothing has a poster yet. */
+export async function listEventPosters(supabase: Client, today: string): Promise<EventPoster[]> {
+  const { data, error } = await supabase
+    .from("pr_events")
+    .select("id, name, starts_on, ends_on, time_note, venue_name, address, city, venue_disclosure, rsvp_url, parent_event_id, poster_path, poster_width, poster_height, poster_credit, listed_on")
+    .not("poster_path", "is", null)
+    .or(`starts_on.gte.${today},ends_on.gte.${today}`)
+    .order("starts_on", { ascending: true })
+    .limit(300)
+    .returns<PosterDbRow[]>();
+  if (error || !data?.length) return [];
+
+  const parentIds = [...new Set(data.flatMap((e) => (e.parent_event_id ? [e.parent_event_id] : [])))];
+  const [signed, parents] = await Promise.all([
+    signPosters(supabase, data),
+    parentIds.length
+      ? supabase.from("pr_events").select("id, name").in("id", parentIds).returns<{ id: string; name: string }[]>()
+      : Promise.resolve({ data: [] as { id: string; name: string }[] }),
+  ]);
+  const parentOf = new Map((parents.data ?? []).map((p) => [p.id, p]));
+
+  return data.flatMap((e) => {
+    const poster = signed.get(e.id);
+    if (!poster) return [];
+    return [
+      {
+        id: e.id,
+        name: e.name,
+        startsOn: e.starts_on,
+        endsOn: e.ends_on,
+        time: e.time_note,
+        start: startMinutes(e.time_note),
+        place: e.venue_disclosure === "public" ? e.venue_name ?? e.address : null,
+        city: e.city,
+        href: e.rsvp_url,
+        image: poster.image,
+        aspect: poster.aspect,
+        credit: poster.credit,
+        listedOn: e.listed_on,
+        parent: e.parent_event_id ? parentOf.get(e.parent_event_id) ?? null : null,
+      },
+    ];
+  });
 }
 
 type LeadDbRow = {
