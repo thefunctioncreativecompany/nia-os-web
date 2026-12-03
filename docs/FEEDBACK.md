@@ -1,6 +1,6 @@
 # Nia master list
 
-**Updated 2026-11-27.** The one place for what's shipped, what's open, feedback and future features.
+**Updated 2026-12-02.** The one place for what's shipped, what's open, feedback and future features.
 Each item runs as its own fix, one at a time (below). Elsewhere, and kept there:
 
 - Why each decision was made: [decisions.md](decisions.md).
@@ -20,6 +20,12 @@ Status: ⬜ logged, not started · 🔍 being studied · 🔄 in progress · ✅
 5. Commit, push, check the live site, update this list (and BUILD_PLAN.md if it maps to a step).
 
 ---
+
+## 000000000. Logged 2026-12-02: Talia, NiaPR events
+
+| # | What | Found | Status |
+|---|------|-------|--------|
+| TP1 | **NiaPR shouldn't feel like a platform that tells people about events.** Talia: "I don't want it to seem like the platform is meant to inform them of events. I wanted it to be similar to the idea of our group chats that we are sharing and pooling information together as an exclusive group of professionals." | The events directory as built (P1.6, PR #25: posters, a gallery, "New this week") presents events Nia has collected and shows them to members, which reads as a listings service. Talia wants members to be the source: an exclusive group sharing and pooling what they know, as in the group chats | ⬜ To study with Ika and Talia: who adds and shares events (members, credited to them), how sharing shows up (who shared it, member notes), and what the directory's wording and "New this week" should say so it reads as the group's pool |
 
 ## 00000000. Logged 2026-11-28: Ika, profile pictures and Google sign-in
 
