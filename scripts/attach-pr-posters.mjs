@@ -71,33 +71,38 @@ for (const e of events) {
   byDate.get(e.starts_on).push(e);
 }
 
+// The event's own name, without the venue or series after "|" ("The Fourth Space | Miami Art Week
+// 2026" → "The Fourth Space"), so shared venue words don't make two events look alike.
+const own = (s) => (s ?? "").split("|")[0];
+
 const notes = [];
 const matched = new Map(); // event id → poster
-for (const p of posters) {
-  const sameDay = byDate.get(p.date) ?? [];
-  let hit = sameDay.find((e) => norm(e.name) === norm(p.title));
-  let how = "name";
-  if (!hit && p.link) {
-    hit = sameDay.find((e) => e.rsvp_url && bare(e.rsvp_url) === bare(p.link));
-    how = "link";
-  }
-  if (!hit) {
-    const best = sameDay.map((e) => ({ e, s: overlap(e.name, p.title) })).sort((a, b) => b.s - a.s)[0];
-    if (best && best.s >= 0.6) {
-      hit = best.e;
-      how = `similar name (${best.s.toFixed(2)})`;
-    }
-  }
-  if (!hit) {
-    notes.push(`No event matched: ${p.file}`);
-    continue;
-  }
+const claim = (hit, p, how) => {
   if (matched.has(hit.id)) {
     notes.push(`Two posters for event ${hit.id}: kept ${matched.get(hit.id).file}, skipped ${p.file}`);
-    continue;
+    return;
   }
   matched.set(hit.id, p);
   if (how !== "name") notes.push(`Matched by ${how}: ${p.file} → event ${hit.id}`);
+};
+
+// Pass 1: exact name or RSVP link. These are certain, so they claim their events first.
+const unsure = [];
+for (const p of posters) {
+  const sameDay = byDate.get(p.date) ?? [];
+  const byName = sameDay.find((e) => norm(e.name) === norm(p.title));
+  const byLink = !byName && p.link ? sameDay.find((e) => e.rsvp_url && bare(e.rsvp_url) === bare(p.link)) : null;
+  if (byName) claim(byName, p, "name");
+  else if (byLink) claim(byLink, p, "link");
+  else unsure.push(p);
+}
+
+// Pass 2: similar names, only among events no poster has claimed.
+for (const p of unsure) {
+  const open = (byDate.get(p.date) ?? []).filter((e) => !matched.has(e.id));
+  const best = open.map((e) => ({ e, s: overlap(own(e.name), own(p.title)) })).sort((a, b) => b.s - a.s)[0];
+  if (best && best.s >= 0.6) claim(best.e, p, `similar name (${best.s.toFixed(2)})`);
+  else notes.push(`No event matched: ${p.file}`);
 }
 
 let uploaded = 0;
