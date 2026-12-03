@@ -15,6 +15,7 @@ import { ChipMenu, ChipRow, FilterChip, ResultCount, SearchField } from "@/compo
 import { EmptyState } from "@/components/nia/empty-state";
 import { SettleImage } from "@/components/nia/settle-image";
 import { SidePanel } from "@/components/nia/side-panel";
+import { AddPosterButton } from "@/components/pr/add-poster-button";
 import { Pager } from "@/components/pr/pager";
 import { LinkedText } from "@/components/pr/linked-text";
 import { PrListHeader } from "@/components/pr/pr-categories";
@@ -224,6 +225,7 @@ function EventPanel({ event: e, onClose }: { event: EventRow; onClose: () => voi
             </span>
           )}
         </span>
+        {!e.image && <AddPosterButton eventId={e.id} eventName={title} />}
 
         <header className="flex flex-col gap-1">
           <h2 className="text-subtitle font-semibold text-foreground">{title}</h2>

@@ -1485,3 +1485,7 @@ onboarding's Import profile and Follow creators describe features removed in the
   most of the way right closes it; computers only. An event's panel leads with its picture (poster,
   or its gallery card), then when and where, tags as chips that filter Events (`?tag=`), About with
   nothing the panel already shows, Contacts as rows with Email and Copy, and links. Not in Figma yet.
+- Event posters from members (2026-12-02, PE3): an event without a poster shows Add poster in its
+  panel. Anyone who can see the event can add one; it records who added it; they can replace
+  their own, never someone else's or one the directory came with. No covers pulled from other
+  sites. Not in Figma yet.
