@@ -1480,3 +1480,8 @@ onboarding's Import profile and Follow creators describe features removed in the
   panel (grey on hover); contacts get Email, Call and Text buttons like Cast & crew; addresses in
   the directory's text are links. An organization opens a right panel: about, where it's based,
   its people, and recent press from Explore's press kits. Not in Figma yet.
+- Right-hand panels and the event panel (2026-12-02, PE1–PE2): every right panel's left edge drags
+  like Claude's panel, wider or narrower (remembered on that computer, double-click resets), and
+  most of the way right closes it; computers only. An event's panel leads with its picture (poster,
+  or its gallery card), then when and where, tags as chips that filter Events (`?tag=`), About with
+  nothing the panel already shows, Contacts as rows with Email and Copy, and links. Not in Figma yet.

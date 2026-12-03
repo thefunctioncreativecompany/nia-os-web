@@ -2,11 +2,13 @@
 
 import { useState, type CSSProperties } from "react";
 import Link from "next/link";
-import { CalendarDays, ChevronDown, ExternalLink, LayoutGrid, List } from "lucide-react";
+import { CalendarDays, ChevronDown, Copy, ExternalLink, LayoutGrid, List, Mail, Tag, X } from "lucide-react";
+import { toast } from "sonner";
 
 import { cn } from "@/lib/utils";
 import { dayRange, DISCLOSURE, EVENT_CATEGORY, EVENTS_LIST_ID, eventTitle, monthLabel, RSVP_STATUS } from "@/features/pr/labels";
 import type { EventCategory, EventRow } from "@/features/pr/types";
+import type { EventLink } from "@/features/pr/event-details";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
 import { buttonVariants } from "@/components/ui/button";
 import { ChipMenu, ChipRow, FilterChip, ResultCount, SearchField } from "@/components/nia/filter-bar";
@@ -42,6 +44,8 @@ type Props = {
   q: string;
   when: "upcoming" | "past" | "all";
   category: EventCategory | null;
+  /** Only events with this tag (a tag tapped in an event's panel). */
+  tag: string | null;
   view: "gallery" | "list";
   page: number;
   pageSize: number;
@@ -52,8 +56,8 @@ type Props = {
   featured?: React.ReactNode;
 };
 
-export function EventsBrowser({ q, when, category, view, page, pageSize, total, rows, within, featured }: Props) {
-  const current = { q: q || undefined, when: when === "upcoming" ? undefined : when, category: category ?? undefined, view: view === "gallery" ? undefined : view, within: within?.id, page: page > 1 ? String(page) : undefined };
+export function EventsBrowser({ q, when, category, tag, view, page, pageSize, total, rows, within, featured }: Props) {
+  const current = { q: q || undefined, when: when === "upcoming" ? undefined : when, category: category ?? undefined, tag: tag ?? undefined, view: view === "gallery" ? undefined : view, within: within?.id, page: page > 1 ? String(page) : undefined };
   const { set, pending } = useUrlFilters(current);
   const [search, setSearch] = useDebouncedSearch(q, (next) => set({ q: next || null }));
   const [openId, setOpenId] = useState<string | null>(null);
@@ -80,6 +84,11 @@ export function EventsBrowser({ q, when, category, view, page, pageSize, total, 
           <ChipRow role="group" aria-label="Filters">
             <ChipMenu label="When" value={when} defaultValue="upcoming" options={WHEN} onChange={(v) => set({ when: v === "upcoming" ? null : v })} />
             <ChipMenu label="Category" value={category ?? "all"} defaultValue="all" options={CATEGORIES} columns={2} onChange={(v) => set({ category: v === "all" ? null : v })} />
+            {tag && (
+              <FilterChip on onClick={() => set({ tag: null })} aria-label={`Tag: ${tag}. Show all tags`}>
+                <Tag aria-hidden className="size-4" /> {tag} <X aria-hidden className="size-4" />
+              </FilterChip>
+            )}
             <span aria-hidden className="mx-1 h-5 w-px shrink-0 bg-border" />
             <FilterChip on={view === "gallery"} onClick={() => set({ view: null }, { keepPage: true })}>
               <LayoutGrid aria-hidden className="size-4" /> Gallery
@@ -99,7 +108,7 @@ export function EventsBrowser({ q, when, category, view, page, pageSize, total, 
 
       <div id={EVENTS_LIST_ID} className="flex scroll-mt-24 flex-col gap-6">
         {rows.length === 0 ? (
-          <EmptyState icon={CalendarDays} message={q || category ? "No event matches these filters." : "No events here yet."} />
+          <EmptyState icon={CalendarDays} message={q || category || tag ? "No event matches these filters." : "No events here yet."} />
         ) : (
           months.map(({ month, events }) => (
             <section key={month} aria-label={month} className="flex flex-col gap-3">
@@ -189,20 +198,33 @@ function EventCard({ event: e, aspect, open, onOpen }: { event: EventRow; aspect
   );
 }
 
-// One event in the right-hand panel: when and where, what it costs, deadlines, what it's about, who's
-// in it and who to contact, and its own page.
+// One event in the right-hand panel (Ika, 2026-12-02, PE1: easier to use): its picture first, then
+// when and where, what it costs and any deadline, tags that find similar events, what it's about,
+// who to contact (Email and Copy on each address) and its links. About, Contacts and links come
+// tidied from the server (event-details.ts), so nothing shows twice.
 function EventPanel({ event: e, onClose }: { event: EventRow; onClose: () => void }) {
   const title = eventTitle(e.name);
   const where = [e.place ?? DISCLOSURE[e.disclosure], e.city].filter(Boolean).join(", ");
   const deadlines = e.deadlines.toSorted((a, b) => a.dueAt.localeCompare(b.dueAt));
+  const { about, contacts, links } = e.details;
+  const [page, ...more] = links;
   return (
     <SidePanel label={title} onClose={onClose}>
       <div className="flex flex-1 flex-col gap-6 overflow-y-auto p-5">
-        {e.image && (
-          <span className="relative block w-40 overflow-hidden rounded-xl bg-muted" style={{ aspectRatio: e.aspect ?? POSTER }}>
-            <SettleImage src={e.image} unoptimized alt="" fill sizes="10rem" className="object-cover" />
-          </span>
-        )}
+        <span
+          className={cn("relative block h-72 max-w-full shrink-0 self-start overflow-hidden rounded-2xl", e.image ? "bg-muted" : grainOf(e.id))}
+          style={{ aspectRatio: e.image ? Math.min(1.78, Math.max(0.56, e.aspect ?? POSTER)) : POSTER }}
+        >
+          {e.image ? (
+            <SettleImage src={e.image} unoptimized alt="" fill sizes="20rem" className="object-cover" />
+          ) : (
+            <span aria-hidden className="absolute inset-0 flex flex-col justify-between p-4 text-foreground">
+              <span className="text-caption font-semibold opacity-80">{e.type ?? (e.category ? EVENT_CATEGORY[e.category] : "")}</span>
+              <span className="line-clamp-5 text-h3 leading-tight font-bold tracking-tight">{title}</span>
+            </span>
+          )}
+        </span>
+
         <header className="flex flex-col gap-1">
           <h2 className="text-subtitle font-semibold text-foreground">{title}</h2>
           <p className="text-small text-foreground">
@@ -210,43 +232,108 @@ function EventPanel({ event: e, onClose }: { event: EventRow; onClose: () => voi
             {e.dateStatus === "to_confirm" ? " · dates to confirm" : e.time ? ` · ${e.time}` : ""}
           </p>
           {where && <p className="text-small text-muted-foreground">{where}</p>}
-          <p className="text-micro text-muted-foreground">{[e.type, e.category ? EVENT_CATEGORY[e.category] : null].filter(Boolean).join(" · ")}</p>
+          {(e.cost || e.rsvpStatus || deadlines.length > 0) && (
+            <div className="mt-2 flex flex-wrap gap-1.5">
+              {e.cost && <Badge>{e.cost}</Badge>}
+              {e.rsvpStatus && <Badge>{RSVP_STATUS[e.rsvpStatus]}</Badge>}
+              {deadlines.map((d) => (
+                <Badge key={`${d.kind}-${d.dueAt}`} strong>
+                  {d.kind === "credential" ? "Credentials" : "Deadline"} close {new Date(d.dueAt).toLocaleString("en-US", { month: "short", day: "numeric", hour: "numeric", minute: "2-digit", timeZone: "America/Los_Angeles", timeZoneName: "short" })}
+                </Badge>
+              ))}
+            </div>
+          )}
         </header>
 
-        {(e.cost || e.rsvpStatus || deadlines.length > 0) && (
-          <div className="flex flex-wrap gap-1.5">
-            {e.cost && <Badge>{e.cost}</Badge>}
-            {e.rsvpStatus && <Badge>{RSVP_STATUS[e.rsvpStatus]}</Badge>}
-            {deadlines.map((d) => (
-              <Badge key={`${d.kind}-${d.dueAt}`} strong>
-                {d.kind === "credential" ? "Credentials" : "Deadline"} close {new Date(d.dueAt).toLocaleString("en-US", { month: "short", day: "numeric", hour: "numeric", minute: "2-digit", timeZone: "America/Los_Angeles", timeZoneName: "short" })}
-              </Badge>
+        {e.tags.length > 0 && (
+          <ul aria-label="Tags" className="flex flex-wrap gap-1.5">
+            {e.tags.map((t) => (
+              <li key={t}>
+                <Link
+                  href={`/pr/events?tag=${encodeURIComponent(t)}`}
+                  title={`Events tagged ${t}`}
+                  className="block rounded-full border border-border px-3 py-1 text-caption font-semibold text-foreground outline-none transition-colors duration-fast hover:border-foreground/40 hover:bg-muted focus-visible:ring-3 focus-visible:ring-ring/50"
+                >
+                  {t}
+                </Link>
+              </li>
             ))}
-          </div>
+          </ul>
         )}
 
-        {e.rsvpUrl && (
-          <a href={e.rsvpUrl} target="_blank" rel="noreferrer" className={cn(buttonVariants({ variant: "secondary" }), "self-start")}>
-            Event page <ExternalLink aria-hidden data-icon="inline-end" />
+        {page && (
+          <a href={page.href} target="_blank" rel="noreferrer" className={cn(buttonVariants({ variant: "secondary" }), "self-start")}>
+            {page.label} <ExternalLink aria-hidden data-icon="inline-end" />
           </a>
         )}
 
-        {e.summary && <PanelSection title="About" text={e.summary} />}
+        {about && <PanelSection title="About" text={about} />}
         {e.talent && <PanelSection title="Talent" text={e.talent} />}
-        {e.contactText && <PanelSection title="Contacts" text={e.contactText} />}
 
-        {e.tags.length > 0 && (
-          <div className="flex flex-wrap gap-1.5">
-            {e.tags.map((t) => (
-              <Badge key={t} quiet>
-                {t}
-              </Badge>
-            ))}
-          </div>
+        {contacts && (
+          <section className="flex flex-col gap-1.5">
+            <h3 className="text-small font-bold text-foreground">Contacts</h3>
+            <ul className="flex flex-col divide-y divide-border rounded-xl border border-border">
+              {contacts.people.length === contacts.emails.length
+                ? contacts.people.map((who, i) => <ContactLine key={who} who={who} email={contacts.emails[i]} />)
+                : [...contacts.people.map((who) => <ContactLine key={who} who={who} />), ...contacts.emails.map((m) => <ContactLine key={m} email={m} />)]}
+              {contacts.links.map((l) => (
+                <ContactLine key={l.href} link={l} />
+              ))}
+            </ul>
+            {contacts.note && <p className="text-micro text-muted-foreground">{contacts.note}</p>}
+          </section>
         )}
+
+        {more.length > 0 && (
+          <section className="flex flex-col gap-1.5">
+            <h3 className="text-small font-bold text-foreground">Links</h3>
+            <ul className="flex flex-col divide-y divide-border rounded-xl border border-border">
+              {more.map((l) => (
+                <ContactLine key={l.href} link={l} />
+              ))}
+            </ul>
+          </section>
+        )}
+
         {e.credit && <p className="mt-auto text-micro text-muted-foreground">{e.credit}</p>}
       </div>
     </SidePanel>
+  );
+}
+
+// One line in Contacts or Links: who, and their email (Email, Copy) or web address (Open, Copy).
+function ContactLine({ who, email, link }: { who?: string; email?: string; link?: EventLink }) {
+  const address = email ?? link?.href;
+  const copy = async () => {
+    if (!address) return;
+    await navigator.clipboard.writeText(address);
+    toast.success(email ? "Email copied" : "Link copied");
+  };
+  const icon = "flex size-8 shrink-0 items-center justify-center rounded-full text-muted-foreground outline-none transition-colors duration-fast hover:bg-muted hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50";
+  return (
+    <li className="flex items-center gap-2 py-2 pr-1.5 pl-3">
+      <span className="flex min-w-0 flex-1 flex-col">
+        {who && <span className="text-small break-words text-foreground">{who}</span>}
+        {email && <span className={cn("truncate", who ? "text-caption text-muted-foreground" : "text-small text-foreground")}>{email}</span>}
+        {link && <span className="truncate text-small text-foreground">{link.label}</span>}
+      </span>
+      {email && (
+        <a href={`mailto:${email}`} aria-label={`Email ${email}`} title="Email" className={icon}>
+          <Mail aria-hidden className="size-4" />
+        </a>
+      )}
+      {link && (
+        <a href={link.href} target="_blank" rel="noreferrer" aria-label={`Open ${link.label}`} title="Open" className={icon}>
+          <ExternalLink aria-hidden className="size-4" />
+        </a>
+      )}
+      {address && (
+        <button type="button" onClick={copy} aria-label={`Copy ${email ?? link?.label}`} title="Copy" className={icon}>
+          <Copy aria-hidden className="size-4" />
+        </button>
+      )}
+    </li>
   );
 }
 
@@ -265,7 +352,9 @@ function EventItem({ event: e }: { event: EventRow }) {
   const where = e.place ?? DISCLOSURE[e.disclosure];
   const meta = [e.type ?? (e.category ? EVENT_CATEGORY[e.category] : null), [where, e.city].filter(Boolean).join(", ")].filter(Boolean).join(" · ");
   const deadline = e.deadlines.toSorted((a, b) => a.dueAt.localeCompare(b.dueAt))[0];
-  const details = e.summary || e.talent || e.contactText;
+  const { about, contacts } = e.details;
+  const contactText = contacts ? [...contacts.people, ...contacts.emails, ...contacts.links.map((l) => l.href)].join(" · ") : null;
+  const details = about || e.talent || contactText;
   return (
     <li className="border-t border-border first:border-t-0">
       <Collapsible>
@@ -307,10 +396,10 @@ function EventItem({ event: e }: { event: EventRow }) {
         {details && (
           <CollapsibleContent>
             <dl className="grid gap-2 border-t border-border bg-nia-surface p-3 text-small sm:grid-cols-[8rem_1fr]">
-              {e.summary && (
+              {about && (
                 <>
                   <dt className="font-semibold text-muted-foreground">About</dt>
-                  <dd className="text-foreground"><LinkedText text={e.summary} /></dd>
+                  <dd className="text-foreground"><LinkedText text={about} /></dd>
                 </>
               )}
               {e.talent && (
@@ -319,10 +408,10 @@ function EventItem({ event: e }: { event: EventRow }) {
                   <dd className="text-foreground"><LinkedText text={e.talent} /></dd>
                 </>
               )}
-              {e.contactText && (
+              {contactText && (
                 <>
                   <dt className="font-semibold text-muted-foreground">Contacts</dt>
-                  <dd className="break-words text-foreground"><LinkedText text={e.contactText} /></dd>
+                  <dd className="break-words text-foreground"><LinkedText text={contactText} /></dd>
                 </>
               )}
             </dl>

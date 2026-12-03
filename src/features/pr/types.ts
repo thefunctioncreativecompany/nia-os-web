@@ -1,3 +1,5 @@
+import type { EventDetails } from "./event-details";
+
 // NiaPR: what the PR screens show (20261130000000_pr_directory.sql). Shared by the server loaders
 // (data.ts) and the client screens, so nothing here reads the database.
 
@@ -57,8 +59,8 @@ export type EventRow = {
   rsvpUrl: string | null;
   rsvpStatus: "open" | "closed" | "invite_only" | "apply" | "waitlist" | null;
   talent: string | null;
-  summary: string | null;
-  contactText: string | null;
+  /** About, Contacts and links, tidied (event-details.ts): nothing the panel already shows twice. */
+  details: EventDetails;
   parent: { id: string; name: string } | null;
   children: number;
   deadlines: { kind: string; dueAt: string }[];
