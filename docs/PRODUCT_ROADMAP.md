@@ -150,7 +150,8 @@ From beta testers, November 2026 (full list and permissions: [FEEDBACK.md](FEEDB
 | Other UI | Recharts, react-day-picker, d3-time, cmdk, Sonner, Vaul, react-easy-crop |
 | Notifications | web-push 3.6.7 (sends desktop notices through the browser's own push service: Google's for Chrome and Edge, Apple's for Safari; `src/lib/push.ts`) |
 | Text editing | TipTap 3.32.2 (formatting as you type, saved as Markdown; `@tiptap/extension-mention` and `@tiptap/suggestion` for @mentions in comments; `src/components/nia/rich-text-editor.tsx`) |
-| Video | Remotion (template tutorials, demo films); ElevenLabs voice-over (demo films only) |
+| Video | Remotion (template tutorials, demo films); ElevenLabs voice-over (demo films) |
+| Voice | ElevenLabs SDK (`@elevenlabs/elevenlabs-js`), server only (`src/lib/elevenlabs.ts`); nothing in the app uses it yet |
 | Testing | Vitest; GitHub Actions runs types, lint and tests on every pull request (`.github/workflows/checks.yml`); Playwright MCP (headless Chrome checks); ESLint with Nia's design rules (`lint/nia-design-rules.mjs`) |
 | Security | Zod 4 checks every server action's input (`src/lib/schemas.ts`); pictures downloaded on the server (Explore's trailer stills, Instagram covers) are capped at 50 MB and 100 megapixels, refuse redirects and come only from allowed places (`src/lib/fetch-image.ts`); Vercel resizes Supabase pictures from Nia's own project only |
 | AI | Claude API (`@anthropic-ai/sdk`, `claude-opus-5-5`, structured output, the API's own fallback model when a request is declined) for a meeting's suggested changes (`src/features/meetings/propose.ts`); the Copilot and agents later |
@@ -163,6 +164,7 @@ From beta testers, November 2026 (full list and permissions: [FEEDBACK.md](FEEDB
 | Supabase | Database, sign-in, files, live updates | Live |
 | Google | Sign in with Google; Calendar and Meet for booking production meetings (`src/lib/google.ts`, its own "Nia calendar" client; free) | Sign-in live; Calendar live, in Google's Testing mode (only test users added in Google Cloud can connect) until Google verifies the app |
 | Resend | Auth emails and project invites | Live |
+| ElevenLabs | Voice (text to speech) | Set up: key in `.env.local` and Vercel; no feature uses it yet |
 | Anthropic (Claude API) | A meeting's suggested changes (Meetings step 2) | Built, off until an `ANTHROPIC_API_KEY` is added |
 | Browser push services (Google, Apple, Microsoft) | Desktop notifications when Nia is closed: Nia sends to the address each browser gives (keys `NEXT_PUBLIC_VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY`); a Supabase database webhook on new notifications calls `/api/push` (`PUSH_WEBHOOK_SECRET`) | Live 2026-11-27 (tested in the Safari app with Nia quit) |
 | PostHog | Product analytics, session replay | Live, waiting on first recordings |
