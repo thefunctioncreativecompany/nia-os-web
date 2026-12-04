@@ -117,7 +117,8 @@ From beta testers, November 2026 (full list and permissions: [FEEDBACK.md](FEEDB
 | Hosting | Vercel (deploys from `main`), GitHub |
 | Documents | jsPDF + jspdf-autotable (PDF), docx (Word), pdf.js (reading PDFs), mammoth (reading Word meeting notes) |
 | Other UI | Recharts, react-day-picker, d3-time, cmdk, Sonner, Vaul, react-easy-crop |
-| Video | Remotion (template tutorials, demo films); ElevenLabs voice-over (demo films only) |
+| Video | Remotion (template tutorials, demo films); ElevenLabs voice-over (demo films) |
+| Voice | ElevenLabs SDK (`@elevenlabs/elevenlabs-js`), server only (`src/lib/elevenlabs.ts`); nothing in the app uses it yet |
 | Testing | Vitest; Playwright MCP (headless Chrome checks); ESLint |
 | Security | Zod 4 checks every server action's input (`src/lib/schemas.ts`); pictures downloaded on the server are capped at 50 MB and 100 megapixels, refuse redirects and come only from Nia, its own Supabase project, YouTube thumbnails and Wikimedia Commons (`src/lib/fetch-image.ts`) |
 | AI | Claude API (`@anthropic-ai/sdk`, `claude-opus-5-5`, structured output, the API's own fallback model when a request is declined) for a meeting's suggested changes (`src/features/meetings/propose.ts`); the Copilot and agents later |
@@ -129,6 +130,7 @@ From beta testers, November 2026 (full list and permissions: [FEEDBACK.md](FEEDB
 | Supabase | Database, sign-in, files, live updates | Live |
 | Google | Sign in with Google; Calendar and Meet for booking production meetings (`src/lib/google.ts`, its own "Nia calendar" client; free) | Sign-in live; Calendar live, in Google's Testing mode (only test users added in Google Cloud can connect) until Google verifies the app |
 | Resend | Auth emails and project invites | Live |
+| ElevenLabs | Voice (text to speech) | Set up: key in `.env.local` and Vercel; no feature uses it yet |
 | PostHog | Product analytics, session replay | Live, waiting on first recordings |
 | TMDB | Explore posters and credits (free API during the private beta) | Beta; commercial licence before charging |
 | Wikidata, Wikimedia Commons | Explore credits and film people's photos (credited) | Live |
