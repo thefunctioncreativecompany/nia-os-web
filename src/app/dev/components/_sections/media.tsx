@@ -28,6 +28,8 @@ import { StatusBadge } from "@/components/nia/status-badge";
 import { StoryboardGrid } from "@/components/nia/storyboard-grid";
 import { TimeSlots } from "@/components/nia/time-slots";
 import { TimeWheel, type TimeValue } from "@/components/nia/time-wheel";
+import { DeliverablesField } from "@/components/projects/project-details";
+import type { Deliverable } from "@/lib/projects";
 import { GalleryCard, GallerySection } from "../_gallery";
 
 // Fixed "today" so the prerendered calendar doesn't read the clock.
@@ -40,6 +42,7 @@ export function AdvancedPickersSection() {
   const [color, setColor] = useState("#FF5D6F");
   const [duration, setDuration] = useState(150);
   const [crew, setCrew] = useState(["maya", "elias"]);
+  const [deliverables, setDeliverables] = useState<Deliverable[]>([{ what: "Campaign film", count: 1, frame: "2.39:1" }]);
 
   return (
     <GallerySection
@@ -97,6 +100,10 @@ export function AdvancedPickersSection() {
             { id: "sarah", name: "Sarah Connor", role: "Producer" },
           ]}
         />
+      </GalleryCard>
+
+      <GalleryCard title="7. Deliverable frame picker" description="Each shape previewed as an outline.">
+        <DeliverablesField value={deliverables} readOnly={false} onSave={async (next) => setDeliverables(next)} />
       </GalleryCard>
     </GallerySection>
   );
