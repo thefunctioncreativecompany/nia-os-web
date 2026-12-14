@@ -8,7 +8,7 @@ import { AlertCircle, Check, Pause, Play, RotateCcw, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
-import { DURATION, EASE_OUT } from "@/lib/motion";
+import { DURATION, EASE_OUT, PRESS } from "@/lib/motion";
 import { cn } from "@/lib/utils";
 import { motionTokens } from "@/components/arc/motion-tokens";
 
@@ -177,7 +177,7 @@ function Thumbnail({ name, src, reduce }: { name: string; src: string; reduce: b
             type="button"
             aria-label={`Preview ${name}`}
             onClick={() => setOpen(true)}
-            whileTap={reduce ? undefined : { scale: 0.94 }}
+            whileTap={reduce ? undefined : PRESS}
             transition={motionTokens.spring.snappy}
             className="relative size-9 shrink-0 overflow-hidden rounded-lg bg-muted ring-1 ring-border/70 outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
           >
@@ -246,7 +246,7 @@ function Voice({ name, src, reduce }: { name: string; src: string; reduce: boole
           if (node.paused) void node.play().catch(() => {});
           else node.pause();
         }}
-        whileTap={reduce ? undefined : { scale: 0.94 }}
+        whileTap={reduce ? undefined : PRESS}
         transition={motionTokens.spring.snappy}
         className="grid size-9 shrink-0 place-items-center rounded-full bg-nia-blue text-nia-blue-foreground outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
       >

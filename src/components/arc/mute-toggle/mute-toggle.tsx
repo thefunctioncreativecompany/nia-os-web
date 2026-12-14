@@ -4,7 +4,7 @@ import { useId, useState } from "react";
 import { m, useReducedMotion } from "framer-motion";
 import type { Transition } from "framer-motion";
 import { buttonVariants } from "@/components/ui/button";
-import { DURATION, EASE_OUT } from "@/lib/motion";
+import { DURATION, EASE_OUT, PRESS } from "@/lib/motion";
 import { cn } from "@/lib/utils";
 import { motionTokens } from "../motion-tokens";
 
@@ -69,7 +69,7 @@ export function MuteToggle({ muted, onMutedChange, label = "Mute", variant = "ou
       type="button"
       aria-pressed={muted}
       aria-label={label}
-      whileTap={reduce ? undefined : { scale: 0.92 }}
+      whileTap={reduce ? undefined : PRESS}
       transition={SPRING}
       onClick={() => onMutedChange(!muted)}
       className={cn(buttonVariants({ variant, size: "icon" }), muted ? "text-muted-foreground" : "text-foreground", className)}
