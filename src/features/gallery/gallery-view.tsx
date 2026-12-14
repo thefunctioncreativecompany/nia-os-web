@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import { ChevronLeft, ChevronRight, Download, FileText, Music, X } from "lucide-react";
 import { toast } from "sonner";
 
@@ -72,9 +73,9 @@ export function GalleryView({ gallery }: { gallery: Gallery }) {
           <ul className="grid grid-cols-2 gap-1 sm:grid-cols-4">
             {stills.map((file, i) => (
               <li key={file.id} className="group relative">
-                <button type="button" aria-label={`Open ${file.name}`} onClick={() => setViewing(i)} className="block aspect-[3/4] w-full overflow-hidden rounded-sm bg-muted outline-none focus-visible:ring-3 focus-visible:ring-ring/50">
-                  {/* eslint-disable-next-line @next/next/no-img-element -- private files use short-lived links, which the image optimiser would cache */}
-                  <img src={file.thumbUrl ?? file.url} alt={file.name} loading="lazy" className="size-full object-cover transition-transform duration-base ease-out group-hover:scale-[1.02]" />
+                <button type="button" aria-label={`Open ${file.name}`} onClick={() => setViewing(i)} className="relative block aspect-[3/4] w-full overflow-hidden rounded-sm bg-muted outline-none focus-visible:ring-3 focus-visible:ring-ring/50">
+                  {/* Resized to the tile by Vercel (next.config.ts), the first row straight away. */}
+                  <Image src={file.thumbUrl ?? file.url} alt={file.name} fill sizes="(min-width: 640px) 25vw, 50vw" priority={i < 4} className="object-cover transition-transform duration-base ease-out group-hover:scale-[1.02]" />
                 </button>
                 <a href={downloadHref(file)} aria-label={`Download ${file.name}`} className={`${round} absolute top-1.5 right-1.5 opacity-0 transition-opacity duration-fast group-hover:opacity-100 focus-visible:opacity-100 [@media(hover:none)]:hidden`}>
                   <Download className="size-4" />
@@ -130,8 +131,9 @@ export function GalleryView({ gallery }: { gallery: Gallery }) {
           <DialogDescription className="sr-only">Left and right arrows move between stills.</DialogDescription>
           {still && (
             <div className="relative flex max-h-[86svh] items-center justify-center">
-              {/* eslint-disable-next-line @next/next/no-img-element -- see above */}
-              <img src={still.url} alt={still.name} className="max-h-[86svh] w-auto rounded-lg object-contain" />
+              {/* The 1,600px copy, not the 2-6 MB original: Download gives the original. */}
+              {/* eslint-disable-next-line @next/next/no-img-element -- full size in the viewer, its shape unknown ahead */}
+              <img src={still.thumbUrl ?? still.url} alt={still.name} className="max-h-[86svh] w-auto rounded-lg object-contain" />
               <a href={downloadHref(still)} aria-label={`Download ${still.name}`} className={`${round} absolute top-3 left-3`}>
                 <Download className="size-4" />
               </a>

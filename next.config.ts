@@ -20,6 +20,11 @@ const nextConfig: NextConfig = {
     remotePatterns: [
       // Nia's own Supabase project only, so other projects' pictures can't use Nia's allowance.
       ...(SUPABASE_HOST ? [{ protocol: "https" as const, hostname: SUPABASE_HOST, pathname: "/storage/v1/object/public/**" }] : []),
+      // Private project files through their signed links (final assets grids and the gallery
+      // link, 2026-12-14): tiles arrive at their size as AVIF/WebP instead of 600-800 KB JPEGs,
+      // and Vercel keeps the resized copy, so Supabase sends each picture once. The links stay
+      // the same for 45 minutes (src/lib/file-links.ts), which is what lets the copy be reused.
+      ...(SUPABASE_HOST ? [{ protocol: "https" as const, hostname: SUPABASE_HOST, pathname: "/storage/v1/object/sign/**" }] : []),
       { protocol: "https", hostname: "i.ytimg.com", pathname: "/vi/**" },
       // Film people's free photos on Wikimedia Commons (Explore's Cast & Crew), loaded unoptimized.
       { protocol: "https", hostname: "upload.wikimedia.org", pathname: "/wikipedia/commons/**" },
