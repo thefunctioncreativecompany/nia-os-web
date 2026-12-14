@@ -81,8 +81,10 @@ Design:
   Nia's AI writes for users. No em dashes in copy; ranges (9–5) and the "—" empty-field mark stay.
 - Motion: `fast` 150ms, `base` 250ms, `slow` 400ms, ease-out on enter, no loops, respect reduced
   motion. Only modals/panels, the saved tick, cards settling, the card hover sweep, workflow covers
-  (steps arriving once, the line drawing on hover; Ika, 2026-11-10), Copilot highlights and
-  onboarding slides animate.
+  (steps arriving once, the line drawing on hover; Ika, 2026-11-10), Copilot highlights,
+  onboarding slides and presses animate. Follow the beUI motion guide (Ika, 2026-12-14): presses
+  use `PRESS` (97%, `SPRING_PRESS`), things moving on screen `EASE_IN_OUT`, sliding highlights
+  `SPRING_LAYOUT`, all from `src/lib/motion.ts`; frequent motion under 300ms.
 - Theme tokens (`src/app/globals.css`): colors `foreground`/`primary` (near-black), `nia-blue`
   (the accent, + `nia-blue-foreground`), neutral greys (`muted`, `muted-foreground`, `border`, `secondary`, `accent`);
   fonts `font-sans` (Geist, everything), `font-wordmark` (the "NIA" mark); `font-serif` and `font-mono`
@@ -329,6 +331,11 @@ Navbar (NAVBAR_BUILD.md): N0 decisions logged, Figma frames pending (built from 
 Design boards meanwhile, Ika 2026-11-08). N1–N3 done 2026-11-08: on desktop a 4rem frosted bar
 (`glass-bar`, `nav-edge` blur strip) that stays at the top, tabs left, search pill and round +
 in the middle, avatar right; phones unchanged. Next: N4 "Try" ideas, N5 gallery and fallbacks.
+
+Motion (2026-12-14, PR #38): beUI micro-interactions (download, share, save status, refresh,
+mute, delete, upload rows) are on `main`, and all interactive motion follows the beUI motion
+guide: one press everywhere (`Button` included, none under reduced motion), real ease-in-out,
+layout glides at 250ms. Presses not yet tried by hand on the live site.
 
 Milestone 5 — Copilot: not started.
 
