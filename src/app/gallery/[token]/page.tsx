@@ -18,8 +18,19 @@ export async function generateMetadata({ params }: PageProps<"/gallery/[token]">
   await connection();
   const { token } = await params;
   const head = await galleryHead(token);
-  const title = head ? head.title || "Final assets" : "Link off · Nia OS";
-  return { title, robots: { index: false, follow: false }, openGraph: { title, siteName: "Nia OS" }, twitter: { card: "summary", title } };
+  if (!head) return { title: "Link off · Nia OS", robots: { index: false, follow: false } };
+  const title = head.title || "Final assets";
+  const description = head.owner_name ? `Final assets shared by ${head.owner_name}` : "Final assets";
+  // The project's cover as the link's picture (Ika, 2026-12-14), like its share link; the NIA card
+  // when it has none.
+  const images = [head.cover_url ? { url: head.cover_url, width: 1600, height: 842, alt: title } : { url: "/brand/share-preview.png", width: 1200, height: 630, alt: "Nia OS" }];
+  return {
+    title,
+    description,
+    robots: { index: false, follow: false },
+    openGraph: { title, description, siteName: "Nia OS", type: "website", images },
+    twitter: { card: "summary_large_image", title, description, images },
+  };
 }
 
 export default function Page({ params }: PageProps<"/gallery/[token]">) {

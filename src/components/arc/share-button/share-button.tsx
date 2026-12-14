@@ -31,7 +31,10 @@ export interface ShareButtonProps {
   /** The pill's words. Default: "Share" */
   label?: string;
   variant?: "default" | "outline" | "secondary" | "ghost";
-  size?: "pill" | "md" | "compact" | "sm";
+  /** `icon`: a round button with the share mark alone (pass `label=""` and `ariaLabel`). */
+  size?: "pill" | "md" | "compact" | "sm" | "icon";
+  /** Names an icon-only button for screen readers. */
+  ariaLabel?: string;
   /** Which way the fan opens. Default: "top" */
   side?: "top" | "bottom";
   disabled?: boolean;
@@ -72,7 +75,7 @@ function Bubble({ ref, style, ...props }: HTMLMotionProps<"button"> & { ref?: Re
   return <m.button ref={ref} inert={!isPresent} style={{ ...style, pointerEvents: isPresent ? "auto" : "none" }} {...props} />;
 }
 
-export function ShareButton({ actions, label = "Share", variant = "outline", size = "pill", side = "top", disabled, fullWidth, className }: ShareButtonProps) {
+export function ShareButton({ actions, label = "Share", ariaLabel, variant = "outline", size = "pill", side = "top", disabled, fullWidth, className }: ShareButtonProps) {
   const reduce = useReducedMotion() ?? false;
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState<string | null>(null);
@@ -231,7 +234,7 @@ export function ShareButton({ actions, label = "Share", variant = "outline", siz
         type="button"
         disabled={disabled}
         aria-expanded={actions.length > 1 ? open : undefined}
-        aria-label={open ? "Close" : undefined}
+        aria-label={open ? "Close" : ariaLabel}
         whileTap={reduce ? undefined : PRESS}
         transition={motionTokens.spring.snappy}
         // With one action there's nothing to choose: pressing does it.
