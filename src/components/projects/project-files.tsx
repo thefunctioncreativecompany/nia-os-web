@@ -119,6 +119,9 @@ function send(file: File, path: string, token: string, onProgress: (p: number) =
     xhr.setRequestHeader("Authorization", `Bearer ${token}`);
     xhr.setRequestHeader("apikey", process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY!);
     xhr.setRequestHeader("x-upsert", "false");
+    // Kept by the browser for the hour its link lasts (the library's own uploads do this; without
+    // it Storage marks the file no-cache and a picture is checked again on every view).
+    xhr.setRequestHeader("cache-control", "max-age=3600");
     xhr.setRequestHeader("Content-Type", file.type || "application/octet-stream");
     xhr.upload.onprogress = (e) => e.lengthComputable && onProgress(e.loaded / e.total);
     xhr.onload = () => (xhr.status < 300 ? resolve() : reject(new Error(JSON.parse(xhr.responseText || "{}").message || `Upload failed (${xhr.status})`)));
