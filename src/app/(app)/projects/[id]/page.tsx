@@ -97,7 +97,7 @@ async function ProjectPage({ params }: Pick<PageProps<"/projects/[id]">, "params
         documents={<ProjectDocuments projectId={id} documents={documents} uploads={files} icons={ICONS} canEdit={canEdit} isOwner={role === "owner"} userId={userId} now={now} />}
         gear={<ProjectGear projectId={id} entries={gear} canEdit={canEdit} />}
         meetings={meetingsSection}
-        finals={<ProjectFinalAssets files={files} canEdit={canEdit} now={now} />}
+        finals={<ProjectFinalAssets projectId={id} title={project.title} files={files} canEdit={canEdit} isOwner={role === "owner"} now={now} />}
         files={
           // One gallery for the tab: references (in folders) and, by Type, the project's other files.
           <ProjectReferences projectId={id} files={files.filter((f) => f.tag !== "final")} canEdit={canEdit} now={now} />

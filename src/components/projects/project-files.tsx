@@ -21,7 +21,7 @@ import { openUpgrade } from "@/components/nia/upgrade-dialog";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { ViewAll } from "@/components/nia/view-all";
-import { FileShareButton } from "./file-share-button";
+import { GalleryShareButton } from "./gallery-share-button";
 import { AttachmentRow, type AttachmentStatus } from "@/components/nia/attachment-row";
 import { motionTokens } from "@/components/arc/motion-tokens";
 import { DeleteButton } from "@/components/arc/delete-button/delete-button";
@@ -525,7 +525,6 @@ function FileGroups({ files, canEdit, now, remove, retag, picking }: { files: Pr
 
   const actions = (file: ProjectFile) => (
     <span className="flex shrink-0 items-center gap-1">
-      <FileShareButton file={file} tab="overview" />
       {file.url && (
         <Button asChild variant="ghost" size="icon-sm" aria-label={`Download ${file.name}`}>
           <a href={`${file.url}&download=${encodeURIComponent(file.name)}`}>
@@ -571,15 +570,18 @@ function FileGroups({ files, canEdit, now, remove, retag, picking }: { files: Pr
     </li>
   );
 
+  // Each kind under its name only when there's more than one kind; no counts (Ika, 2026-12-14:
+  // the number shows on the shared gallery).
+  const kinds = (["image", "document", "audio", "video"] as const).filter((k) => of(k).length > 0).length;
   const group = (title: string, count: number, body: React.ReactNode, action?: React.ReactNode) =>
     count > 0 && (
       <div className="flex flex-col gap-2">
-        <div className="flex items-center justify-between gap-3">
-          <h3 className="text-small font-bold text-muted-foreground">
-            {title} · {count}
-          </h3>
-          {action}
-        </div>
+        {(kinds > 1 || action) && (
+          <div className="flex items-center justify-between gap-3">
+            {kinds > 1 ? <h3 className="text-small font-bold text-muted-foreground">{title}</h3> : <span />}
+            {action}
+          </div>
+        )}
         {body}
       </div>
     );
@@ -664,7 +666,6 @@ function FileGroups({ files, canEdit, now, remove, retag, picking }: { files: Pr
               {/* eslint-disable-next-line @next/next/no-img-element -- see above */}
               <img src={stills[viewing].thumbUrl ?? stills[viewing].url!} alt={stills[viewing].name} className="max-h-[86svh] w-auto rounded-lg object-contain" />
               <span className="absolute top-3 left-3 flex gap-2">
-                <FileShareButton file={stills[viewing]} tab="overview" side="bottom" variant="secondary" />
                 <a
                   href={`${stills[viewing].url}&download=${encodeURIComponent(stills[viewing].name)}`}
                   aria-label={`Download ${stills[viewing].name}`}
@@ -709,15 +710,19 @@ function FileGroups({ files, canEdit, now, remove, retag, picking }: { files: Pr
 }
 
 /** The project's final assets, under its description; hidden until a file is tagged final. */
-export function ProjectFinalAssets({ files, canEdit, now }: { files: ProjectFile[]; canEdit: boolean; now: number }) {
+export function ProjectFinalAssets({ projectId, title, files, canEdit, isOwner, now }: { projectId: string; title: string; files: ProjectFile[]; canEdit: boolean; isOwner: boolean; now: number }) {
   const { live, remove, retag } = useProjectFiles(files);
   const finals = live.filter(isFinal);
   if (finals.length === 0) return null;
   return (
     <section aria-labelledby="final-assets" className="flex flex-col gap-4">
-      <h2 id="final-assets" className="text-subtitle font-semibold text-foreground">
-        Final assets · {finals.length}
-      </h2>
+      {/* One share for the lot, the gallery link (owners only); no count here, the gallery shows it. */}
+      <div className="flex items-center justify-between gap-3">
+        <h2 id="final-assets" className="text-subtitle font-semibold text-foreground">
+          Final assets
+        </h2>
+        {isOwner && <GalleryShareButton projectId={projectId} title={title} />}
+      </div>
       <FileGroups files={finals} canEdit={canEdit} now={now} remove={remove} retag={retag} />
     </section>
   );

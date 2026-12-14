@@ -216,7 +216,7 @@ export function MilestonesFull({
             {groups.map(({ g, list }) => (
               <section key={g} aria-label={GROUP_LABEL[g]} className="pt-4">
                 <h3 className={cn("pb-1 text-small font-semibold", g === "overdue" ? "text-nia-danger" : "text-muted-foreground")}>
-                  {GROUP_LABEL[g]} · {list.length}
+                  {GROUP_LABEL[g]} <span className="text-micro font-normal text-muted-foreground">{list.length}</span>
                 </h3>
                 <ul className="flex flex-col">{list.map((item) => row(item, canEdit))}</ul>
               </section>
@@ -230,7 +230,7 @@ export function MilestonesFull({
                   className="flex w-fit items-center gap-1 rounded-full py-1 text-small font-semibold text-muted-foreground outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50"
                 >
                   <ChevronDown aria-hidden className={cn("size-4 transition-transform duration-fast", !showDone && "-rotate-90")} />
-                  Done · {doneItems.length}
+                  Done <span className="text-micro font-normal text-muted-foreground">{doneItems.length}</span>
                 </button>
                 {showDone && <ul className="flex flex-col">{doneItems.map((item) => row(item, false))}</ul>}
               </div>
