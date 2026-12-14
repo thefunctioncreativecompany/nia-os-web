@@ -6,7 +6,7 @@ import { AnimatePresence, m, useIsPresent, useReducedMotion } from "framer-motio
 import type { HTMLMotionProps, Transition } from "framer-motion";
 import { Check, Share2, X } from "lucide-react";
 import { buttonVariants } from "@/components/ui/button";
-import { DURATION, EASE_OUT } from "@/lib/motion";
+import { DURATION, EASE_OUT, PRESS } from "@/lib/motion";
 import { cn } from "@/lib/utils";
 import { motionTokens } from "../motion-tokens";
 
@@ -232,7 +232,7 @@ export function ShareButton({ actions, label = "Share", variant = "outline", siz
         disabled={disabled}
         aria-expanded={actions.length > 1 ? open : undefined}
         aria-label={open ? "Close" : undefined}
-        whileTap={reduce ? undefined : { scale: 0.96 }}
+        whileTap={reduce ? undefined : PRESS}
         transition={motionTokens.spring.snappy}
         // With one action there's nothing to choose: pressing does it.
         onClick={() => (open ? close() : actions.length === 1 ? void actions[0].run() : setOpen(true))}

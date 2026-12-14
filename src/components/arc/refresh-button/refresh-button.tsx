@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, animate, m, useMotionValue, useReducedMotion } from "framer-motion";
 import type { AnimationPlaybackControls, Transition } from "framer-motion";
-import { DURATION, EASE_OUT } from "@/lib/motion";
+import { DURATION, EASE_OUT, PRESS } from "@/lib/motion";
 import { cn } from "@/lib/utils";
 import { motionTokens } from "../motion-tokens";
 import { MorphText } from "../split-button/split-button";
@@ -112,7 +112,7 @@ export function RefreshButton({ onRefresh, labels, confirm = true, look = "outli
       type="button"
       disabled={disabled}
       aria-busy={phase === "refreshing" || phase === "settling" || undefined}
-      whileTap={reduce || phase !== "idle" ? undefined : { scale: 0.96 }}
+      whileTap={reduce || phase !== "idle" ? undefined : PRESS}
       transition={POP}
       onClick={() => {
         if (phase === "idle") void refresh();

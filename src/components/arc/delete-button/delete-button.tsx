@@ -4,7 +4,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { AnimatePresence, m, useReducedMotion } from "framer-motion";
 import type { Transition } from "framer-motion";
 import { Check, Trash2, X } from "lucide-react";
-import { DURATION, EASE_OUT } from "@/lib/motion";
+import { DURATION, EASE_OUT, PRESS } from "@/lib/motion";
 import { cn } from "@/lib/utils";
 import { motionTokens } from "../motion-tokens";
 
@@ -149,7 +149,7 @@ export function DeleteButton({ onDelete, onDeleted, label = "Delete", question, 
             disabled={disabled}
             aria-label={label}
             onClick={() => go("confirm")}
-            whileTap={reduce ? undefined : { scale: 0.9 }}
+            whileTap={reduce ? undefined : PRESS}
             className="inline-flex size-8 shrink-0 items-center justify-center rounded-full text-muted-foreground outline-none transition-colors duration-fast hover:bg-muted hover:text-nia-danger focus-visible:ring-3 focus-visible:ring-inset focus-visible:ring-ring/50 [&_svg]:size-4"
             {...face}
           >

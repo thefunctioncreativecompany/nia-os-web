@@ -6,6 +6,7 @@ import type { CSSProperties, HTMLAttributes, ReactNode } from "react";
 import { AnimatePresence, LayoutGroup, m, useReducedMotion } from "framer-motion";
 import type { HTMLMotionProps, MotionProps, Transition, Variants } from "framer-motion";
 import { X } from "lucide-react";
+import { PRESS } from "@/lib/motion";
 import { motionTokens } from "../lib/motion-tokens";
 import styles from "./card.module.css";
 
@@ -181,7 +182,7 @@ export function Card({ title, description, media, action, avatar, meta, status, 
               } : { initial: { opacity: 0 }, animate: { opacity: 1 }, exit: { opacity: 0, transition: fade }, transition: fade })}
             >
               {media ? <m.div className={styles.media} {...shared("media", "panel")}><m.div className={styles.zoom} initial={{ scale: hovered && !reduced ? ZOOM : 1 }} animate={{ scale: 1 }} transition={grow}>{media}</m.div></m.div> : null}
-              <m.span className={styles.closeSlot} initial={reduced ? { opacity: 0 } : { opacity: 0, scale: .9 }} animate={returning ? { opacity: 0, scale: .9 } : { opacity: 1, scale: 1 }} transition={returning ? fade : reduced ? fade : closeIn}><Dialog.Close asChild><m.button type="button" className={styles.close} aria-label="Close quick look" whileTap={reduced ? undefined : { scale: .94 }} transition={spring.snappy}><X width={16} height={16} strokeWidth={1.75} aria-hidden="true" /></m.button></Dialog.Close></m.span>
+              <m.span className={styles.closeSlot} initial={reduced ? { opacity: 0 } : { opacity: 0, scale: .9 }} animate={returning ? { opacity: 0, scale: .9 } : { opacity: 1, scale: 1 }} transition={returning ? fade : reduced ? fade : closeIn}><Dialog.Close asChild><m.button type="button" className={styles.close} aria-label="Close quick look" whileTap={reduced ? undefined : PRESS}><X width={16} height={16} strokeWidth={1.75} aria-hidden="true" /></m.button></Dialog.Close></m.span>
               <div className={styles.content}>
                 <Dialog.Title asChild><m.h2 className={styles.title} {...shared("title", "panel")}>{title}</m.h2></Dialog.Title>
                 {description ? <Dialog.Description asChild><m.p className={styles.description} {...shared("description", "panel", "position")}>{description}</m.p></Dialog.Description> : null}
