@@ -15,6 +15,10 @@ import { googleConfigured } from "@/lib/google";
 import { ProjectFinalAssets } from "@/components/projects/project-files";
 import { ProjectInspiration, ProjectReferences } from "@/components/projects/project-inspiration-lazy";
 import { Comments } from "@/components/nia/comments";
+import { ProjectGear } from "@/components/projects/project-gear";
+import { listProjectGear } from "@/features/gear/data";
+import { createClient } from "@/lib/supabase/server";
+import { connection } from "next/server";
 import { everyTemplate } from "@/features/templates/catalog";
 import type { ProjectSignals } from "@/features/explore/match";
 import type { Project } from "@/lib/projects";
@@ -56,7 +60,7 @@ export default function Page({ params }: PageProps<"/projects/[id]">) {
 
 async function ProjectPage({ params }: Pick<PageProps<"/projects/[id]">, "params">) {
   const { id } = await params;
-  const [{ project, role, now, userId }, activity, people, documents, files, extras, meetings] = await Promise.all([
+  const [{ project, role, now, userId }, activity, people, documents, files, extras, meetings, gear] = await Promise.all([
     getProject(id),
     listActivity({ projectId: id, limit: 8 }),
     countProjectPeople(id),
@@ -64,6 +68,8 @@ async function ProjectPage({ params }: Pick<PageProps<"/projects/[id]">, "params
     listProjectFiles(id),
     countProjectTabExtras(id),
     listProjectMeetings(id),
+    // Supabase reads the clock, so the page first says it renders per request.
+    connection().then(createClient).then((supabase) => listProjectGear(supabase, id)),
   ]);
   const canEdit = role !== "viewer";
   // Stills tagged Reference (newest first, as listed): Overview shows three, the tab counts them all.
@@ -86,9 +92,10 @@ async function ProjectPage({ params }: Pick<PageProps<"/projects/[id]">, "params
         project={project}
         role={role}
         canEdit={canEdit}
-        counts={{ crew: project.crew.length, documents: documents.length + files.filter(isUploadedDocument).length, references: stills.length + extras.references, comments: extras.comments }}
+        counts={{ crew: project.crew.length, gear: gear.length, documents: documents.length + files.filter(isUploadedDocument).length, references: stills.length + extras.references, comments: extras.comments }}
         referencePreview={stills}
         documents={<ProjectDocuments projectId={id} documents={documents} uploads={files} icons={ICONS} canEdit={canEdit} isOwner={role === "owner"} userId={userId} now={now} />}
+        gear={<ProjectGear projectId={id} entries={gear} canEdit={canEdit} />}
         meetings={meetingsSection}
         finals={<ProjectFinalAssets files={files} canEdit={canEdit} now={now} />}
         files={

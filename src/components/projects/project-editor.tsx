@@ -108,7 +108,7 @@ function DurationField({ value, readOnly, onSave }: { value: string; readOnly: b
 
 // The project page (Figma 824:23124, Ika 2026-10-19; since 2026-11-12 variation 2 of the project
 // page board, "Cover hero with section tabs", built as drawn): the cover across the page with the
-// title, Edit details and Share project on it; tabs under it (Overview, Crew & talent, Documents,
+// title, Edit details and Share project on it; tabs under it (Overview, Crew & talent, Gear, Documents,
 // References, Comments, Activity, kept in the address as ?tab=). Overview: the description, final
 // assets, notes and Key milestones on the left, the details and meetings in a card on the right,
 // then the references across the whole page.
@@ -121,6 +121,7 @@ export function ProjectEditor({
   referencePreview,
   finals,
   documents,
+  gear,
   meetings,
   files,
   inspiration,
@@ -138,6 +139,8 @@ export function ProjectEditor({
   finals?: React.ReactNode;
   /** The Documents tab. */
   documents: React.ReactNode;
+  /** The Gear tab. */
+  gear?: React.ReactNode;
   /** Meetings, under Details on Overview (Ika, 2026-11-18); editors only. */
   meetings?: React.ReactNode;
   /** The References tab: Files & references, then Explore references and suggestions. */
@@ -523,6 +526,7 @@ export function ProjectEditor({
           </div>
         )}
         {tab === "crew" && <CrewSection crew={project.crew} canEdit={canEdit} directoryHref={`/projects/${project.id}/crew`} />}
+        {tab === "gear" && gear}
         {tab === "documents" && documents}
         {tab === "references" && (
           <>

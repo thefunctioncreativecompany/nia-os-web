@@ -102,7 +102,7 @@ let cache: Loaded | null = null;
 async function load(): Promise<Result[]> {
   if (cache && Date.now() - cache.at < FRESH_MS) return cache.results;
   const supabase = createClient();
-  const [projects, documents, files, templates, explore, pr, meetings] = await Promise.all([
+  const [projects, documents, files, templates, explore, pr, meetings, gear] = await Promise.all([
     supabase.from("projects").select("id, title, production_type, stage, director, genres, description, cover_url, updated_at, client, crew").is("deleted_at", null).order("updated_at", { ascending: false }).limit(300),
     supabase.from("documents").select("id, template_code, title, status, updated_at, project:projects(id, title)").is("deleted_at", null).order("updated_at", { ascending: false }).limit(300),
     supabase.from("project_files").select("id, name, kind, tag, size, path, thumb_path, created_at, project:projects(id, title), folder:project_reference_folders(name)").is("deleted_at", null).order("created_at", { ascending: false }).limit(300),
@@ -111,7 +111,14 @@ async function load(): Promise<Result[]> {
     supabase.rpc("pr_has_directory").then(({ data }) => data === true, () => false),
     // Meetings (docs/MEETINGS_SPEC.md): only the editors of a project get any; none before the migration.
     supabase.from("meetings").select("id, title, held_on, source_app, attendees, created_at, project:projects(id, title)").is("deleted_at", null).order("created_at", { ascending: false }).limit(300),
+    // Gear on each project (basic Gear, 2026-12-14): a project is found by the kit on its list.
+    supabase.from("project_gear").select("project_id, gear:gear(name, brand)").is("deleted_at", null).limit(2000),
   ]);
+  const gearWords = new Map<string, string>();
+  for (const g of gear.data ?? []) {
+    const item = g.gear as unknown as { name: string; brand: string | null } | null;
+    if (item) gearWords.set(g.project_id, `${gearWords.get(g.project_id) ?? ""} ${item.brand ?? ""} ${item.name}`);
+  }
   // Studios, cast & crew and each title's studios, only for people with Explore.
   const index: ExploreSearchIndex | null = explore ? await loadExploreSearchIndex().catch(() => null) : null;
   type Ref = { id: string; title: string } | null;
@@ -123,7 +130,7 @@ async function load(): Promise<Result[]> {
       kind: "project",
       title: p.title || "Untitled project",
       meta: [p.production_type, p.stage].filter(Boolean).join(" · "),
-      words: `${p.client ?? ""} ${(Array.isArray(p.crew) ? (p.crew as { name: string }[]) : []).map((c) => c.name).join(" ")} ${p.genres}`,
+      words: `${p.client ?? ""} ${(Array.isArray(p.crew) ? (p.crew as { name: string }[]) : []).map((c) => c.name).join(" ")} ${p.genres} ${gearWords.get(p.id) ?? ""}`,
       href: `/projects/${p.id}`,
       at: p.updated_at,
       project: { title: p.title, type: p.production_type, stage: p.stage, genres: p.genres, director: (Array.isArray(p.crew) ? (p.crew as { role: string; name: string }[]) : []).filter((c) => c.role === "Director").map((c) => c.name).join(", ") || p.director, description: p.description, cover: p.cover_url },
