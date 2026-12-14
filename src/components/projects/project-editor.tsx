@@ -3,7 +3,7 @@
 import { useRef, useState } from "react";
 import Image from "next/image";
 import { useRouter, useSearchParams } from "next/navigation";
-import { Camera, Crop } from "lucide-react";
+import { Camera, Crop, Users } from "lucide-react";
 import { toast } from "sonner";
 
 import { checkCoverFile } from "@/lib/images";
@@ -18,6 +18,8 @@ import { ViewAll } from "@/components/nia/view-all";
 import { Button } from "@/components/ui/button";
 import { EditDetailsDialog } from "@/components/projects/edit-details-dialog";
 import { ShareProjectDialog } from "@/components/projects/share-project-dialog";
+import { ShareButton } from "@/components/arc/share-button/share-button";
+import { copyLinkAction, emailAction, niaUrl, sendAction, useCanSend } from "@/lib/share";
 import { EditableDate } from "@/components/projects/editable-date";
 import { EditableText } from "@/components/projects/editable-text";
 import { BudgetField, CrewSection, DeliverablesField, ShootDatesField } from "@/components/projects/project-details";
@@ -151,6 +153,9 @@ export function ProjectEditor({
   const [project, setProject] = useState(initial);
   const [loaded, setLoaded] = useState(initial);
   const [savedAt, setSavedAt] = useState<number | null>(null);
+  // The share dialog, opened from the Share button's "Invite people".
+  const [sharing, setSharing] = useState(false);
+  const canSendLink = useCanSend();
   // The open tab lives in the address (?tab=comments), so a link can open it and it survives a refresh.
   const params = useSearchParams();
   const asked = params.get("tab");
@@ -357,11 +362,20 @@ export function ProjectEditor({
                 </Button>
               </EditDetailsDialog>
             )}
-            <ShareProjectDialog projectId={project.id} role={role} shareToken={project.shareToken}>
-              <Button type="button">
-                {role === "owner" ? "Share project" : "People with access"}
-              </Button>
-            </ShareProjectDialog>
+            <ShareButton
+              variant="default"
+              actions={[
+                { id: "people", label: role === "owner" ? "Invite people" : "People with access", icon: <Users />, run: () => setSharing(true) },
+                ...(project.shareToken
+                  ? [
+                      copyLinkAction(() => niaUrl(`/share/${project.shareToken}`)),
+                      emailAction(project.title || "A project on Nia", () => niaUrl(`/share/${project.shareToken}`)),
+                      ...(canSendLink ? [sendAction(project.title || "A project on Nia", { url: () => niaUrl(`/share/${project.shareToken}`) })] : []),
+                    ]
+                  : []),
+              ]}
+            />
+            <ShareProjectDialog projectId={project.id} role={role} shareToken={project.shareToken} open={sharing} onOpenChange={setSharing} />
           </div>
         </div>
       </section>

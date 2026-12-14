@@ -1480,3 +1480,12 @@ onboarding's Import profile and Follow creators describe features removed in the
   panel (grey on hover); contacts get Email, Call and Text buttons like Cast & crew; addresses in
   the directory's text are links. An organization opens a right panel: about, where it's based,
   its people, and recent press from Explore's press kits. Not in Figma yet.
+- (2026-11-29) Plain screens (Ika: "keep it as simple as this Vercel screen"). One centred line
+  and one quiet grey link (`PlainScreen`, `src/components/nia/plain-screen.tsx`) for: not found
+  ("This page couldn't be found.", replaces `NotFoundView`), a page that crashed ("Something went
+  wrong.", Try again, with the reference that matches Vercel's log; the error also goes to
+  PostHog error tracking beside the replay), and the last-resort `global-error`. Phones get a
+  one-time "Nia OS works best on a computer for now" with Continue anyway (`PhoneNotice`, in the
+  (app) layout only, so log in, share links and onboarding never show it; hidden from tablet
+  width up; remembered per phone, applied before the page draws so it never flashes). Failed
+  saves and sends stay as short toasts on the page, so no work is lost.

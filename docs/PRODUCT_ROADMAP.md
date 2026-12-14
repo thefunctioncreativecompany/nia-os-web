@@ -57,6 +57,7 @@ stack and the counts.
 | Meetings (steps 2 and 4 of 4) | 🔄 Steps 1 and 3 live (see Live now); step 2 (Claude's suggested changes on Apply) built, off until an `ANTHROPIC_API_KEY` is added | Add the key for step 2; then Gemini notes arriving by themselves (4). `docs/MEETINGS_SPEC.md` |
 | Desktop app | 🔄 Steps 1, offline documents and notifications live 2026-11-24/25; notifications with Nia closed live 2026-11-27 | Safari check (D2, Ika); a downloadable Tauri app only with a reason (D3); phones after desktop (D4) |
 | Notifications (D8) | 🔄 Part 1 live 2026-11-28: new documents, added to a cast or crew, shoot dates, deliverables and budget changes | Part 2 @mentions in comments live 2026-11-28; part 3 in meeting notes and documents live 2026-11-28; part 4 mentions of people outside the project (email via Resend); Inbox messages with the Inbox |
+| Gear (4.8) | 🔄 Tables live, designs on a canvas | Ika picks the designs and moves them to Figma; then the tab and page, Add gear, rental log, no double-booking (`docs/GEAR_SPEC.md`) |
 | Onboarding (1.4) | 🔄 | "How did you hear about us" as an optional tap; "What you can do" as slides (waits on Figma) |
 
 ## Known rough edges
@@ -92,7 +93,7 @@ UB1, PA3–PA5, PA7, PA8.
 
 1. Briefs editable on the platform, formatting kept everywhere (UB2, UB3).
 2. Milestone 4: Locations, then shoot days and the schedule, documents that fill themselves, the
-   Shoot Day screen, Home that knows the next shoot.
+   Shoot Day screen, Home that knows the next shoot, and Gear (planning a shoot's kit, managing it on set).
 3. Production checklists and reminders (Youvanni, FB24–FB26): a checklist for each role from
    practice Nia recommends, reminders tied to the shoot's timeline ("Shoot starts now, here's your
    checklist"), and the run of show reaching everyone on the shoot. Builds on Milestone 4's shoot

@@ -1,6 +1,9 @@
 "use client";
 
-import { Button } from "@/components/ui/button";
+import { startTransition } from "react";
+
+import { RefreshButton } from "@/components/arc/refresh-button/refresh-button";
+import { RETRY_LABELS } from "@/components/nia/crash-screen";
 
 // Shown when a settings tab can't load its data (e.g. the database isn't set up).
 export default function SettingsError({
@@ -18,9 +21,14 @@ export default function SettingsError({
         </h2>
         <p className="text-small leading-normal text-muted-foreground">{error.message}</p>
       </div>
-      <Button type="button" onClick={retry}>
-        Try again
-      </Button>
+      <RefreshButton
+        confirm={false}
+        labels={RETRY_LABELS}
+        onRefresh={async () => {
+          await new Promise((resolve) => setTimeout(resolve, 500));
+          startTransition(() => retry());
+        }}
+      />
     </div>
   );
 }

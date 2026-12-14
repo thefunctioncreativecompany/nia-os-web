@@ -2,13 +2,12 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { Trash2 } from "lucide-react";
 import { toast } from "sonner";
 
 import { timeAgo } from "@/lib/projects";
 import { createClient } from "@/lib/supabase/client";
 import { currentUser } from "@/lib/supabase/current-user";
-import { Button } from "@/components/ui/button";
+import { DeleteButton } from "@/components/arc/delete-button/delete-button";
 import { FlatIcon } from "@/features/templates/components/flat-icon";
 
 type Draft = { id: string; template_code: string; title: string; status: string; updated_at: string };
@@ -19,7 +18,6 @@ type Draft = { id: string; template_code: string; title: string; status: string;
 export function MyDrafts({ icons }: { icons: Record<string, string> }) {
   const [drafts, setDrafts] = useState<Draft[] | null>(null);
   const [now, setNow] = useState(0);
-  const [confirming, setConfirming] = useState<string | null>(null);
 
   useEffect(() => {
     let live = true;
@@ -48,10 +46,10 @@ export function MyDrafts({ icons }: { icons: Record<string, string> }) {
 
   const remove = async (draft: Draft) => {
     const { error } = await createClient().rpc("soft_delete_document", { doc_id: draft.id });
-    if (error) return void toast.error(`Couldn't delete it: ${error.message}`);
-    setDrafts((list) => (list ?? []).filter((d) => d.id !== draft.id));
-    setConfirming(null);
-    toast.success(`${draft.title} deleted`);
+    if (error) {
+      toast.error(`Couldn't delete it: ${error.message}`);
+      throw error;
+    }
   };
 
   return (
@@ -71,23 +69,13 @@ export function MyDrafts({ icons }: { icons: Record<string, string> }) {
                 <span className="block truncate text-sm font-bold text-foreground hover:underline">{d.title}</span>
                 <span className="block truncate text-caption text-muted-foreground">Draft · {timeAgo(d.updated_at, now)}</span>
               </Link>
-              <Button variant="ghost" size="icon-sm" aria-label={`Delete ${d.title}`} onClick={() => setConfirming(d.id)}>
-                <Trash2 />
-              </Button>
+              <DeleteButton
+                label={`Delete ${d.title}`}
+                question="Delete this draft?"
+                onDelete={() => remove(d)}
+                onDeleted={() => setDrafts((list) => (list ?? []).filter((x) => x.id !== d.id))}
+              />
             </div>
-            {confirming === d.id && (
-              <div role="alert" className="flex flex-wrap items-center justify-between gap-2 rounded-lg bg-destructive/8 p-2">
-                <span className="text-small text-foreground">Delete this draft?</span>
-                <span className="flex gap-2">
-                  <Button variant="ghost" size="compact" onClick={() => setConfirming(null)}>
-                    Keep
-                  </Button>
-                  <Button variant="destructive" size="compact" onClick={() => remove(d)}>
-                    Delete
-                  </Button>
-                </span>
-              </div>
-            )}
           </li>
         ))}
       </ul>
