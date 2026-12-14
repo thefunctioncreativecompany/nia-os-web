@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { X } from "lucide-react";
 import { toast } from "sonner";
@@ -56,6 +56,7 @@ export function ShareProjectDialog({
   children,
   open: openProp,
   onOpenChange,
+  warm = false,
 }: {
   projectId: string;
   role: ProjectRole;
@@ -64,6 +65,9 @@ export function ShareProjectDialog({
   children?: React.ReactNode;
   open?: boolean;
   onOpenChange?: (open: boolean) => void;
+  /** Start loading who has access before it opens (the Share button was pointed at or focused),
+   *  so the list is there when it does. */
+  warm?: boolean;
 }) {
   const router = useRouter();
   const isOwner = role === "owner";
@@ -133,10 +137,20 @@ export function ShareProjectDialog({
     setWasOpen(open);
     if (open) setToken(initialToken);
   }
+  // Warming loads once; opening loads again unless warming just did. The list stays between
+  // openings, so "Loading…" shows only the first time.
+  const fresh = useRef(false);
+  useEffect(() => {
+    if (!warm || fresh.current) return;
+    fresh.current = true;
+    void Promise.all([load(), loadRequests()]);
+  }, [warm, load, loadRequests]);
   useEffect(() => {
     if (!open) return;
-    // Both set state only after their request answers, never during the effect itself.
-    // eslint-disable-next-line react-hooks/set-state-in-effect
+    if (fresh.current) {
+      fresh.current = false;
+      return;
+    }
     void Promise.all([load(), loadRequests()]);
   }, [open, load, loadRequests]);
 
@@ -208,7 +222,7 @@ export function ShareProjectDialog({
   return (
     <Dialog open={open} onOpenChange={handleOpenChange}>
       {children ? <DialogTrigger asChild>{children}</DialogTrigger> : null}
-      <DialogContent className="flex max-h-[calc(100svh-2rem)] w-[calc(100%-2rem)] max-w-[520px] flex-col gap-6 overflow-y-auto rounded-2xl p-6 sm:max-w-[520px] sm:p-8">
+      <DialogContent className="flex max-h-[calc(100svh-2rem)] w-[calc(100%-2rem)] max-w-130 flex-col gap-6 overflow-y-auto rounded-2xl p-6 sm:max-w-130 sm:p-8">
         <DialogTitle className="text-subtitle font-bold">Share project</DialogTitle>
         <DialogDescription className="sr-only">
           Choose who can open this project, and whether a view-only link works.
