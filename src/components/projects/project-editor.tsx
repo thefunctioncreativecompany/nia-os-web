@@ -155,6 +155,8 @@ export function ProjectEditor({
   const [savedAt, setSavedAt] = useState<number | null>(null);
   // The share dialog, opened from the Share button's "Invite people".
   const [sharing, setSharing] = useState(false);
+  const [shareWarm, setShareWarm] = useState(false);
+  const warmShare = () => setShareWarm(true);
   const canSendLink = useCanSend();
   // The open tab lives in the address (?tab=comments), so a link can open it and it survives a refresh.
   const params = useSearchParams();
@@ -362,6 +364,8 @@ export function ProjectEditor({
                 </Button>
               </EditDetailsDialog>
             )}
+            {/* Pointing at, focusing or tapping Share starts loading who has access. */}
+            <span className="contents" onPointerOver={warmShare} onFocus={warmShare} onPointerDown={warmShare}>
             <ShareButton
               variant="default"
               actions={[
@@ -375,7 +379,8 @@ export function ProjectEditor({
                   : []),
               ]}
             />
-            <ShareProjectDialog projectId={project.id} role={role} shareToken={project.shareToken} open={sharing} onOpenChange={setSharing} />
+            </span>
+            <ShareProjectDialog projectId={project.id} role={role} shareToken={project.shareToken} open={sharing} onOpenChange={setSharing} warm={shareWarm} />
           </div>
         </div>
       </section>

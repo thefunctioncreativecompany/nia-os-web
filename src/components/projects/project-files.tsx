@@ -19,6 +19,7 @@ import { Button } from "@/components/ui/button";
 import { openUpgrade } from "@/components/nia/upgrade-dialog";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { ViewAll } from "@/components/nia/view-all";
 import { FileShareButton } from "./file-share-button";
 import { AttachmentRow, type AttachmentStatus } from "@/components/nia/attachment-row";
 import { motionTokens } from "@/components/arc/motion-tokens";
@@ -403,6 +404,8 @@ function TagMenu({ file, canEdit, onChange }: { file: ProjectFile; canEdit: bool
 // Final assets sit apart, under the project's description (Ika, 2026-10-22); Files & references
 // holds everything else.
 const isFinal = (file: ProjectFile) => file.tag === "final";
+/** Stills shown before View all: four across, three rows. */
+const FEED_MAX = 12;
 
 /** A project's files as shown: archiving and retagging take effect at once, then the page reloads. */
 export function useProjectFiles(files: ProjectFile[]) {
@@ -515,6 +518,9 @@ function FileGroups({ files, canEdit, now, remove, retag, picking }: { files: Pr
   };
   const of = (kind: FileKind) => files.filter((f) => f.kind === kind);
   const stills = of("image");
+  // Stills read like an Instagram grid (Ika, 2026-12-14): 4 x 3, the rest behind View all.
+  const [allStills, setAllStills] = useState(false);
+  const shownStills = allStills ? stills : stills.slice(0, FEED_MAX);
 
   const actions = (file: ProjectFile) => (
     <span className="flex shrink-0 items-center gap-1">
@@ -564,12 +570,15 @@ function FileGroups({ files, canEdit, now, remove, retag, picking }: { files: Pr
     </li>
   );
 
-  const group = (title: string, count: number, body: React.ReactNode) =>
+  const group = (title: string, count: number, body: React.ReactNode, action?: React.ReactNode) =>
     count > 0 && (
       <div className="flex flex-col gap-2">
-        <h3 className="text-small font-bold text-muted-foreground">
-          {title} · {count}
-        </h3>
+        <div className="flex items-center justify-between gap-3">
+          <h3 className="text-small font-bold text-muted-foreground">
+            {title} · {count}
+          </h3>
+          {action}
+        </div>
         {body}
       </div>
     );
@@ -579,25 +588,27 @@ function FileGroups({ files, canEdit, now, remove, retag, picking }: { files: Pr
       {group(
         "Stills",
         stills.length,
-        // Stills keep their own shape, like a mood board.
-        <ul className="grid grid-cols-2 items-start gap-2.5 sm:grid-cols-3">
-          {stills.map((file, i) => (
-            <li key={file.id} className="group relative">
+        // Same-shape tiles (3:4, like Instagram's grid) with small gaps, so rows never leave holes.
+        <ul className="grid grid-cols-2 gap-1 sm:grid-cols-4">
+          {shownStills.map((file, i) => (
+            <li key={file.id} className="group relative has-[[aria-expanded=true]]:z-40">
               {pickLayer(file)}
-              <button type="button" aria-label={`Open ${file.name}`} onClick={() => setViewing(i)} className="block w-full overflow-hidden rounded-lg bg-muted outline-none focus-visible:ring-3 focus-visible:ring-ring/50">
+              <button type="button" aria-label={`Open ${file.name}`} onClick={() => setViewing(i)} className="block aspect-[3/4] w-full overflow-hidden rounded-sm bg-muted outline-none focus-visible:ring-3 focus-visible:ring-ring/50">
                 {/* eslint-disable-next-line @next/next/no-img-element -- private files use short-lived links, which the image optimiser would cache */}
-                {file.url && <img src={file.thumbUrl ?? file.url} alt={file.name} loading="lazy" className="h-auto w-full transition-transform duration-base ease-out group-hover:scale-[1.02]" />}
+                {file.url && <img src={file.thumbUrl ?? file.url} alt={file.name} loading="lazy" className="size-full object-cover transition-transform duration-base ease-out group-hover:scale-[1.02]" />}
               </button>
-              <span className="pointer-events-none absolute inset-x-1.5 top-1.5 flex items-start justify-between gap-1">
+              {/* Every tile here is a final asset, so the tag and actions wait for a pointer. Phones
+                  can't hover: the viewer carries the actions there. */}
+              <span className="pointer-events-none absolute inset-x-1.5 top-1.5 flex items-start justify-between gap-1 opacity-0 transition-opacity duration-fast group-hover:opacity-100 group-focus-within:opacity-100 has-[[aria-expanded=true]]:opacity-100 [@media(hover:none)]:hidden">
                 <span className="pointer-events-auto rounded-full bg-card/90 shadow-sm">
                   <TagMenu file={file} canEdit={canEdit} onChange={(t) => retag(file, t)} />
                 </span>
-                {/* Pointing devices only: phones can't hover, so the viewer carries these there. */}
-                <span className="pointer-events-auto rounded-lg bg-card/90 opacity-0 shadow-sm transition-opacity duration-fast group-hover:opacity-100 group-focus-within:opacity-100 [@media(hover:none)]:hidden">{actions(file)}</span>
+                <span className="pointer-events-auto rounded-lg bg-card/90 shadow-sm">{actions(file)}</span>
               </span>
             </li>
           ))}
         </ul>,
+        !allStills && stills.length > FEED_MAX && <ViewAll onClick={() => setAllStills(true)} />,
       )}
       {group(
         "Documents",
