@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { AnimatePresence, m, useReducedMotion } from "framer-motion";
 import { Archive, ArchiveRestore, Check, ChevronLeft, ChevronRight, Download, Upload as UpIcon, X } from "lucide-react";
@@ -593,9 +594,9 @@ function FileGroups({ files, canEdit, now, remove, retag, picking }: { files: Pr
           {shownStills.map((file, i) => (
             <li key={file.id} className="group relative has-[[aria-expanded=true]]:z-40">
               {pickLayer(file)}
-              <button type="button" aria-label={`Open ${file.name}`} onClick={() => setViewing(i)} className="block aspect-[3/4] w-full overflow-hidden rounded-sm bg-muted outline-none focus-visible:ring-3 focus-visible:ring-ring/50">
-                {/* eslint-disable-next-line @next/next/no-img-element -- private files use short-lived links, which the image optimiser would cache */}
-                {file.url && <img src={file.thumbUrl ?? file.url} alt={file.name} loading="lazy" className="size-full object-cover transition-transform duration-base ease-out group-hover:scale-[1.02]" />}
+              <button type="button" aria-label={`Open ${file.name}`} onClick={() => setViewing(i)} className="relative block aspect-[3/4] w-full overflow-hidden rounded-sm bg-muted outline-none focus-visible:ring-3 focus-visible:ring-ring/50">
+                {/* Resized to the tile by Vercel (next.config.ts). */}
+                {file.url && <Image src={file.thumbUrl ?? file.url} alt={file.name} fill sizes="(min-width: 640px) 25vw, 50vw" className="object-cover transition-transform duration-base ease-out group-hover:scale-[1.02]" />}
               </button>
               {/* Every tile here is a final asset, so the tag and actions wait for a pointer. Phones
                   can't hover: the viewer carries the actions there. */}
