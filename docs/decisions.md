@@ -1535,3 +1535,10 @@ onboarding's Import profile and Follow creators describe features removed in the
   shared runtime cache): one link per picture for 45 minutes across every server. Originals uploaded
   through the progress uploader also get `max-age=3600` (556 older files are stored `no-cache`;
   with a steady link the browser only checks them, a few bytes, rather than downloading again).
+- (2026-12-14) Gear kept basic (Ika: "very, very basic for now… just a catalogue list of gear in
+  our database, by category; the team can add and remove"). The project's Gear tab lists lines by
+  department with category, quantity and Remove; Add gear browses or searches the catalogue (the
+  team's kit first) and takes a typed name. No migration: the G0 tables and `add_project_gear`.
+  Status, the gear page and panel, paste, kit details, pictures and double-booking wait. Product
+  pictures: Commons found 30 of 530 branded items, a third of them wrong, so brand permission
+  emails were drafted (`docs/GEAR_IMAGE_PERMISSIONS.md`) and the search script kept, unused.

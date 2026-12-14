@@ -31,6 +31,16 @@ export type Update = {
 
 export const UPDATES: Update[] = [
   {
+    id: "project-gear",
+    date: "2026-12-14",
+    title: "A gear list for every project",
+    body: "Open a project's Gear tab to list the cameras, lenses, lights and sound you're taking. Pick from Nia's catalogue or type your own, and set how many.",
+    href: "/projects",
+    cta: "Open a project",
+    icon: "lens",
+    weight: { production: 1, fashion: 0.8, creator: 0.7 },
+  },
+  {
     id: "explore-genre",
     date: "2026-11-28",
     title: "Browse Explore by genre",
