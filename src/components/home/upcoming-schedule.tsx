@@ -6,6 +6,7 @@ import { Clapperboard, Video } from "lucide-react";
 
 import { parseDay, toDay } from "@/lib/dates";
 import { Button } from "@/components/ui/button";
+import { Skeleton } from "@/components/ui/skeleton";
 import { SidePanel } from "@/components/nia/side-panel";
 import { ViewAll } from "@/components/nia/view-all";
 import { setHomePanel, useHomePanel } from "@/components/home/home-panel";
@@ -53,7 +54,9 @@ function toRows(items: UpcomingItem[], today: Date): Row[] {
 // Home's Upcoming schedule (Ika, 2026-11-19; data from features/schedule/upcoming.ts): booked
 // meetings and shoot days together, soonest first, each a tap from its project (a meeting opens in
 // its panel). The first six here; View all opens the rest in the right panel. Shown in the
-// person's own time zone, so it draws once the page is in the browser; nothing coming up, no section.
+// person's own time zone, so its rows draw once the page is in the browser; until then the server
+// draws the heading and a placeholder per row, so the sections below don't jump down when the rows
+// arrive (2026-11-24 performance audit). Nothing coming up, no section.
 export function UpcomingSchedule({ items }: { items: UpcomingItem[] }) {
   // Today in the person's own time zone: only known in the browser (nothing drawn on the server).
   const day = useSyncExternalStore(
@@ -63,7 +66,7 @@ export function UpcomingSchedule({ items }: { items: UpcomingItem[] }) {
   );
   const panel = useHomePanel();
   const today = day ? parseDay(day) : undefined;
-  if (!today) return null;
+  if (!today) return items.length ? <ScheduleSkeleton count={Math.min(items.length, UPCOMING_MAX)} /> : null;
   const rows = toRows(items, today);
   if (!rows.length) return null;
 
@@ -88,6 +91,28 @@ export function UpcomingSchedule({ items }: { items: UpcomingItem[] }) {
           </SidePanel>
         </div>
       )}
+    </section>
+  );
+}
+
+/** The section as it will look, before the browser knows the person's time zone. */
+function ScheduleSkeleton({ count }: { count: number }) {
+  return (
+    <section aria-labelledby="upcoming" aria-busy="true" className="flex flex-col gap-5">
+      <h2 id="upcoming" className="text-subtitle font-semibold text-foreground">
+        Upcoming schedule
+      </h2>
+      <ul className="flex flex-col">
+        {Array.from({ length: count }, (_, i) => (
+          <li key={i} className="flex items-center gap-3 border-b border-border py-3 last:border-b-0">
+            <Skeleton className="size-12 shrink-0 rounded-xl" />
+            <span className="flex min-w-0 flex-1 flex-col gap-1.5">
+              <Skeleton className="h-4 w-48 max-w-full" />
+              <Skeleton className="h-4 w-64 max-w-full" />
+            </span>
+          </li>
+        ))}
+      </ul>
     </section>
   );
 }

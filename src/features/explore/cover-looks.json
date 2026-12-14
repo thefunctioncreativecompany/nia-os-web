@@ -22,9 +22,7 @@
  "creator-CsA9u01Kwxn": [
   "vivid-colour"
  ],
- "creator-CxOIpGWp3VO": [
-  "warm-palette"
- ],
+ "creator-CxOIpGWp3VO": [],
  "creator-DCHlOpcyGpw": [
   "low-key"
  ],
@@ -55,7 +53,8 @@
  ],
  "creator-DTQiV5TkQmi": [
   "vivid-colour",
-  "warm-palette"
+  "colour-red",
+  "colour-green"
  ],
  "creator-DUQ8Cvsj8r2": [
   "muted-colour",
@@ -67,6 +66,7 @@
  "creator-DXhVYOcCdN7": [
   "vivid-colour",
   "cool-palette",
+  "colour-blue",
   "low-key"
  ],
  "creator-DY4UDZTBa8G": [
@@ -111,19 +111,17 @@
  "creator-DbaOffBSa4U": [
   "low-key"
  ],
- "creator-Dc85ao5sTl8": [
-  "warm-palette"
- ],
+ "creator-Dc85ao5sTl8": [],
  "creator-Dc87fcDxZi5": [
   "vivid-colour",
   "low-key"
  ],
  "creator-DcKR_wJnAe3": [],
  "creator-DcL-MPasEcz": [
-  "cool-palette"
+  "cool-palette",
+  "colour-teal"
  ],
  "creator-DcVA8BoO-Zd": [
-  "warm-palette",
   "low-key"
  ],
  "creator-DcbCHuwKGfv": [
@@ -150,7 +148,6 @@
  ],
  "creator-DdHG7TXxQkT": [
   "vivid-colour",
-  "warm-palette",
   "low-key"
  ],
  "creator-DdHYDeaRTLL": [
@@ -166,26 +163,19 @@
   "vivid-colour",
   "low-key"
  ],
- "creator-DdPGWlyxkD3": [
-  "warm-palette"
- ],
- "creator-DdWjJhssh_7": [
-  "warm-palette"
- ],
+ "creator-DdPGWlyxkD3": [],
+ "creator-DdWjJhssh_7": [],
  "creator-DdWjVqCoDrF": [
   "vivid-colour",
+  "colour-green",
   "low-key"
  ],
- "creator-Ddab8atTDEs": [
-  "warm-palette"
- ],
+ "creator-Ddab8atTDEs": [],
  "creator-DdaorbETPLN": [
   "vivid-colour",
   "warm-palette"
  ],
- "creator-DdboaTZu7sh": [
-  "warm-palette"
- ],
+ "creator-DdboaTZu7sh": [],
  "creator-DdmbTwoisxq": [
   "vivid-colour",
   "cool-palette",
@@ -195,11 +185,13 @@
   "muted-colour"
  ],
  "creator-DduJEjAj6CH": [
-  "vivid-colour"
+  "vivid-colour",
+  "colour-blue"
  ],
  "creator-DdxG89zpyt3": [
   "vivid-colour",
   "warm-palette",
+  "colour-orange",
   "low-key"
  ],
  "creator-DdxN1mbjyUI": [],
@@ -209,7 +201,8 @@
  ],
  "creator-De2ustFPZm-": [
   "vivid-colour",
-  "warm-palette"
+  "warm-palette",
+  "colour-orange"
  ],
  "creator-De3OgsoEoGD": [
   "low-key"
@@ -219,41 +212,26 @@
   "warm-palette"
  ],
  "creator-De7FjxMNMO3": [
-  "vivid-colour",
-  "warm-palette"
+  "vivid-colour"
  ],
  "creator-De7JHm-MA2C": [
   "muted-colour",
   "low-key"
  ],
- "creator-De9xQZZNu0m": [
-  "warm-palette"
- ],
- "creator-De9y1_BpjaY": [
-  "warm-palette"
- ],
+ "creator-De9xQZZNu0m": [],
+ "creator-De9y1_BpjaY": [],
  "creator-DePFy7sK50k": [
   "muted-colour",
   "bright-airy"
  ],
- "creator-DePG8XUxXsw": [
-  "warm-palette"
- ],
- "creator-DePQrCihIWj": [
-  "warm-palette"
- ],
- "creator-DeR8G6vONbO": [
-  "warm-palette"
- ],
+ "creator-DePG8XUxXsw": [],
+ "creator-DePQrCihIWj": [],
+ "creator-DeR8G6vONbO": [],
  "creator-DeSvxeMl30x": [
   "low-key"
  ],
- "creator-DeZ1-ekSNQK": [
-  "warm-palette"
- ],
- "creator-De_tLLeOBt7": [
-  "warm-palette"
- ],
+ "creator-DeZ1-ekSNQK": [],
+ "creator-De_tLLeOBt7": [],
  "creator-DeeZ54ZyXK9": [
   "low-key"
  ],
@@ -265,20 +243,14 @@
  "creator-DejXz9gM4PJ": [
   "warm-palette"
  ],
- "creator-Dejgnx-Tf4c": [
-  "warm-palette"
- ],
+ "creator-Dejgnx-Tf4c": [],
  "creator-DekMcAKBRUJ": [],
- "creator-DesMCaRODgi": [
-  "warm-palette"
- ],
+ "creator-DesMCaRODgi": [],
  "creator-DeuIoTQgbsD": [
   "vivid-colour",
-  "warm-palette",
   "low-key"
  ],
  "creator-Deub31ivOv-": [
-  "warm-palette",
   "low-key"
  ],
  "creator-DeujtBpPtJW": [
@@ -291,16 +263,15 @@
   "muted-colour"
  ],
  "creator-Dew233fv8oW": [],
- "creator-Dew_scxtUk0": [],
- "creator-DeyY2PdM_9q": [
-  "warm-palette"
+ "creator-Dew_scxtUk0": [
+  "colour-green"
  ],
+ "creator-DeyY2PdM_9q": [],
  "creator-DeynL6YIXBa": [],
  "creator-DezRb8NOziF": [
   "low-key"
  ],
  "creator-DezXQEhhjGV": [
-  "warm-palette",
   "bright-airy"
  ],
  "creator-DezXkXjCHDp": [
@@ -308,7 +279,8 @@
  ],
  "creator-DeznGEiR0rj": [
   "vivid-colour",
-  "cool-palette"
+  "cool-palette",
+  "colour-blue"
  ],
  "creator-Df4-aAptNo_": [
   "low-key"
@@ -343,10 +315,10 @@
  ],
  "creator-DfWJwV9gWaP": [
   "vivid-colour",
-  "warm-palette"
+  "warm-palette",
+  "colour-yellow"
  ],
  "creator-DfXwJrHAAYJ": [
-  "warm-palette",
   "low-key"
  ],
  "creator-DfYfBSOyq8m": [
@@ -357,7 +329,8 @@
  "creator-Dfbz0NMB-aN": [],
  "creator-DfjhV81Edch": [
   "vivid-colour",
-  "warm-palette"
+  "warm-palette",
+  "colour-orange"
  ],
  "creator-DfnCXyckVL_": [],
  "creator-Dfry4-mACBm": [],
@@ -384,18 +357,18 @@
  ],
  "12-12-12": [
   "vivid-colour",
-  "cool-palette"
+  "cool-palette",
+  "colour-teal"
  ],
  "12-angry-men": [
   "black-and-white",
   "bright-airy"
  ],
  "12-monkeys": [
-  "warm-palette",
   "low-key"
  ],
  "13-going-on-30": [
-  "warm-palette",
+  "colour-green",
   "bright-airy"
  ],
  "2001-a-space-odyssey": [
@@ -412,6 +385,7 @@
  "28-years-later-the-bone-temple": [
   "vivid-colour",
   "warm-palette",
+  "colour-orange",
   "low-key"
  ],
  "3-10-to-yuma": [
@@ -419,18 +393,15 @@
   "warm-palette"
  ],
  "a-beautiful-mind": [
-  "warm-palette",
   "low-key"
  ],
  "a-charlie-brown-christmas": [
   "vivid-colour",
-  "cool-palette"
+  "cool-palette",
+  "colour-blue"
  ],
- "a-christmas-story": [
-  "warm-palette"
- ],
+ "a-christmas-story": [],
  "a-kid-from-coney-island": [
-  "warm-palette",
   "low-key"
  ],
  "a-knight-of-the-seven-kingdoms": [],
@@ -439,27 +410,24 @@
   "bright-airy"
  ],
  "a-story-of-derry": [
-  "vivid-colour",
-  "warm-palette"
+  "vivid-colour"
  ],
  "a-talent-for-murder": [
   "vivid-colour",
-  "warm-palette",
   "low-key"
  ],
  "a-view-to-a-kill": [
   "vivid-colour"
  ],
  "abouna": [
-  "cool-palette"
+  "cool-palette",
+  "colour-blue"
  ],
  "aladdin": [
   "vivid-colour",
-  "warm-palette"
+  "colour-blue"
  ],
- "alice-in-wonderland": [
-  "warm-palette"
- ],
+ "alice-in-wonderland": [],
  "alice-through-the-looking-glass": [
   "warm-palette"
  ],
@@ -470,6 +438,7 @@
  "aliens": [
   "vivid-colour",
   "cool-palette",
+  "colour-blue",
   "low-key"
  ],
  "all-about-eve": [
@@ -481,22 +450,24 @@
   "low-key"
  ],
  "american-housewife": [
-  "vivid-colour"
+  "vivid-colour",
+  "colour-pink"
  ],
  "american-psycho": [
   "low-key"
  ],
  "an-american-in-paris": [
-  "warm-palette",
   "bright-airy"
  ],
  "ancestral-visions-of-the-future": [
   "vivid-colour",
-  "warm-palette"
+  "warm-palette",
+  "colour-yellow"
  ],
  "anikulapo": [
   "vivid-colour",
   "warm-palette",
+  "colour-orange",
   "low-key"
  ],
  "anora": [
@@ -506,6 +477,7 @@
  "apocalypse-now": [
   "vivid-colour",
   "warm-palette",
+  "colour-red",
   "low-key"
  ],
  "apocalypse-z-new-world": [
@@ -515,9 +487,7 @@
   "muted-colour",
   "low-key"
  ],
- "arrival": [
-  "warm-palette"
- ],
+ "arrival": [],
  "atlantics": [
   "vivid-colour",
   "cool-palette",
@@ -525,7 +495,8 @@
  ],
  "avatar-seven-havens": [
   "vivid-colour",
-  "cool-palette"
+  "cool-palette",
+  "colour-teal"
  ],
  "avatar-the-way-of-water": [
   "vivid-colour",
@@ -535,25 +506,30 @@
  "avatar": [
   "vivid-colour",
   "cool-palette",
+  "colour-blue",
   "low-key"
  ],
  "back-to-the-future": [
-  "vivid-colour"
+  "vivid-colour",
+  "colour-blue"
  ],
  "backrooms": [
   "vivid-colour",
-  "warm-palette"
+  "warm-palette",
+  "colour-yellow"
  ],
  "bad-boys": [
   "vivid-colour",
-  "warm-palette"
+  "warm-palette",
+  "colour-orange",
+  "colour-yellow"
  ],
  "banel-and-adama": [
-  "warm-palette",
   "bright-airy"
  ],
  "baps": [
   "warm-palette",
+  "colour-orange",
   "bright-airy"
  ],
  "barbie": [
@@ -563,7 +539,6 @@
  ],
  "batman": [
   "muted-colour",
-  "warm-palette",
   "low-key"
  ],
  "beauty-and-the-beast": [
@@ -573,11 +548,11 @@
  "ben-hur": [
   "vivid-colour",
   "warm-palette",
+  "colour-yellow",
   "bright-airy"
  ],
  "benji": [],
  "beware-boiuna": [
-  "warm-palette",
   "low-key"
  ],
  "black-girl": [
@@ -586,54 +561,59 @@
  ],
  "black-mirror": [
   "vivid-colour",
-  "cool-palette"
+  "cool-palette",
+  "colour-teal"
  ],
  "black-panther": [
   "cool-palette",
+  "colour-blue",
   "low-key"
  ],
  "blades-of-the-guardians": [
   "vivid-colour",
-  "warm-palette"
+  "warm-palette",
+  "colour-orange"
  ],
  "blood-and-water": [
   "vivid-colour",
   "cool-palette",
+  "colour-blue",
+  "colour-pink",
   "low-key"
  ],
  "bonnie-and-clyde": [
-  "warm-palette",
   "bright-airy"
  ],
  "borat": [
   "muted-colour",
-  "warm-palette",
   "bright-airy"
  ],
  "boyz-n-the-hood": [
   "vivid-colour",
-  "cool-palette"
+  "cool-palette",
+  "colour-blue"
  ],
  "breakfast-at-tiffanys": [
-  "warm-palette",
   "bright-airy"
  ],
  "bride-of-frankenstein": [
   "vivid-colour",
-  "warm-palette"
+  "warm-palette",
+  "colour-yellow"
  ],
  "bringing-up-baby": [
-  "warm-palette",
   "bright-airy"
  ],
  "brokeback-mountain": [],
  "buddy": [
   "vivid-colour",
-  "warm-palette"
+  "warm-palette",
+  "colour-red"
  ],
  "bugonia": [
   "vivid-colour",
-  "warm-palette"
+  "warm-palette",
+  "colour-red"
  ],
  "cabin-in-the-sky": [
   "black-and-white",
@@ -641,14 +621,16 @@
  ],
  "capernaum": [
   "vivid-colour",
-  "warm-palette"
+  "warm-palette",
+  "colour-orange"
  ],
  "captain-america-the-first-avenger": [
   "muted-colour"
  ],
  "carmen-jones": [
   "vivid-colour",
-  "warm-palette"
+  "warm-palette",
+  "colour-orange"
  ],
  "carrie": [
   "vivid-colour"
@@ -668,16 +650,14 @@
  ],
  "charlies-angels": [
   "vivid-colour",
-  "warm-palette",
   "low-key"
  ],
  "chicago": [
-  "warm-palette",
   "low-key"
  ],
  "children-of-blood-and-bone": [
   "vivid-colour",
-  "warm-palette",
+  "colour-red",
   "low-key"
  ],
  "cinderella": [
@@ -699,11 +679,13 @@
  ],
  "coming-2-america": [
   "vivid-colour",
-  "warm-palette"
+  "warm-palette",
+  "colour-orange"
  ],
  "coming-to-america": [
   "vivid-colour",
-  "cool-palette"
+  "cool-palette",
+  "colour-blue"
  ],
  "contagion": [
   "vivid-colour",
@@ -714,7 +696,8 @@
   "warm-palette"
  ],
  "crazy-rich-asians": [
-  "vivid-colour"
+  "vivid-colour",
+  "colour-teal"
  ],
  "crime-101": [
   "muted-colour"
@@ -729,12 +712,10 @@
   "low-key"
  ],
  "crystal-lake": [
-  "warm-palette",
   "low-key"
  ],
  "dahomey": [
   "vivid-colour",
-  "warm-palette",
   "low-key"
  ],
  "dallas-buyers-club": [
@@ -742,7 +723,8 @@
   "bright-airy"
  ],
  "dam": [
-  "cool-palette"
+  "cool-palette",
+  "colour-blue"
  ],
  "daredevil": [
   "vivid-colour",
@@ -754,7 +736,6 @@
  ],
  "die-hard": [
   "muted-colour",
-  "warm-palette",
   "low-key"
  ],
  "disclosure-day": [
@@ -763,12 +744,12 @@
  ],
  "divergent": [],
  "django-unchained": [
-  "muted-colour",
-  "warm-palette"
+  "muted-colour"
  ],
  "do-the-right-thing": [
   "vivid-colour",
-  "cool-palette"
+  "cool-palette",
+  "colour-blue"
  ],
  "doctor-zhivago": [
   "muted-colour",
@@ -781,12 +762,12 @@
  ],
  "double-indemnity": [
   "vivid-colour",
-  "warm-palette",
   "bright-airy"
  ],
  "dreamgirls": [
   "vivid-colour",
   "warm-palette",
+  "colour-red",
   "low-key"
  ],
  "dutton-ranch": [
@@ -796,15 +777,16 @@
  ],
  "e-t-the-extra-terrestrial": [
   "vivid-colour",
-  "cool-palette"
+  "cool-palette",
+  "colour-blue"
  ],
  "ebenezer": [
   "vivid-colour",
-  "warm-palette",
   "low-key"
  ],
  "elf": [
   "cool-palette",
+  "colour-green",
   "bright-airy"
  ],
  "enchanted": [
@@ -812,7 +794,8 @@
   "cool-palette"
  ],
  "eternal-sunshine-of-the-spotless-mind": [
-  "cool-palette"
+  "cool-palette",
+  "colour-blue"
  ],
  "everything-everywhere-all-at-once": [
   "vivid-colour",
@@ -821,10 +804,10 @@
  "evil-dead-burn": [
   "vivid-colour",
   "warm-palette",
+  "colour-red",
   "low-key"
  ],
  "eyimofe": [
-  "warm-palette",
   "low-key"
  ],
  "fall-2-deadpoint": [
@@ -832,15 +815,15 @@
  ],
  "fatal-seduction": [
   "vivid-colour",
-  "warm-palette",
+  "colour-orange",
   "low-key"
  ],
  "feathers": [
-  "vivid-colour",
-  "warm-palette"
+  "vivid-colour"
  ],
  "felicite": [
-  "vivid-colour"
+  "vivid-colour",
+  "colour-pink"
  ],
  "fifty-shades-of-grey": [
   "muted-colour",
@@ -854,7 +837,8 @@
   "muted-colour"
  ],
  "fjord": [
-  "cool-palette"
+  "cool-palette",
+  "colour-blue"
  ],
  "footlight-parade": [
   "vivid-colour",
@@ -865,11 +849,10 @@
  "four-daughters": [
   "vivid-colour",
   "cool-palette",
+  "colour-teal",
   "low-key"
  ],
- "frankenstein": [
-  "warm-palette"
- ],
+ "frankenstein": [],
  "gandhi": [
   "warm-palette"
  ],
@@ -894,22 +877,23 @@
  ],
  "go": [
   "vivid-colour",
-  "warm-palette"
+  "warm-palette",
+  "colour-red",
+  "colour-orange"
  ],
  "goat": [
-  "vivid-colour",
-  "warm-palette"
+  "vivid-colour"
  ],
  "godzilla-minus-zero": [
   "vivid-colour",
-  "cool-palette"
+  "cool-palette",
+  "colour-blue"
  ],
  "gone-with-the-wind": [
   "warm-palette"
  ],
  "goodbye-julia": [
   "vivid-colour",
-  "warm-palette",
   "low-key"
  ],
  "grand-hotel": [
@@ -951,7 +935,8 @@
  ],
  "harry-potter-and-the-order-of-the-phoenix": [
   "vivid-colour",
-  "cool-palette"
+  "cool-palette",
+  "colour-teal"
  ],
  "harry-potter-and-the-philosophers-stone": [
   "vivid-colour",
@@ -959,15 +944,15 @@
  ],
  "harry-potter-and-the-prisoner-of-azkaban": [
   "vivid-colour",
-  "cool-palette"
+  "cool-palette",
+  "colour-teal"
  ],
  "heart-of-the-beast": [],
  "heart-of-the-hunter": [
-  "warm-palette"
+  "colour-red"
  ],
  "heartland": [
-  "vivid-colour",
-  "warm-palette"
+  "vivid-colour"
  ],
  "hidden-figures": [
   "cool-palette"
@@ -979,21 +964,26 @@
   "black-and-white"
  ],
  "home-alone-2-lost-in-new-york": [
-  "cool-palette"
+  "cool-palette",
+  "colour-blue"
  ],
  "home-alone": [
-  "vivid-colour"
+  "vivid-colour",
+  "colour-red",
+  "colour-blue"
  ],
  "hope": [
   "cool-palette"
  ],
  "hoppers": [
   "vivid-colour",
-  "warm-palette"
+  "warm-palette",
+  "colour-yellow"
  ],
  "hounds": [
   "vivid-colour",
-  "warm-palette"
+  "warm-palette",
+  "colour-orange"
  ],
  "house-of-cards": [
   "muted-colour",
@@ -1001,44 +991,45 @@
  ],
  "how-the-grinch-stole-christmas-1966": [
   "vivid-colour",
-  "warm-palette"
+  "colour-green"
  ],
  "how-to-rob-a-bank": [
-  "warm-palette"
+  "colour-green"
  ],
  "how-to-ruin-christmas": [
   "vivid-colour",
-  "cool-palette"
+  "cool-palette",
+  "colour-blue"
  ],
  "how-to-ruin-love": [
   "vivid-colour",
-  "warm-palette"
+  "colour-pink"
  ],
  "hulk": [
   "low-key"
  ],
  "i-am-a-fugitive-from-a-chain-gang": [
   "vivid-colour",
-  "warm-palette"
+  "warm-palette",
+  "colour-yellow"
  ],
  "i-am-not-a-witch": [
   "vivid-colour",
-  "warm-palette"
+  "warm-palette",
+  "colour-red"
  ],
  "i-play-rocky": [
   "muted-colour"
  ],
- "imitation-of-life-1934": [
-  "warm-palette"
- ],
+ "imitation-of-life-1934": [],
  "imitation-of-life": [
-  "warm-palette",
   "bright-airy"
  ],
  "in-bruges": [],
  "in-the-heat-of-the-night": [
   "vivid-colour",
-  "warm-palette"
+  "warm-palette",
+  "colour-red"
  ],
  "inception": [
   "vivid-colour",
@@ -1058,9 +1049,7 @@
   "warm-palette",
   "low-key"
  ],
- "inglourious-basterds": [
-  "warm-palette"
- ],
+ "inglourious-basterds": [],
  "insidious-out-of-the-further": [
   "vivid-colour",
   "cool-palette",
@@ -1068,16 +1057,13 @@
  ],
  "interstellar": [],
  "inumber-number-jozi-gold": [
-  "vivid-colour",
-  "warm-palette"
+  "vivid-colour"
  ],
  "inumber-number": [
   "vivid-colour",
   "warm-palette"
  ],
- "inxeba": [
-  "warm-palette"
- ],
+ "inxeba": [],
  "iron-man-3": [
   "vivid-colour"
  ],
@@ -1090,14 +1076,14 @@
  ],
  "its-a-wonderful-life": [
   "muted-colour",
-  "warm-palette",
   "bright-airy"
  ],
  "jailer-2": [
   "low-key"
  ],
  "jaws": [
-  "cool-palette"
+  "cool-palette",
+  "colour-teal"
  ],
  "jeen-yuhs": [
   "muted-colour"
@@ -1112,12 +1098,12 @@
  ],
  "jurassic-park": [
   "muted-colour",
-  "warm-palette",
   "low-key"
  ],
  "kandasamys-the-baby": [
   "vivid-colour",
-  "warm-palette"
+  "colour-yellow",
+  "colour-blue"
  ],
  "katrina-babies": [
   "muted-colour"
@@ -1129,31 +1115,24 @@
   "cool-palette"
  ],
  "kings-of-joburg": [],
- "klaus": [
-  "warm-palette"
- ],
+ "klaus": [],
  "kung-fu-soccer": [
   "vivid-colour",
   "warm-palette"
  ],
  "la-bola-negra": [
-  "warm-palette",
   "low-key"
  ],
- "lanterns": [
-  "warm-palette"
- ],
+ "lanterns": [],
  "laura": [
   "black-and-white"
  ],
  "lawrence-of-arabia": [
   "muted-colour",
-  "warm-palette",
   "bright-airy"
  ],
  "lee-cronins-the-mummy": [
   "vivid-colour",
-  "warm-palette",
   "low-key"
  ],
  "licence-to-kill": [
@@ -1170,7 +1149,8 @@
  ],
  "lingui-the-sacred-bonds": [
   "vivid-colour",
-  "warm-palette"
+  "warm-palette",
+  "colour-yellow"
  ],
  "lobola-man": [
   "vivid-colour",
@@ -1189,31 +1169,36 @@
   "warm-palette"
  ],
  "love-actually": [
-  "warm-palette",
   "bright-airy"
  ],
- "love-thy-neighbor": [],
+ "love-thy-neighbor": [
+  "colour-teal"
+ ],
  "madagascar-3-europes-most-wanted": [
   "vivid-colour",
   "cool-palette",
+  "colour-blue",
   "low-key"
  ],
  "madagascar-escape-2-africa": [
   "vivid-colour",
-  "warm-palette"
+  "colour-green"
  ],
  "madagascar": [
   "vivid-colour",
-  "cool-palette"
+  "cool-palette",
+  "colour-teal"
  ],
  "malcolm-x": [
   "vivid-colour",
   "warm-palette",
+  "colour-red",
   "low-key"
  ],
  "maleficent": [
   "vivid-colour",
-  "cool-palette"
+  "cool-palette",
+  "colour-blue"
  ],
  "mami-wata": [
   "black-and-white",
@@ -1228,16 +1213,18 @@
  ],
  "martin": [
   "vivid-colour",
-  "cool-palette"
+  "cool-palette",
+  "colour-blue"
  ],
  "mary-poppins": [
   "vivid-colour",
   "cool-palette"
  ],
- "masters-of-the-universe": [],
+ "masters-of-the-universe": [
+  "colour-blue"
+ ],
  "matilda": [
-  "vivid-colour",
-  "warm-palette"
+  "vivid-colour"
  ],
  "men-in-black": [
   "low-key"
@@ -1258,14 +1245,18 @@
  ],
  "minions-and-monsters": [
   "vivid-colour",
-  "warm-palette"
+  "warm-palette",
+  "colour-red",
+  "colour-orange"
  ],
  "miracle-on-34th-street": [
   "black-and-white",
   "bright-airy"
  ],
  "moana-2026": [
-  "cool-palette"
+  "cool-palette",
+  "colour-teal",
+  "colour-blue"
  ],
  "modern-family": [
   "muted-colour",
@@ -1274,16 +1265,16 @@
  "modern-times": [
   "black-and-white"
  ],
- "money-heist": [
-  "warm-palette"
- ],
+ "money-heist": [],
  "monk": [
   "vivid-colour",
   "warm-palette"
  ],
  "moonlight": [
   "vivid-colour",
-  "cool-palette"
+  "cool-palette",
+  "colour-teal",
+  "colour-pink"
  ],
  "mortal-kombat-ii": [
   "vivid-colour",
@@ -1291,7 +1282,8 @@
  ],
  "mr-smith-goes-to-washington": [
   "vivid-colour",
-  "warm-palette"
+  "warm-palette",
+  "colour-red"
  ],
  "mrs-miniver": [
   "muted-colour",
@@ -1306,7 +1298,8 @@
  ],
  "nanny-mcphee": [
   "vivid-colour",
-  "cool-palette"
+  "cool-palette",
+  "colour-blue"
  ],
  "narcos": [
   "warm-palette",
@@ -1317,16 +1310,13 @@
   "low-key"
  ],
  "neptune-frost": [
-  "warm-palette",
   "bright-airy"
  ],
  "network": [
   "muted-colour",
   "bright-airy"
  ],
- "never-surrender": [
-  "warm-palette"
- ],
+ "never-surrender": [],
  "nickel-boys": [
   "vivid-colour",
   "warm-palette"
@@ -1336,7 +1326,6 @@
  ],
  "north-by-northwest": [
   "muted-colour",
-  "warm-palette",
   "bright-airy"
  ],
  "notorious": [
@@ -1353,25 +1342,26 @@
  "off-campus": [],
  "on-becoming-a-guinea-fowl": [
   "vivid-colour",
-  "warm-palette"
+  "colour-yellow",
+  "colour-green"
  ],
  "on-the-waterfront": [
   "black-and-white",
   "bright-airy"
  ],
  "once-upon-a-time-in-hollywood": [
-  "warm-palette"
+  "warm-palette",
+  "colour-red"
  ],
- "once-upon-a-time-in-the-west": [
-  "warm-palette"
- ],
+ "once-upon-a-time-in-the-west": [],
  "one-battle-after-another": [
   "vivid-colour",
   "warm-palette"
  ],
  "one-on-one": [
   "vivid-colour",
-  "cool-palette"
+  "cool-palette",
+  "colour-teal"
  ],
  "onward": [
   "vivid-colour",
@@ -1385,18 +1375,17 @@
  "other-mommy": [
   "vivid-colour",
   "warm-palette",
+  "colour-red",
   "low-key"
  ],
- "out-of-africa": [
-  "warm-palette"
- ],
+ "out-of-africa": [],
  "out-of-the-past": [
-  "vivid-colour",
-  "warm-palette"
+  "vivid-colour"
  ],
  "parasite": [
   "vivid-colour",
-  "cool-palette"
+  "cool-palette",
+  "colour-green"
  ],
  "paths-of-glory": [
   "black-and-white"
@@ -1406,7 +1395,8 @@
   "warm-palette"
  ],
  "penguins-of-madagascar": [
-  "cool-palette"
+  "cool-palette",
+  "colour-blue"
  ],
  "pirates-of-the-caribbean-at-worlds-end": [
   "vivid-colour",
@@ -1414,21 +1404,19 @@
  ],
  "pirates-of-the-caribbean-dead-mans-chest": [
   "vivid-colour",
-  "warm-palette",
   "low-key"
  ],
  "pirates-of-the-caribbean-dead-men-tell-no-tales": [
-  "cool-palette"
+  "cool-palette",
+  "colour-teal"
  ],
  "pirates-of-the-caribbean-on-stranger-tides": [],
  "pirates-of-the-caribbean-the-curse-of-the-black-pearl": [
   "vivid-colour",
-  "warm-palette",
   "low-key"
  ],
  "porgy-and-bess": [
   "muted-colour",
-  "warm-palette",
   "bright-airy"
  ],
  "practical-magic-2": [
@@ -1437,11 +1425,11 @@
   "low-key"
  ],
  "predator": [
-  "warm-palette",
   "low-key"
  ],
  "primetime": [
-  "cool-palette"
+  "cool-palette",
+  "colour-blue"
  ],
  "prince-of-persia-the-sands-of-time": [
   "vivid-colour",
@@ -1464,52 +1452,46 @@
  ],
  "pulp-fiction": [
   "vivid-colour",
-  "warm-palette"
+  "warm-palette",
+  "colour-red"
  ],
  "pumzi": [],
  "puss-in-boots-the-last-wish": [
-  "vivid-colour",
-  "warm-palette"
+  "vivid-colour"
  ],
  "puss-in-boots": [
-  "warm-palette",
   "low-key"
  ],
- "quantum-of-solace": [
-  "warm-palette"
- ],
+ "quantum-of-solace": [],
  "queen-sono": [
-  "warm-palette",
   "low-key"
  ],
  "rafiki": [
   "vivid-colour",
-  "warm-palette"
+  "warm-palette",
+  "colour-red",
+  "colour-yellow"
  ],
  "ramayana-rise-of-a-legend": [
   "vivid-colour",
-  "warm-palette",
   "low-key"
  ],
  "ray": [
   "vivid-colour",
   "cool-palette",
+  "colour-blue",
   "low-key"
  ],
  "ready-or-not-here-i-come": [
-  "warm-palette",
   "bright-airy"
  ],
  "rear-window": [
   "vivid-colour",
-  "warm-palette"
+  "warm-palette",
+  "colour-red"
  ],
- "rebecca": [
-  "warm-palette"
- ],
- "rebel-without-a-cause": [
-  "warm-palette"
- ],
+ "rebecca": [],
+ "rebel-without-a-cause": [],
  "resident-evil": [
   "low-key"
  ],
@@ -1529,14 +1511,14 @@
  ],
  "runner": [
   "vivid-colour",
-  "warm-palette"
+  "warm-palette",
+  "colour-orange"
  ],
  "saloum": [
   "muted-colour"
  ],
  "savage-beauty": [
   "vivid-colour",
-  "warm-palette",
   "low-key"
  ],
  "saving-private-ryan": [
@@ -1551,40 +1533,36 @@
   "bright-airy"
  ],
  "scarface": [
-  "muted-colour",
-  "warm-palette"
+  "muted-colour"
  ],
  "scary-movie": [
   "vivid-colour",
-  "cool-palette"
+  "cool-palette",
+  "colour-blue"
  ],
  "scream-7": [
   "vivid-colour",
-  "warm-palette",
+  "colour-orange",
   "low-key"
  ],
  "send-help": [
   "vivid-colour",
   "warm-palette",
+  "colour-red",
   "low-key"
  ],
- "sense-and-sensibility": [
-  "warm-palette"
- ],
+ "sense-and-sensibility": [],
  "seriously-single": [
   "vivid-colour",
-  "warm-palette"
+  "colour-pink"
  ],
- "seven-samurai": [
-  "warm-palette"
- ],
+ "seven-samurai": [],
  "sew-the-winter-to-my-skin": [],
  "sex-education": [
   "low-key"
  ],
  "shadow": [
-  "muted-colour",
-  "warm-palette"
+  "muted-colour"
  ],
  "shaka-ilembe": [],
  "shakespeare-in-love": [
@@ -1592,12 +1570,11 @@
   "warm-palette",
   "low-key"
  ],
- "shelter": [
-  "warm-palette"
- ],
+ "shelter": [],
  "shrek-2": [
   "vivid-colour",
-  "cool-palette"
+  "cool-palette",
+  "colour-green"
  ],
  "shrek-forever-after": [
   "vivid-colour",
@@ -1605,11 +1582,15 @@
  ],
  "shrek-the-third": [
   "vivid-colour",
-  "cool-palette"
+  "cool-palette",
+  "colour-green",
+  "colour-blue"
  ],
  "shrek": [
   "vivid-colour",
-  "cool-palette"
+  "cool-palette",
+  "colour-green",
+  "colour-blue"
  ],
  "shutter-island": [
   "vivid-colour",
@@ -1620,7 +1601,8 @@
  ],
  "silverton-siege": [
   "vivid-colour",
-  "warm-palette"
+  "warm-palette",
+  "colour-orange"
  ],
  "singin-in-the-rain": [
   "bright-airy"
@@ -1634,39 +1616,42 @@
  ],
  "spider-man-2": [
   "vivid-colour",
-  "warm-palette"
+  "warm-palette",
+  "colour-red"
  ],
  "spider-man-3": [],
  "spider-man-brand-new-day": [
   "vivid-colour",
   "warm-palette",
+  "colour-red",
   "low-key"
  ],
  "spider-man-far-from-home": [
   "vivid-colour",
-  "cool-palette"
+  "cool-palette",
+  "colour-blue"
  ],
  "spider-man-homecoming": [],
- "spider-man-no-way-home": [
-  "warm-palette"
- ],
+ "spider-man-no-way-home": [],
  "spider-man": [
   "vivid-colour",
-  "warm-palette"
+  "warm-palette",
+  "colour-red",
+  "colour-orange"
  ],
  "spider-noir": [
   "low-key"
  ],
  "squid-game": [
   "vivid-colour",
-  "warm-palette"
+  "warm-palette",
+  "colour-orange"
  ],
  "stagecoach": [
   "black-and-white"
  ],
  "star-wars-episode-vii-the-force-awakens": [
   "vivid-colour",
-  "warm-palette",
   "low-key"
  ],
  "star-wars": [
@@ -1685,21 +1670,20 @@
  ],
  "street-fighter": [
   "vivid-colour",
-  "warm-palette"
+  "warm-palette",
+  "colour-red"
  ],
- "sunrise": [
-  "warm-palette"
- ],
+ "sunrise": [],
  "sunset-boulevard": [
   "black-and-white"
  ],
  "supergirl": [
   "vivid-colour",
-  "cool-palette"
+  "cool-palette",
+  "colour-blue"
  ],
  "taxi-driver": [
   "vivid-colour",
-  "warm-palette",
   "low-key"
  ],
  "tenzing": [],
@@ -1709,11 +1693,13 @@
  ],
  "the-adventures-of-robin-hood": [
   "vivid-colour",
-  "warm-palette"
+  "warm-palette",
+  "colour-red"
  ],
  "the-african-queen": [
   "vivid-colour",
   "warm-palette",
+  "colour-yellow",
   "bright-airy"
  ],
  "the-amazing-spider-man-2": [],
@@ -1721,12 +1707,11 @@
   "vivid-colour",
   "low-key"
  ],
- "the-animatrix": [
-  "warm-palette"
- ],
+ "the-animatrix": [],
  "the-avengers": [
   "vivid-colour",
-  "cool-palette"
+  "cool-palette",
+  "colour-teal"
  ],
  "the-batman": [
   "vivid-colour",
@@ -1734,12 +1719,13 @@
  ],
  "the-beast": [
   "vivid-colour",
-  "warm-palette",
   "low-key"
  ],
  "the-best-years-of-our-lives": [
   "vivid-colour",
-  "warm-palette"
+  "warm-palette",
+  "colour-red",
+  "colour-orange"
  ],
  "the-blair-witch-project": [
   "muted-colour",
@@ -1747,18 +1733,21 @@
  ],
  "the-blood-of-jesus": [
   "vivid-colour",
-  "warm-palette"
+  "warm-palette",
+  "colour-yellow"
  ],
  "the-body": [
   "muted-colour",
-  "warm-palette"
+  "colour-pink"
  ],
  "the-bourne-identity": [
-  "vivid-colour"
+  "vivid-colour",
+  "colour-blue"
  ],
  "the-bourne-ultimatum": [
   "vivid-colour",
-  "cool-palette"
+  "cool-palette",
+  "colour-blue"
  ],
  "the-brave-ones": [
   "vivid-colour",
@@ -1773,7 +1762,8 @@
  ],
  "the-cat-in-the-hat": [
   "vivid-colour",
-  "cool-palette"
+  "cool-palette",
+  "colour-blue"
  ],
  "the-chronicles-of-narnia-prince-caspian": [
   "vivid-colour",
@@ -1788,27 +1778,25 @@
   "low-key"
  ],
  "the-curious-case-of-benjamin-button": [
-  "vivid-colour",
-  "warm-palette"
+  "vivid-colour"
  ],
  "the-da-vinci-code": [
   "vivid-colour",
-  "warm-palette",
   "low-key"
  ],
  "the-danish-girl": [
   "vivid-colour"
  ],
  "the-day-after-tomorrow": [
-  "cool-palette"
+  "cool-palette",
+  "colour-blue"
  ],
  "the-deer-hunter": [
   "muted-colour",
   "low-key"
  ],
  "the-devil-wears-prada-2": [
-  "muted-colour",
-  "warm-palette"
+  "muted-colour"
  ],
  "the-dog-stars": [],
  "the-drama": [
@@ -1816,9 +1804,11 @@
  ],
  "the-emperor-jones": [
   "vivid-colour",
-  "warm-palette"
+  "colour-blue"
  ],
- "the-end-of-oak-street": [],
+ "the-end-of-oak-street": [
+  "colour-blue"
+ ],
  "the-expendables-2": [
   "vivid-colour",
   "warm-palette",
@@ -1833,7 +1823,8 @@
  ],
  "the-fast-and-the-furious": [
   "vivid-colour",
-  "warm-palette"
+  "warm-palette",
+  "colour-orange"
  ],
  "the-fifth-element": [
   "vivid-colour",
@@ -1841,17 +1832,16 @@
  ],
  "the-fix": [
   "vivid-colour",
-  "warm-palette",
   "low-key"
  ],
  "the-furious": [
   "vivid-colour",
-  "warm-palette",
   "low-key"
  ],
  "the-general": [
   "vivid-colour",
-  "cool-palette"
+  "cool-palette",
+  "colour-blue"
  ],
  "the-girl-with-the-dragon-tattoo": [],
  "the-godfather-part-ii": [
@@ -1859,7 +1849,6 @@
   "low-key"
  ],
  "the-godfather-part-iii": [
-  "warm-palette",
   "low-key"
  ],
  "the-godfather": [
@@ -1881,28 +1870,22 @@
   "warm-palette",
   "bright-airy"
  ],
- "the-green-mile": [
-  "warm-palette"
- ],
+ "the-green-mile": [],
  "the-heart-is-a-muscle": [
   "vivid-colour",
   "warm-palette",
   "low-key"
  ],
  "the-hobbit-an-unexpected-journey": [
-  "warm-palette",
   "low-key"
  ],
  "the-hobbit-the-battle-of-the-five-armies": [
   "vivid-colour"
  ],
  "the-hobbit-the-desolation-of-smaug": [
-  "warm-palette",
   "low-key"
  ],
- "the-holiday": [
-  "warm-palette"
- ],
+ "the-holiday": [],
  "the-house-is-black": [
   "black-and-white"
  ],
@@ -1924,7 +1907,8 @@
  "the-hunger-games-sunrise-on-the-reaping": [],
  "the-hunger-games-the-ballad-of-songbirds-and-snakes": [
   "vivid-colour",
-  "warm-palette"
+  "warm-palette",
+  "colour-orange"
  ],
  "the-hunger-games": [
   "vivid-colour",
@@ -1936,7 +1920,8 @@
  ],
  "the-joe-louis-story": [
   "vivid-colour",
-  "warm-palette"
+  "warm-palette",
+  "colour-yellow"
  ],
  "the-jungle-book": [
   "vivid-colour",
@@ -1944,11 +1929,12 @@
  ],
  "the-karate-kid-2010": [
   "vivid-colour",
-  "warm-palette"
+  "warm-palette",
+  "colour-red",
+  "colour-orange"
  ],
  "the-last-days-of-ptolemy-grey": [
-  "vivid-colour",
-  "warm-palette"
+  "vivid-colour"
  ],
  "the-lion-king": [
   "vivid-colour",
@@ -1957,7 +1943,7 @@
  ],
  "the-lord-of-the-rings-the-fellowship-of-the-ring": [
   "vivid-colour",
-  "warm-palette"
+  "colour-yellow"
  ],
  "the-lord-of-the-rings-the-return-of-the-king": [
   "muted-colour"
@@ -1977,20 +1963,15 @@
  ],
  "the-lost-world-jurassic-park": [
   "muted-colour",
-  "warm-palette",
   "low-key"
  ],
  "the-maltese-falcon": [
-  "vivid-colour",
-  "warm-palette"
+  "vivid-colour"
  ],
  "the-mandalorian-and-grogu": [
-  "vivid-colour",
-  "warm-palette"
+  "vivid-colour"
  ],
- "the-martian": [
-  "warm-palette"
- ],
+ "the-martian": [],
  "the-matrix-reloaded": [
   "vivid-colour",
   "cool-palette"
@@ -2001,19 +1982,24 @@
  "the-matrix-revolutions": [
   "vivid-colour",
   "cool-palette",
+  "colour-green",
+  "colour-teal",
   "low-key"
  ],
  "the-matrix": [
   "vivid-colour",
+  "colour-green",
   "low-key"
  ],
  "the-mongoose": [
   "vivid-colour",
-  "warm-palette"
+  "warm-palette",
+  "colour-red"
  ],
  "the-mother-of-all-lies": [
   "vivid-colour",
-  "warm-palette"
+  "warm-palette",
+  "colour-red"
  ],
  "the-night-of-the-hunter": [
   "black-and-white"
@@ -2024,22 +2010,21 @@
  ],
  "the-odyssey": [
   "vivid-colour",
-  "warm-palette",
   "low-key"
  ],
  "the-ox-bow-incident": [
-  "warm-palette"
+  "warm-palette",
+  "colour-red"
  ],
  "the-pianist": [
-  "warm-palette",
   "low-key"
  ],
  "the-polar-express": [
   "vivid-colour",
-  "cool-palette"
+  "cool-palette",
+  "colour-blue"
  ],
  "the-polygamist": [
-  "warm-palette",
   "low-key"
  ],
  "the-pursuit-of-happyness": [],
@@ -2049,16 +2034,16 @@
  "the-revenant": [],
  "the-searchers": [
   "vivid-colour",
-  "warm-palette"
+  "warm-palette",
+  "colour-red"
  ],
  "the-shawshank-redemption": [
   "vivid-colour",
-  "warm-palette",
   "low-key"
  ],
  "the-sheep-detectives": [
   "vivid-colour",
-  "warm-palette"
+  "colour-green"
  ],
  "the-shop-around-the-corner": [
   "black-and-white",
@@ -2066,39 +2051,36 @@
  ],
  "the-social-network": [
   "vivid-colour",
-  "warm-palette",
   "low-key"
  ],
  "the-sound-of-music": [
-  "warm-palette",
   "bright-airy"
  ],
  "the-super-mario-galaxy-movie": [
-  "vivid-colour"
+  "vivid-colour",
+  "colour-blue",
+  "colour-pink"
  ],
  "the-theory-of-everything": [
-  "cool-palette"
+  "cool-palette",
+  "colour-blue"
  ],
  "the-truman-show": [
   "vivid-colour",
-  "cool-palette"
+  "cool-palette",
+  "colour-blue"
  ],
  "the-witcher": [
   "vivid-colour",
   "warm-palette",
   "low-key"
  ],
- "the-wizard-of-oz": [
-  "warm-palette"
- ],
+ "the-wizard-of-oz": [],
  "the-wolf-of-wall-street": [
   "vivid-colour",
-  "warm-palette",
   "low-key"
  ],
- "the-wrecking-crew": [
-  "warm-palette"
- ],
+ "the-wrecking-crew": [],
  "thelma-and-louise": [
   "muted-colour",
   "warm-palette",
@@ -2107,21 +2089,17 @@
  "this-is-not-a-burial": [
   "vivid-colour",
   "cool-palette",
+  "colour-blue",
   "low-key"
  ],
  "timbuktu": [
-  "vivid-colour",
-  "warm-palette"
+  "vivid-colour"
  ],
- "titanic": [
-  "warm-palette"
- ],
+ "titanic": [],
  "to-kill-a-mockingbird": [
   "black-and-white"
  ],
- "top-gun": [
-  "warm-palette"
- ],
+ "top-gun": [],
  "top-hat": [
   "vivid-colour",
   "warm-palette"
@@ -2129,20 +2107,17 @@
  "touch-of-evil": [
   "black-and-white"
  ],
- "touki-bouki": [
-  "warm-palette"
- ],
+ "touki-bouki": [],
  "toy-story-5": [
   "vivid-colour"
  ],
  "toy-story": [
   "vivid-colour",
-  "cool-palette"
+  "cool-palette",
+  "colour-blue"
  ],
  "training-day": [],
- "transformers": [
-  "warm-palette"
- ],
+ "transformers": [],
  "tron-legacy": [
   "vivid-colour",
   "cool-palette",
@@ -2154,7 +2129,8 @@
  ],
  "umthetho": [
   "vivid-colour",
-  "warm-palette"
+  "warm-palette",
+  "colour-orange"
  ],
  "unseen": [],
  "venom": [
@@ -2165,7 +2141,8 @@
  ],
  "vertigo": [
   "vivid-colour",
-  "warm-palette"
+  "warm-palette",
+  "colour-red"
  ],
  "visionquest": [
   "vivid-colour",
@@ -2173,12 +2150,12 @@
   "low-key"
  ],
  "waiting-to-exhale": [
-  "warm-palette",
   "bright-airy"
  ],
  "war": [
   "vivid-colour",
   "cool-palette",
+  "colour-blue",
   "low-key"
  ],
  "wednesday": [
@@ -2188,29 +2165,32 @@
  ],
  "west-side-story": [
   "vivid-colour",
-  "warm-palette"
+  "warm-palette",
+  "colour-red"
  ],
  "whalefall": [
   "vivid-colour",
   "cool-palette",
+  "colour-teal",
+  "colour-blue",
   "low-key"
  ],
  "white-christmas": [
-  "warm-palette",
   "bright-airy"
  ],
  "wicker": [],
  "widows-bay": [
   "cool-palette",
+  "colour-teal",
   "bright-airy"
  ],
  "wild-horse-nine": [
   "muted-colour",
-  "warm-palette",
   "bright-airy"
  ],
  "wildwood": [
-  "cool-palette"
+  "cool-palette",
+  "colour-blue"
  ],
  "wonder-woman-1984": [
   "vivid-colour",
@@ -2230,9 +2210,7 @@
   "muted-colour"
  ],
  "x2": [],
- "you-can-see-everything": [
-  "warm-palette"
- ],
+ "you-can-see-everything": [],
  "your-mother-your-mother-your-mother": [
   "vivid-colour",
   "warm-palette",

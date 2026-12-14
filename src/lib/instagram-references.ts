@@ -1,11 +1,12 @@
 // Instagram posts added to a project's references (Ika, 2026-10-22): the project's own, seen only by
 // its owner and the people invited to it. Rows live in `project_references` with kind "instagram";
-// covers in the project's private "project-files" folder, opened with short-lived links.
+// covers in the project's private "project-files" folder, opened with links that stay the same for a while.
 // Migration: 20261104000000_project_instagram_references.sql.
 import type { SupabaseClient } from "@supabase/supabase-js";
 
 import type { Credit } from "@/features/explore/creators";
 import { parseInstagramLink, type InstagramLink } from "@/lib/instagram";
+import { referenceCoverLinks } from "@/lib/file-link-actions";
 
 export type InstagramReference = {
   id: string;
@@ -47,11 +48,10 @@ export const referenceSlug = (link: InstagramLink) => `instagram-${link.code}`;
 
 export const referenceHref = (projectId: string, id: string) => `/projects/${projectId}/references/${id}`;
 
-/** Rows with their covers' links (valid for an hour). Rows whose link no longer reads are left out. */
-export async function toReferences(db: SupabaseClient, rows: Row[]): Promise<InstagramReference[]> {
+/** Rows with their covers' links (the same link for a while, file-link-actions.ts). Rows whose link no longer reads are left out. */
+export async function toReferences(rows: Row[]): Promise<InstagramReference[]> {
   const paths = rows.flatMap((r) => (r.cover_path ? [r.cover_path] : []));
-  const signed = paths.length ? ((await db.storage.from("project-files").createSignedUrls(paths, 60 * 60)).data ?? []) : [];
-  const urls = new Map(signed.map((s) => [s.path, s.signedUrl] as const));
+  const urls = new Map(Object.entries(paths.length ? await referenceCoverLinks(paths) : {}));
   return rows.flatMap((r) => {
     const link = parseInstagramLink(r.link);
     if (!link) return [];
@@ -85,7 +85,7 @@ export async function loadInstagramReferences(db: SupabaseClient, projectId: str
     .is("deleted_at", null)
     .order("created_at", { ascending: false });
   if (error) throw new Error(error.message);
-  return toReferences(db, data as Row[]);
+  return toReferences(data as Row[]);
 }
 
 /** One reference, or null when it's gone or the person can't see it. */
@@ -99,5 +99,5 @@ export async function loadInstagramReference(db: SupabaseClient, projectId: stri
     .is("deleted_at", null)
     .maybeSingle();
   if (!data) return null;
-  return (await toReferences(db, [data as Row]))[0] ?? null;
+  return (await toReferences([data as Row]))[0] ?? null;
 }

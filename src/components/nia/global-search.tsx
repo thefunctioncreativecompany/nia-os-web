@@ -10,6 +10,7 @@ import { completions, correctQuery, matchesAll, norm, recentSearches, rememberSe
 import { POPULAR } from "@/features/navbar/try-ideas";
 import { timeAgo } from "@/lib/projects";
 import { createClient } from "@/lib/supabase/client";
+import { projectFileLink } from "@/lib/file-link-actions";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -588,16 +589,18 @@ const pictures = new Map<string, string | null>();
 const miniatures = new Map<string, TemplatePreview | null>();
 
 function useFilePicture(file: Result["file"]) {
-  const path = file ? (file.kind === "image" ? file.path : file.thumb) : null;
+  // A picture's smaller copy when it has one, never the original (Supabase's free plan).
+  const path = file ? (file.kind === "image" ? (file.thumb ?? file.path) : file.thumb) : null;
   const [url, setUrl] = useState<string | null | undefined>(path ? pictures.get(path) : null);
   useEffect(() => {
     if (!path || pictures.has(path)) return;
     let live = true;
     // A short wait, so moving quickly through results doesn't fetch every picture on the way.
     const timer = window.setTimeout(async () => {
-      const { data } = await createClient().storage.from("project-files").createSignedUrl(path, 60 * 60);
-      pictures.set(path, data?.signedUrl ?? null);
-      if (live) setUrl(data?.signedUrl ?? null);
+      // The same link for a while (file-link-actions.ts), so the browser reuses the picture.
+      const link = await projectFileLink(path).catch(() => null);
+      pictures.set(path, link);
+      if (live) setUrl(link);
     }, 120);
     return () => {
       live = false;
@@ -650,7 +653,7 @@ function Preview({ result: r, now, onOpen }: { result: Result; now: number; onOp
           {picture === undefined ? (
             <Skeleton className="size-full" />
           ) : picture ? (
-            // A signed link from Supabase Storage, shown as is.
+            // A link from Supabase Storage (the smaller copy), shown as is.
             // eslint-disable-next-line @next/next/no-img-element
             <img src={picture} alt="" className="size-full object-contain" />
           ) : (

@@ -156,6 +156,12 @@ keep their flow, and their visual interest comes from the user's own work.
   2026-11-19 on every row of titles on Explore (Top 10, Creators' films on YouTube too); the
   rank and the film-type label hide while it plays. Sound: browsers only allow it after a click
   on the page (Chrome); Safari keeps it muted unless the site is allowed to auto-play.
+  2026-11-21 on the Explore all canvas too (Ika: "autoplay on cover on the explore all";
+  `canvas-trailer.tsx`): the canvas's tiles can't move aside, so a 16:9 frame as tall as a poster
+  (about 515 × 290) is drawn open from the tile over its neighbours, kept in view and clear of
+  the top bar, help line and Send feedback; dragging, scrolling or arrow keys close it, a click
+  opens the title, the background sound rests while it plays. Shared player code:
+  `trailer-player.ts`.
 - **VE3. Calm visuals in the flow screens.** Project page: built 2026-11-19 on computers (Ika:
   "now the project page cover backdrop"): a soft, blurred wash of the project's cover behind the
   header, from under the top bar to the tabs (same picture as the thumbnail, no second download;
@@ -424,6 +430,7 @@ Size: S (a day or less), M (a few days), L (a week or more, or several steps).
 | EX7 | Explore search (titles, directors, cast and crew, production tags): a search box and production-detail filters (Look, Camera, Setting, Mood) on the Explore page, shaped like Templates search; results in place of the rows; in the address; menus offer only what fits; taste breaks ties | ✅ | Ika, 2026-11-19. Built from existing pieces; Figma reconcile pending. Answers FB7 |
 | EX8 | Explore franchises: films and series with five or more instalments, each instalment its own title, grouped on a franchise page and found in search | ✅ | Ika, 2026-11-21. Shipped with five (Hunger Games, Lord of the Rings, Matrix, Shrek, Madagascar); more as asked. Franchise page and row need a Figma frame |
 | EX9 | Explore: browse by genre. A Genre menu leads the search filters (Genre, Look, Camera, Setting, Mood), in the address (`?genre=`), offering only genres the search and other choices leave, most used first | ✅ | Ika, 2026-11-27. Platform genre words (`GENRES`); film pop-ups moved to them (Period → Historical, Science fiction → Sci-Fi, Sport → Sports, Spy → Thriller, Biographical → Biography, Slasher → Horror). Creator films count when their type is itself a genre (Fashion film, Branded content, Editorial). Figma reconcile pending |
+| EX10 | Explore all by content type: view the canvas (and timeline) as Trailers · Interviews · Behind the scenes · Press events instead of covers; a click plays the piece | 🔍 | Ika, 2026-11-21. Studied: about 400 trailers, 325 interviews, 65 featurettes, 20 Q&As and press conferences (press kits + title pages); small kinds merged so the canvas doesn't repeat; reviews and articles have no pictures, so not on the canvas; interviews lean to studio titles (little Made in Africa or creators); videos have no publish date, so the timeline places them by release. Needs a design (Claude Design, then Figma) before code |
 | EX10 | Explore layout: titled Explore with a grey Explore all button (canvas or timeline, the view last used) instead of a title that was a link; categories right after Top 10 and Recently added; By studio, By cast & crew and By festival merged into one Browse by row with a switch (Studio · People · Festival · Genre), the genre tiles opening Explore filtered to that genre | ✅ | Ika, 2026-11-28, from a UX review of the page. Figma reconcile pending |
 | OPS | Ika: run `20261107000000_security_function_access.sql`; leaked password protection; paste the two email templates into Supabase; Vercel CLI account and extra projects; delete old branches | ⏸ | From CLAUDE.md → Next week |
 | BETA | Beta pilot: invite the three groups, move them to Pro by hand, read `feedback_review` weekly | ⏸ | Alvin's feedback is the first written review |

@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Shot coverage data poster</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&amp;family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700;9..40,800&amp;display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div style="width: 540px; height: 675px; box-sizing: border-box; background: #F2F0EA; padding: 30px 30px 24px; font-family: 'DM Sans', sans-serif; color: #0F0E0C; display: flex; flex-direction: column; overflow: hidden">
+  <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); font-size: 11px; line-height: 1.4; border-top: 3px solid #0F0E0C; padding-top: 8px">
+    <span style="font-weight: 700">Night Ride</span><span>Shot coverage,<br>4 shoot days</span><span style="text-align: right">Northbound<br>Oct 2026</span>
+  </div>
+  <div style="font-size: 250px; font-weight: 800; letter-spacing: -0.07em; line-height: 0.8; margin: 26px 0 0 -10px; color: {{accent}}">112</div>
+  <div style="font-size: 15px; font-weight: 500; margin-top: 10px">shots captured from a 120-shot list.</div>
+
+  <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-top: 26px">
+    <sc-for list="{{groups}}" as="g" hint-placeholder-count="3">
+      <div>
+        <div style="font-family: 'DM Mono', monospace; font-size: 9.5px; letter-spacing: 0.1em; border-bottom: 1px solid #0F0E0C; padding-bottom: 5px">{{g.title}}</div>
+        <sc-for list="{{g.rows}}" as="r" hint-placeholder-count="5">
+          <div style="padding: 5px 0 4px; border-bottom: 1px solid #D6D4CC">
+            <div style="display: flex; justify-content: space-between; font-size: 11.5px"><span>{{r.k}}</span><span style="font-weight: 700">{{r.v}}</span></div>
+            <div style="height: 4px; margin-top: 3px; width: {{r.w}}; background: {{r.bg}}"></div>
+          </div>
+        </sc-for>
+      </div>
+    </sc-for>
+  </div>
+
+  <div style="flex-grow: 1"></div>
+  <div style="display: flex; justify-content: space-between; align-items: flex-end; font-family: 'DM Mono', monospace; font-size: 8.5px; color: #55554F; line-height: 1.5">
+    <span>SOURCE: SHOTLIST (TYPE · I/E · MOVE)<br>× SHOT LOGGING SHEET (USE = ✓)</span>
+    <span style="font-family: 'DM Sans', sans-serif; font-weight: 800; font-size: 18px; color: #0F0E0C; letter-spacing: -0.03em">nia</span>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#D8361C","options":["#D8361C","#0F0E0C","#0B7A75","#3C1860"]},"$preview":{"width":540,"height":675}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const accent = this.props.accent ?? '#D8361C';
+    const mk = (title, pairs) => {
+      const max = Math.max(...pairs.map((p) => p[1]));
+      return { title, rows: pairs.map(([k, v], i) => ({ k, v, w: Math.round(v / max * 100) + '%', bg: i === 0 ? accent : '#0F0E0C' })) };
+    };
+    const groups = [
+      mk('SHOT TYPE', [['Close-up', 38], ['Medium', 34], ['Wide', 18], ['Extreme CU', 14], ['Insert', 8]]),
+      mk('CAMERA MOVE', [['Static', 46], ['Handheld', 30], ['Dolly', 18], ['Gimbal', 14], ['Jib', 4]]),
+      mk('INT / EXT', [['Exterior', 71], ['Interior', 41], ['Night', 64], ['Day', 48]])
+    ];
+    return { accent, groups };
+  }
+}
+</script>
+</body>
+</html>

@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useReducedMotion } from "framer-motion";
 import { Volume2, VolumeX } from "lucide-react";
 
@@ -13,6 +14,7 @@ import { LIBRARY, type LibraryItem } from "@/features/explore/library";
 import type { CategoryItem } from "./explore-data";
 import { ExploreAllViews } from "./explore-all-views";
 import { PressKitPreview } from "./press-kit-preview";
+import { useCanvasTrailer, type Rect } from "./canvas-trailer";
 import { BackLink } from "@/components/nia/back-link";
 import { SettleImage } from "@/components/nia/settle-image";
 import { servedSized } from "@/lib/served-sized";
@@ -25,6 +27,9 @@ const today = () => new Date().toISOString().slice(0, 10);
 const GAP = 13;
 // Poster shape (height ÷ width), as on Explore all's grid.
 const RATIO = 373 / 268;
+// Below the canvas's bottom edge: the Send feedback button (bottom-6, size-11), which a trailer
+// frame keeps clear of.
+const CORNER = 72;
 // Every title appears once in any run of LIBRARY.length posters across; going down, each row
 // starts this many titles further on, so the same poster never sits above or beside itself.
 const N = LIBRARY.length;
@@ -47,7 +52,8 @@ type Range = { c0: number; c1: number; top: number; bottom: number };
 // columns stepped down. Columns are a masonry like the Creators gallery (Ika, 2026-10-23): each
 // tile as tall as its shape needs, so a 9:16 reel stands tall and a wide film lies flat. Drag it (it glides on after a flick), scroll with a trackpad or wheel, or
 // use the arrow keys. Only the posters in view are drawn. A poster lifts and shows its name when
-// pointed at; a click opens it (a drag never does). Reduced motion: no glide, no lift.
+// pointed at; a click opens it (a drag never does). Resting on one plays its trailer
+// (canvas-trailer.tsx). Reduced motion: no glide, no lift, no trailers.
 export function LibraryCanvas() {
   const reduce = useReducedMotion();
   const phone = useMediaQuery("(max-width: 47.99rem)");
@@ -85,6 +91,36 @@ export function LibraryCanvas() {
   const suppressClick = useRef(false);
   // The view you arrive at settles in (Ika, 2026-11-18); tiles you pan to later just appear.
   const [arriving, setArriving] = useState(true);
+  const router = useRouter();
+  const header = useRef<HTMLDivElement>(null);
+  const help = useRef<HTMLParagraphElement>(null);
+  // The background sound rests while a trailer plays.
+  const [quiet, setQuiet] = useState(false);
+
+  // A trailer's frame: 16:9, as tall as a poster, centred on its tile, kept in view and clear of
+  // the top bar, the help line and the Send feedback button.
+  const place = useCallback(
+    (tile: Rect): Rect => {
+      const el = box.current;
+      const h = Math.round(tileW * RATIO);
+      const w = Math.round((h * 16) / 9);
+      if (!el) return { x: tile.x, y: tile.y, w, h };
+      const { x: ox, y: oy } = offset.current;
+      const clamp = (v: number, lo: number, hi: number) => Math.max(lo, Math.min(v, hi));
+      const top = header.current?.offsetHeight ?? 0;
+      const bottom = Math.min(help.current?.offsetTop ?? el.clientHeight, el.clientHeight - CORNER) - GAP;
+      const x = clamp(tile.x + ox + (tile.w - w) / 2, GAP, el.clientWidth - GAP - w);
+      const y = clamp(tile.y + oy + (tile.h - h) / 2, top, bottom - h);
+      return { x: Math.round(x - ox), y: Math.round(y - oy), w, h };
+    },
+    [tileW],
+  );
+  const trailer = useCanvasTrailer({
+    place,
+    onActivate: (item) => (item.open.kind === "page" ? router.push(item.open.href) : setOpen({ filmId: item.open.filmId })),
+    onPlaying: setQuiet,
+  });
+  const { moved } = trailer;
   useEffect(() => {
     const t = setTimeout(() => setArriving(false), 2000);
     return () => clearTimeout(t);
@@ -108,9 +144,10 @@ export function LibraryCanvas() {
   const pan = useCallback(
     (dx: number, dy: number) => {
       offset.current = { x: offset.current.x + dx, y: offset.current.y + dy };
+      moved();
       apply();
     },
-    [apply],
+    [apply, moved],
   );
 
   // Start with the columns centred and a little room at the top.
@@ -234,12 +271,27 @@ export function LibraryCanvas() {
     >
       <div ref={plane} className="absolute top-0 left-0 will-change-transform">
         {cells.map(({ key, item, x, y, h }) => (
-          <Tile key={key} item={item} x={x} y={y} w={tileW} h={h} isNew={isNewOn(item.added, day)} settle={arriving} onFilm={(filmId) => setOpen({ filmId })} />
+          <Tile
+            key={key}
+            id={key}
+            item={item}
+            x={x}
+            y={y}
+            w={tileW}
+            h={h}
+            isNew={isNewOn(item.added, day)}
+            settle={arriving}
+            live={trailer.live === key}
+            onFilm={(filmId) => setOpen({ filmId })}
+            onEnter={(e) => trailer.enter(e, key, item, { x, y, w: tileW, h })}
+            onLeave={trailer.leave}
+          />
         ))}
+        {trailer.overlay}
       </div>
 
       {/* Where you are, and the way back. */}
-      <div className="pointer-events-none absolute inset-x-0 top-0 z-10 flex flex-wrap items-center justify-between gap-3 p-4 md:p-6">
+      <div ref={header} className="pointer-events-none absolute inset-x-0 top-0 z-10 flex flex-wrap items-center justify-between gap-3 p-4 md:p-6">
         <BackLink
           href={exploreHome()}
           className="pointer-events-auto rounded-full bg-card/90 px-4 py-2 text-sm leading-[1.4] font-bold text-muted-foreground shadow-card outline-none backdrop-blur-sm hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50"
@@ -247,12 +299,12 @@ export function LibraryCanvas() {
           ← Back to Explore
         </BackLink>
         <div className="flex items-center gap-2">
-          <Ambience />
+          <Ambience quiet={quiet} />
           <h1 className="sr-only">Explore all</h1>
           <ExploreAllViews current="canvas" />
         </div>
       </div>
-      <p id="library-help" className="pointer-events-none absolute bottom-4 left-1/2 z-10 -translate-x-1/2 rounded-full bg-card/90 px-4 py-2 text-caption text-muted-foreground shadow-card backdrop-blur-sm max-lg:bottom-28">
+      <p ref={help} id="library-help" className="pointer-events-none absolute bottom-4 left-1/2 z-10 -translate-x-1/2 rounded-full bg-card/90 px-4 py-2 text-caption text-muted-foreground shadow-card backdrop-blur-sm max-lg:bottom-28">
         {touch ? "Drag to explore" : "Drag, scroll or use the arrow keys to explore"}
       </p>
 
@@ -271,13 +323,14 @@ export function LibraryCanvas() {
 
 // The canvas's ambience (Ika, 2026-10-22): a quiet screening-room tone that fades in while you're
 // on Explore all and out when you leave or switch tabs, with a button to turn it off (remembered
-// on this device). Hidden when interface sounds are off in Settings.
-function Ambience() {
+// on this device). Hidden when interface sounds are off in Settings. It rests (`quiet`) while a
+// trailer plays.
+function Ambience({ quiet }: { quiet: boolean }) {
   const sounds = useSyncExternalStore(subscribeSounds, soundsOn, () => false);
   const on = useSyncExternalStore(subscribeSounds, ambienceOn, () => false);
 
   useEffect(() => {
-    if (!sounds || !on) return;
+    if (!sounds || !on || quiet) return;
     const loop = ambientLoop("/sounds/explore-ambient.mp3", 2);
     void loop.start();
     // Browsers hold sound until someone interacts; the first tap or key starts it.
@@ -292,7 +345,7 @@ function Ambience() {
       window.removeEventListener("keydown", wake);
       document.removeEventListener("visibilitychange", visibility);
     };
-  }, [sounds, on]);
+  }, [sounds, on, quiet]);
 
   if (!sounds) return null;
   const Icon = on ? Volume2 : VolumeX;
@@ -310,9 +363,36 @@ function Ambience() {
 }
 
 // One tile on the canvas, at its shape: a title page link, or a button that opens the film's pop-up.
-function Tile({ item, x, y, w, h, isNew, settle, onFilm }: { item: LibraryItem; x: number; y: number; w: number; h: number; isNew: boolean; settle: boolean; onFilm: (filmId: string) => void }) {
+// While its trailer plays (`live`), it rests unlifted under the trailer's frame.
+function Tile({
+  id,
+  item,
+  x,
+  y,
+  w,
+  h,
+  isNew,
+  settle,
+  live,
+  onFilm,
+  onEnter,
+  onLeave,
+}: {
+  id: string;
+  item: LibraryItem;
+  x: number;
+  y: number;
+  w: number;
+  h: number;
+  isNew: boolean;
+  settle: boolean;
+  live: boolean;
+  onFilm: (filmId: string) => void;
+  onEnter: (e: React.PointerEvent) => void;
+  onLeave: () => void;
+}) {
   const className = cn(
-    "group absolute overflow-hidden rounded-lg text-left text-foreground shadow-card outline-none transition-[scale,box-shadow] duration-lift ease-glide hover:z-[3] hover:scale-104 hover:shadow-card-hover focus-visible:z-[3] focus-visible:scale-104 focus-visible:shadow-card-hover focus-visible:ring-3 focus-visible:ring-ring/50 motion-reduce:hover:scale-100 motion-reduce:focus-visible:scale-100",
+    "group absolute overflow-hidden rounded-lg text-left text-foreground shadow-card outline-none transition-[scale,box-shadow] duration-lift ease-glide hover:z-[3] hover:scale-104 hover:shadow-card-hover focus-visible:z-[3] focus-visible:scale-104 focus-visible:shadow-card-hover focus-visible:ring-3 focus-visible:ring-ring/50 motion-reduce:hover:scale-100 motion-reduce:focus-visible:scale-100 data-open:hover:scale-100",
     item.image ? "bg-muted" : item.grain,
   );
   // Only tiles in view are drawn, so each picture is wanted now: never wait to be scrolled to.
@@ -341,13 +421,14 @@ function Tile({ item, x, y, w, h, isNew, settle, onFilm }: { item: LibraryItem; 
     </>
   );
   const style = { left: x, top: y, width: w, height: h };
+  const hover = { "data-tile": id, "data-open": live ? "" : undefined, onPointerEnter: onEnter, onPointerLeave: onLeave };
   const label = `${item.title}, ${item.credit}${isNew ? ", new on Explore" : ""}`;
   return item.open.kind === "page" ? (
-    <Link href={item.open.href} aria-label={label} draggable={false} style={style} className={className}>
+    <Link {...hover} href={item.open.href} aria-label={label} draggable={false} style={style} className={className}>
       {body}
     </Link>
   ) : (
-    <button type="button" aria-label={label} aria-haspopup="dialog" style={style} className={className} onClick={() => item.open.kind === "film" && onFilm(item.open.filmId)}>
+    <button {...hover} type="button" aria-label={label} aria-haspopup="dialog" style={style} className={className} onClick={() => item.open.kind === "film" && onFilm(item.open.filmId)}>
       {body}
     </button>
   );

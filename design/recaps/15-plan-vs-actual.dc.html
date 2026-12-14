@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Plan versus actual recap</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&amp;family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&amp;family=Instrument+Serif:ital@0;1&amp;display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div style="width: 540px; height: 675px; box-sizing: border-box; background: #180E40; padding: 30px 30px 22px; font-family: 'DM Sans', sans-serif; color: #F4F2EC; display: flex; flex-direction: column; overflow: hidden">
+  <div style="font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 0.12em; color: #BEB6DA">NIGHT RIDE · PLANNED VS DELIVERED</div>
+  <div style="font-family: 'Instrument Serif', serif; font-size: 46px; line-height: 1; margin-top: 10px">On time, <span style="font-style: italic; color: {{accent}}">under budget,</span><br>two extra deliverables.</div>
+
+  <div style="display: flex; gap: 18px; font-size: 11px; margin-top: 20px; color: #DCD6EE">
+    <span style="display: flex; align-items: center; gap: 6px"><span style="width: 18px; height: 8px; border: 1px solid #BEB6DA"></span>Plan</span>
+    <span style="display: flex; align-items: center; gap: 6px"><span style="width: 18px; height: 8px; background: {{accent}}"></span>Actual</span>
+  </div>
+
+  <div style="margin-top: 8px">
+    <sc-for list="{{rows}}" as="r" hint-placeholder-count="7">
+      <div style="display: grid; grid-template-columns: 112px minmax(0, 1fr) 70px; gap: 12px; align-items: center; padding: 9px 0; border-bottom: 1px solid #3A2E6A">
+        <div>
+          <div style="font-size: 13px">{{r.k}}</div>
+          <div style="font-family: 'DM Mono', monospace; font-size: 8.5px; color: #A69CC8; margin-top: 2px">{{r.src}}</div>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 3px">
+          <div style="height: 8px; width: {{r.pw}}; border: 1px solid #BEB6DA; box-sizing: border-box"></div>
+          <div style="height: 8px; width: {{r.aw}}; background: {{accent}}"></div>
+        </div>
+        <div style="text-align: right">
+          <div style="font-size: 13px; font-weight: 700">{{r.a}}</div>
+          <div style="font-size: 10px; color: #BEB6DA">of {{r.p}}</div>
+        </div>
+      </div>
+    </sc-for>
+  </div>
+
+  <div style="flex-grow: 1"></div>
+  <div style="display: flex; justify-content: space-between; align-items: flex-end; font-family: 'DM Mono', monospace; font-size: 8.5px; color: #A69CC8">
+    <span>MONEY ROWS HIDDEN BY DEFAULT · SHOWN WITH OWNER’S OK</span>
+    <span style="font-family: 'DM Sans', sans-serif; font-weight: 700; font-size: 16px; color: #F4F2EC; letter-spacing: -0.03em">nia</span>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#F8C820","options":["#F8C820","#A6E2DB","#F6A4DD","#FF6A13"]},"$preview":{"width":540,"height":675}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const raw = [
+      ['Shoot days', 'CALL SHEETS', 4, 4, '4', '4'],
+      ['Shots', 'SHOTLIST → SHOT LOG', 120, 112, '112', '120'],
+      ['Budget', 'PRODUCTION BUDGET', 24000, 22180, '$22.2K', '$24K'],
+      ['Hours on set', 'CALL SHEETS', 48, 46, '46h', '48h'],
+      ['Locations', 'CALL SHEETS · NOTICE', 7, 6, '6', '7'],
+      ['Crew', 'CREW CONTACT LIST', 13, 14, '14', '13'],
+      ['Deliverables', 'CONTENT GUIDELINE', 21, 23, '23', '21']
+    ];
+    const rows = raw.map(([k, src, p, a, as, ps]) => {
+      const max = Math.max(p, a);
+      return { k, src, a: as, p: ps, pw: Math.round(p / max * 100) + '%', aw: Math.round(a / max * 100) + '%' };
+    });
+    return { accent: this.props.accent ?? '#F8C820', rows };
+  }
+}
+</script>
+</body>
+</html>

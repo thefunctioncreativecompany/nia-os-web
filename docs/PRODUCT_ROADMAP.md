@@ -54,6 +54,7 @@ stack and the counts.
 | Desktop navbar | 🔄 N1–N3 done | N4 "Try" ideas, N5 gallery and fallbacks, N6 full check; Figma frames; PA6 (the bar's side edge) waits on Ika |
 | Explore catalogue | 🔄 90 of Best of 2026's top 100 live | The last 10, then the weekly rerank; studio-catalogue titles 2–3 at a time, each with a press kit; AI tagging from a fixed list (EX5) |
 | PostHog activation | 🔄 Installed, session replay on | First recordings on the live site; Replay Vision scanners start then |
+| Search by look | Planned | Search Explore by mood or a dropped still, "You may also like" by look, a brief proposes a workflow and references (`docs/CROSS_MODAL_SEARCH_SPEC.md`) |
 | Meetings (steps 2 and 4 of 4) | 🔄 Steps 1 and 3 live (see Live now); step 2 (Claude's suggested changes on Apply) built, off until an `ANTHROPIC_API_KEY` is added | Add the key for step 2; then Gemini notes arriving by themselves (4). `docs/MEETINGS_SPEC.md` |
 | Desktop app | 🔄 Steps 1, offline documents and notifications live 2026-11-24/25; notifications with Nia closed live 2026-11-27 | Safari check (D2, Ika); a downloadable Tauri app only with a reason (D3); phones after desktop (D4) |
 | Notifications (D8) | 🔄 Part 1 live 2026-11-28: new documents, added to a cast or crew, shoot dates, deliverables and budget changes | Part 2 @mentions in comments live 2026-11-28; part 3 in meeting notes and documents live 2026-11-28; part 4 mentions of people outside the project (email via Resend); Inbox messages with the Inbox |

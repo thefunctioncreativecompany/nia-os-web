@@ -278,7 +278,7 @@ export function timeAgo(iso: string, now: number) {
 export function projectMeta(project: Pick<Project, "createdAt" | "updatedAt" | "updatedByName">, now: number) {
   const edited = new Date(project.updatedAt).getTime() - new Date(project.createdAt).getTime() > 60_000;
   const when = edited
-    ? `Edited ${timeAgo(project.updatedAt, now).toLowerCase()}`
+    ? `Edited ${((ago) => (ago === "Just now" || ago === "Yesterday" ? ago.toLowerCase() : ago))(timeAgo(project.updatedAt, now))}`
     : `Created ${new Date(project.createdAt).toLocaleDateString("en-US", { month: "long", year: "numeric" })}`;
   return project.updatedByName ? `${when} • ${project.updatedByName}` : when;
 }

@@ -36,7 +36,7 @@ type Tab = {
 };
 
 const tabs: Tab[] = [
-  { label: "Home", icon: "/app/home.svg", glyph: House, href: "/home", match: ["home", "settings", "plans"] },
+  { label: "Home", icon: "/app/home.svg", glyph: House, href: "/home", match: ["home"] }, // Settings and Plans open from the account menu: no tab lights up there (UX6).
   { label: "Projects", icon: "/app/folder.svg", glyph: Folder, href: "/projects", match: ["projects"] },
   { label: "Templates", icon: "/app/file-text.svg", glyph: FileText, href: "/templates", match: ["templates"] },
   { label: "Explore", icon: "/app/explore.svg", glyph: LoaderPinwheel, href: "/explore", match: ["explore"] },

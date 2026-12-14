@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Bento Stack story recap</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&amp;family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&amp;family=Instrument+Serif:ital@0;1&amp;display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div style="width: 540px; height: 960px; box-sizing: border-box; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); grid-template-rows: 52px 230px 262px 150px 186px 75px; gap: 1px; background: #0F0E0C; font-family: 'DM Sans', sans-serif; color: #0F0E0C; overflow: hidden">
+
+  <div style="grid-column: 1 / 7; background: #0F0E0C; color: #F4F4F2; display: flex; align-items: center; justify-content: space-between; padding: 0 22px; font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.08em">
+    <span style="font-family: 'DM Sans', sans-serif; font-weight: 700; font-size: 17px; letter-spacing: -0.02em">nia</span>
+    <span>PROJECT RECAP · 001</span>
+    <span>OCT 2026</span>
+  </div>
+
+  <div style="grid-column: 1 / 7; background: {{hero}}; padding: 26px 26px 22px; display: flex; flex-direction: column">
+    <div style="font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.08em">CAMPAIGN FILM · NORTHBOUND</div>
+    <div style="font-family: 'Instrument Serif', serif; font-size: 84px; line-height: 0.95; margin-top: 14px">Night Ride</div>
+    <div style="flex-grow: 1"></div>
+    <div style="display: flex; justify-content: space-between; font-size: 14px; border-top: 1px solid #0F0E0C; padding-top: 10px">
+      <span>New York · Oct 12–15, 2026</span><span>Dir. Ikanyeng Rammutla</span>
+    </div>
+  </div>
+
+  <div style="grid-column: 1 / 4; background: #F6A4DD; padding: 22px; display: flex; flex-direction: column">
+    <div style="font-family: 'Instrument Serif', serif; font-size: 62px; line-height: 0.9">112</div>
+    <div style="font-size: 15px; margin-top: 8px">Shots captured</div>
+    <div style="flex-grow: 1; display: flex; align-items: flex-end; gap: 10px; padding-bottom: 8px; border-bottom: 1px solid #0F0E0C">
+      <div style="width: 32px; height: 70px; background: #0F0E0C"></div>
+      <div style="width: 32px; height: 100px; background: #0F0E0C"></div>
+      <div style="width: 32px; height: 91px; background: #0F0E0C"></div>
+      <div style="width: 32px; height: 68px; background: #0F0E0C"></div>
+    </div>
+    <div style="display: flex; gap: 10px; font-family: 'DM Mono', monospace; font-size: 10px; margin-top: 6px"><span style="width: 32px">D1</span><span style="width: 32px">D2</span><span style="width: 32px">D3</span><span style="width: 32px">D4</span></div>
+  </div>
+
+  <div style="grid-column: 4 / 7; background: #DEDEDB; padding: 22px; display: flex; flex-direction: column">
+    <div style="font-family: 'Instrument Serif', serif; font-size: 62px; line-height: 0.9">93%</div>
+    <div style="font-size: 15px; margin-top: 8px">Of the shot list, done</div>
+    <div style="flex-grow: 1"></div>
+    <div style="display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 4px">
+      <sc-for list="{{cells}}" as="c" hint-placeholder-count="40"><div style="aspect-ratio: 1; background: {{c.bg}}"></div></sc-for>
+    </div>
+    <div style="font-size: 12px; margin-top: 8px">112 of 120 planned · each square = 3 shots</div>
+  </div>
+
+  <div style="grid-column: 1 / 3; background: #F8C820; padding: 18px; display: flex; flex-direction: column; justify-content: space-between">
+    <div style="font-family: 'Instrument Serif', serif; font-size: 52px; line-height: 0.9">4</div>
+    <div style="font-size: 14px">Shoot days</div>
+  </div>
+  <div style="grid-column: 3 / 5; background: #FFFFFF; padding: 18px; display: flex; flex-direction: column; justify-content: space-between">
+    <div style="font-family: 'Instrument Serif', serif; font-size: 52px; line-height: 0.9">14</div>
+    <div style="font-size: 14px">Crew</div>
+  </div>
+  <div style="grid-column: 5 / 7; background: #D9A6F0; padding: 18px; display: flex; flex-direction: column; justify-content: space-between">
+    <div style="font-family: 'Instrument Serif', serif; font-size: 52px; line-height: 0.9">6</div>
+    <div style="font-size: 14px">Locations</div>
+  </div>
+
+  <div style="grid-column: 1 / 7; background: #E9C84F; position: relative; overflow: hidden; padding: 22px 24px">
+    <div style="font-size: 13px">Deliverables shipped</div>
+    <div style="font-family: 'Instrument Serif', serif; font-size: 104px; line-height: 1; margin-top: 4px">23</div>
+    <svg width="300" height="170" viewBox="0 0 300 170" style="position: absolute; right: 0; bottom: 0" role="img" aria-label="12 stills, 6 cutdowns">
+      <path d="M0 170 L44 112 L92 112 L118 76 L150 76 L190 24 L240 170 Z" fill="#24914A"></path>
+      <path d="M160 170 L232 52 L300 170 Z" fill="#D9A6F0"></path>
+      <text x="104" y="150" font-family="DM Sans" font-size="13" fill="#0F0E0C">12 stills</text>
+      <text x="212" y="150" font-family="DM Sans" font-size="13" fill="#0F0E0C">6 cuts</text>
+    </svg>
+  </div>
+
+  <div style="grid-column: 1 / 7; background: #24914A; display: flex; align-items: center; justify-content: space-between; padding: 0 24px; font-size: 14px">
+    <span><span style="font-family: 'Instrument Serif', serif; font-size: 30px; margin-right: 8px">486</span>takes</span>
+    <span><span style="font-family: 'Instrument Serif', serif; font-size: 30px; margin-right: 8px">46h</span>on set</span>
+    <span><span style="font-family: 'Instrument Serif', serif; font-size: 30px; margin-right: 8px">1.8</span>TB</span>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"hero":{"editor":"color","default":"#FF6A13","options":["#FF6A13","#F8C820","#F6A4DD","#24914A"]},"$preview":{"width":540,"height":960}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const cells = [];
+    for (let i = 0; i < 40; i++) cells.push({ bg: i < 37 ? '#0F0E0C' : '#BDBDB8' });
+    return { hero: this.props.hero ?? '#FF6A13', cells };
+  }
+}
+</script>
+</body>
+</html>

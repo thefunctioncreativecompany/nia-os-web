@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>That's a wrap story</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&amp;family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&amp;family=Instrument+Serif:ital@0;1&amp;display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div style="width: 540px; height: 960px; position: relative; overflow: hidden; background: #0F0E0C; font-family: 'DM Sans', sans-serif; color: #FFFFFF">
+  <img src="/_blob/d783f518339c44dc2305319a26a07c28" alt="Rider seated on a scooter in front of a shutter wall" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%">
+  <div style="position: absolute; inset: 0; background: rgba(15,14,12,0.28)"></div>
+
+  <div style="position: absolute; left: 0; right: 0; top: 0; height: 64px; display: flex; overflow: hidden">
+    <sc-for list="{{stripes}}" as="s" hint-placeholder-count="12"><div style="flex: 1; background: {{s.bg}}; transform: skewX(-24deg); margin: 0 -1px"></div></sc-for>
+  </div>
+
+  <div style="position: absolute; left: 28px; right: 28px; top: 92px; display: flex; justify-content: space-between; font-family: 'DM Mono', monospace; font-size: 12px; letter-spacing: 0.1em">
+    <span>SCENE 38 · TAKE 486</span><span>10.15.26</span>
+  </div>
+
+  <div style="position: absolute; left: 24px; right: 24px; top: 132px">
+    <div style="font-family: 'Instrument Serif', serif; font-size: 136px; line-height: 0.86; letter-spacing: -0.01em">That’s<br>a <span style="font-style: italic; color: {{accent}}">wrap.</span></div>
+  </div>
+
+  <div style="position: absolute; left: 20px; right: 20px; bottom: 20px; background: rgba(250,249,245,0.94); color: #0F0E0C; border-radius: 18px; padding: 20px 22px">
+    <div style="display: flex; justify-content: space-between; align-items: baseline">
+      <div style="font-family: 'Instrument Serif', serif; font-size: 36px">Night Ride</div>
+      <div style="font-size: 12px">for Northbound</div>
+    </div>
+    <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin-top: 14px; border-top: 1px solid #0F0E0C; padding-top: 14px">
+      <div><div style="font-family: 'Instrument Serif', serif; font-size: 34px; line-height: 1">4</div><div style="font-size: 11px; margin-top: 4px">nights</div></div>
+      <div><div style="font-family: 'Instrument Serif', serif; font-size: 34px; line-height: 1">14</div><div style="font-size: 11px; margin-top: 4px">crew</div></div>
+      <div><div style="font-family: 'Instrument Serif', serif; font-size: 34px; line-height: 1">112</div><div style="font-size: 11px; margin-top: 4px">shots</div></div>
+      <div><div style="font-family: 'Instrument Serif', serif; font-size: 34px; line-height: 1">6</div><div style="font-size: 11px; margin-top: 4px">locations</div></div>
+    </div>
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 16px; font-size: 11px; color: #3A3A37">
+      <span>Thank you to everyone on set ♥</span><span style="font-weight: 700; font-size: 15px; color: #0F0E0C; letter-spacing: -0.02em">nia</span>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#F8C820","options":["#F8C820","#F6A4DD","#A6E2DB","#FF6A13"]},"$preview":{"width":540,"height":960}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const stripes = [];
+    for (let i = 0; i < 12; i++) stripes.push({ bg: i % 2 ? '#FAF9F5' : '#0F0E0C' });
+    return { accent: this.props.accent ?? '#F8C820', stripes };
+  }
+}
+</script>
+</body>
+</html>

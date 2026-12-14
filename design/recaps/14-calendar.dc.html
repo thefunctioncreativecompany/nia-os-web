@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Production calendar recap</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&amp;family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&amp;family=Instrument+Serif:ital@0;1&amp;display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div style="width: 540px; height: 675px; box-sizing: border-box; background: #FFFFFF; padding: 28px 30px 22px; font-family: 'DM Sans', sans-serif; color: #0F0E0C; display: flex; flex-direction: column; overflow: hidden">
+  <div style="display: flex; justify-content: space-between; align-items: flex-end">
+    <div style="font-family: 'Instrument Serif', serif; font-size: 44px; line-height: 0.95">34 days to<br><span style="font-style: italic">Night Ride</span></div>
+    <div style="display: flex; flex-direction: column; gap: 5px; font-size: 11px">
+      <span style="display: flex; align-items: center; gap: 6px"><span style="width: 12px; height: 12px; background: #A6E2DB"></span>Prep · 14</span>
+      <span style="display: flex; align-items: center; gap: 6px"><span style="width: 12px; height: 12px; background: #E05018"></span>Shoot · 4</span>
+      <span style="display: flex; align-items: center; gap: 6px"><span style="width: 12px; height: 12px; background: #D9C9F0"></span>Post · 16</span>
+    </div>
+  </div>
+
+  <div style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 3px; margin-top: 18px; font-family: 'DM Mono', monospace; font-size: 9px; color: #55554F">
+    <span>MON</span><span>TUE</span><span>WED</span><span>THU</span><span>FRI</span><span>SAT</span><span>SUN</span>
+  </div>
+  <div style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 3px; margin-top: 5px">
+    <sc-for list="{{cells}}" as="c" hint-placeholder-count="35">
+      <div style="height: 60px; box-sizing: border-box; background: {{c.bg}}; color: {{c.fg}}; padding: 5px 6px; display: flex; flex-direction: column; justify-content: space-between">
+        <span style="font-size: 12px; font-weight: 700">{{c.d}}</span>
+        <span style="font-size: 9px; line-height: 1.15">{{c.note}}</span>
+      </div>
+    </sc-for>
+  </div>
+
+  <div style="margin-top: 16px">
+    <div style="font-family: 'DM Mono', monospace; font-size: 9px; letter-spacing: 0.1em; border-bottom: 1px solid #0F0E0C; padding-bottom: 5px">FROM THE PRODUCTION NOTES</div>
+    <sc-for list="{{notes}}" as="n" hint-placeholder-count="3">
+      <div style="display: grid; grid-template-columns: 62px minmax(0, 1fr); gap: 8px; font-size: 11px; padding: 6px 0; border-bottom: 1px solid #E2E1DC"><span style="font-family: 'DM Mono', monospace; font-size: 9.5px; color: #55554F">{{n.d}}</span><span>{{n.t}}</span></div>
+    </sc-for>
+  </div>
+
+  <div style="flex-grow: 1"></div>
+  <div style="display: flex; justify-content: space-between; align-items: flex-end; font-family: 'DM Mono', monospace; font-size: 8.5px; color: #55554F">
+    <span>SOURCE: PROJECT SCHEDULE · CALL SHEETS (CALL, WEATHER, ALERTS) · FILMING NOTICE</span>
+    <span style="font-family: 'DM Sans', sans-serif; font-weight: 700; font-size: 16px; color: #0F0E0C; letter-spacing: -0.03em">nia</span>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":540,"height":675}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const notes = { 'S30': 'Recce', 'O6': 'Permits filed', 'O9': 'Fittings', 'O12': 'Call 17:00', 'O13': 'Call 05:30', 'O14': 'Call 07:00', 'O15': 'Call 09:00', 'O22': 'Rough cut', 'O28': 'Colour', 'O31': 'Delivered' };
+    const cells = [];
+    for (let i = 0; i < 35; i++) {
+      let label, key, phase;
+      if (i < 3) { label = String(28 + i); key = 'S' + (28 + i); phase = 'prep'; }
+      else if (i < 34) { const d = i - 2; label = String(d); key = 'O' + d; phase = d <= 11 ? 'prep' : d <= 15 ? 'shoot' : 'post'; }
+      else { label = '1'; key = 'N1'; phase = 'none'; }
+      const bg = { prep: '#A6E2DB', shoot: '#E05018', post: '#D9C9F0', none: '#F4F4F2' }[phase];
+      cells.push({ d: label, note: notes[key] || '', bg, fg: phase === 'shoot' ? '#FFFFFF' : '#0F0E0C' });
+    }
+    const list = [
+      { d: 'DAY 1', t: 'Times Sq permit 17:00–00:00. No tripods on the plaza, handheld only.' },
+      { d: 'DAY 3', t: 'Rain cover booked at Studio B. Not needed: 54°F and clear.' },
+      { d: 'DAY 4', t: 'Hudson Yards lobby after close. Crew parking on W 33rd.' }
+    ];
+    return { cells, notes: list };
+  }
+}
+</script>
+</body>
+</html>

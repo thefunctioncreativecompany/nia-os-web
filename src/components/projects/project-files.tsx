@@ -700,7 +700,7 @@ export function ProjectFinalAssets({ files, canEdit, now }: { files: ProjectFile
   if (finals.length === 0) return null;
   return (
     <section aria-labelledby="final-assets" className="flex flex-col gap-4">
-      <h2 id="final-assets" className="text-lg leading-[1.4] font-bold text-foreground">
+      <h2 id="final-assets" className="text-subtitle font-semibold text-foreground">
         Final assets · {finals.length}
       </h2>
       <FileGroups files={finals} canEdit={canEdit} now={now} remove={remove} retag={retag} />

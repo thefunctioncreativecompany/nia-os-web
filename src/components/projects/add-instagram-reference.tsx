@@ -25,7 +25,7 @@ const NO_TYPE = "none";
 // Paste an Instagram link into a project's references (Ika, 2026-10-22). Nia reads the post and
 // opens a draft (cover, title, account, date, the caption's credits) to check; nothing is saved
 // until "Add to references". A post Instagram won't share can still be added with a title.
-export function AddInstagramReference({ projectId, held, onAdded }: { projectId: string; held: Set<string>; onAdded: () => void }) {
+export function AddInstagramReference({ projectId, held, onAdded, compact = false }: { projectId: string; held: Set<string>; onAdded: () => void; /** One line, the note only when there's a problem (References' bar, UX25). */ compact?: boolean }) {
   const [url, setUrl] = useState("");
   const [reading, setReading] = useState(false);
   const [problem, setProblem] = useState<string | null>(null);
@@ -61,7 +61,7 @@ export function AddInstagramReference({ projectId, held, onAdded }: { projectId:
           e.preventDefault();
           void read(url);
         }}
-        className="flex max-w-xl gap-3"
+        className={cn("flex gap-3", !compact && "max-w-xl")}
       >
         <Label htmlFor={`instagram-link-${projectId}`} className="sr-only">
           Instagram link
@@ -88,7 +88,7 @@ export function AddInstagramReference({ projectId, held, onAdded }: { projectId:
           placeholder="Paste an Instagram link..."
           aria-invalid={problem ? true : undefined}
           aria-describedby={problem ? `instagram-link-problem-${projectId}` : undefined}
-          className="h-11 flex-1 rounded-lg border-border px-4 text-sm md:text-sm"
+          className={cn("h-11 flex-1 border-border px-4 text-sm md:text-sm", compact ? "rounded-full" : "rounded-lg")}
         />
         <Button type="submit" variant="outline" disabled={reading || !url.trim()}>
           {reading ? (
@@ -100,9 +100,11 @@ export function AddInstagramReference({ projectId, held, onAdded }: { projectId:
           )}
         </Button>
       </form>
-      <p id={`instagram-link-problem-${projectId}`} aria-live="polite" className={cn("text-small", problem ? "text-destructive" : "text-muted-foreground")}>
-        {problem ?? "Only people on this project can see links you add."}
-      </p>
+      {(problem || !compact) && (
+        <p id={`instagram-link-problem-${projectId}`} aria-live="polite" className={cn("text-small", problem ? "text-destructive" : "text-muted-foreground")}>
+          {problem ?? "Only people on this project can see links you add."}
+        </p>
+      )}
 
       {checking && (
         <CheckDraft
