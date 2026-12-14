@@ -23,7 +23,7 @@ describe("what's new", () => {
   it("leads with what matters to the group", () => {
     expect(whatsNew("2026-10-01T00:00:00Z", "production")[0].id).toBe("project-gear");
     expect(whatsNew("2026-10-01T00:00:00Z", "creator")[0].id).toBe("creator-templates");
-    expect(whatsNew("2026-10-01T00:00:00Z", "fashion")[0].id).toBe("shot-list-from-pictures");
+    expect(whatsNew("2026-10-01T00:00:00Z", "fashion")[0].id).toBe("final-assets-gallery");
   });
 
   it("has a date, link and weights for every update", () => {

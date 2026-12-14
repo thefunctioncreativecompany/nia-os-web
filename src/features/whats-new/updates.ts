@@ -31,6 +31,16 @@ export type Update = {
 
 export const UPDATES: Update[] = [
   {
+    id: "final-assets-gallery",
+    date: "2026-12-14",
+    title: "Send your final assets as a gallery",
+    body: "In Share, turn on Final assets gallery and send the link. Clients see only the finished work, and can download each piece or everything as one zip.",
+    href: "/projects",
+    cta: "Open a project",
+    icon: "polaroid",
+    weight: { production: 0.8, fashion: 1, creator: 0.9 },
+  },
+  {
     id: "project-gear",
     date: "2026-12-14",
     title: "A gear list for every project",
