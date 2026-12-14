@@ -86,12 +86,16 @@ export function ShareProjectDialog({
   // 20261111000000_link_access_requests.sql migration is run: the choice then stays hidden).
   const [access, setAccess] = useState<"view" | "request" | null>(null);
   const [requests, setRequests] = useState<{ id: string; name: string; message: string; role: "viewer" | "editor" }[]>([]);
+  // The final assets gallery link (null: off; undefined until 20261215000000_final_assets_gallery.sql
+  // is run, and for everyone but the owner: the section stays hidden).
+  const [gallery, setGallery] = useState<string | null | undefined>(undefined);
 
   const loadRequests = useCallback(async () => {
     if (!isOwner) return;
     const db = createClient();
-    const [a, r] = await Promise.all([db.rpc("project_link_access", { pid: projectId }), db.rpc("pending_access_requests", { pid: projectId })]);
+    const [a, r, g] = await Promise.all([db.rpc("project_link_access", { pid: projectId }), db.rpc("pending_access_requests", { pid: projectId }), db.rpc("project_gallery_link", { pid: projectId })]);
     if (!a.error) setAccess((a.data as "view" | "request" | null) ?? "view");
+    if (!g.error) setGallery((g.data as string | null) ?? null);
     if (!r.error) setRequests((r.data as { id: string; name: string; message: string; role: "viewer" | "editor" }[]) ?? []);
   }, [isOwner, projectId]);
 
@@ -218,6 +222,16 @@ export function ShareProjectDialog({
   };
 
   const link = token && typeof window !== "undefined" ? `${window.location.origin}/share/${token}` : "";
+
+  const toggleGallery = async (enabled: boolean) => {
+    setBusy(true);
+    const { data, error } = await createClient().rpc("set_gallery_link", { pid: projectId, enabled });
+    setBusy(false);
+    if (error) return void toast.error(error.message);
+    setGallery((data as string | null) ?? null);
+    toast.success(enabled ? "Gallery link ready." : "Gallery link turned off. It no longer works.");
+  };
+  const galleryLink = gallery && typeof window !== "undefined" ? `${window.location.origin}/gallery/${gallery}` : "";
 
   return (
     <Dialog open={open} onOpenChange={handleOpenChange}>
@@ -419,6 +433,34 @@ export function ShareProjectDialog({
             </div>
           )}
         </section>
+
+        {isOwner && gallery !== undefined && (
+          <section className="flex flex-col gap-4">
+            <div className="flex items-center justify-between gap-3">
+              <h3 className="text-small leading-normal font-bold text-muted-foreground">Final assets gallery</h3>
+              <label className="flex items-center gap-2 text-caption text-muted-foreground">
+                Final assets only
+                <Switch checked={Boolean(gallery)} disabled={busy} onCheckedChange={toggleGallery} aria-label="Gallery link: final assets only" />
+              </label>
+            </div>
+            {gallery && (
+              <div className="flex gap-3">
+                <p className="min-w-0 flex-1 truncate rounded-lg border border-border bg-nia-surface p-3 text-small text-muted-foreground">{galleryLink}</p>
+                <Button
+                  type="button"
+                  variant="outline"
+                  onClick={async () => {
+                    await navigator.clipboard.writeText(galleryLink);
+                    toast.success("Gallery link copied");
+                  }}
+                  className="h-auto px-4 py-3 text-small font-bold"
+                >
+                  Copy
+                </Button>
+              </div>
+            )}
+          </section>
+        )}
 
         <Button type="button" onClick={() => setOpen(false)} className="h-auto w-full p-3.5">
           Done
