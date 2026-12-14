@@ -5,7 +5,8 @@ import Anthropic from "@anthropic-ai/sdk";
 import { rowId } from "@/lib/schemas";
 import { getSession } from "@/lib/supabase/session";
 import { clock, type TranscriptLine } from "@/features/meetings/parse";
-import { ANSWER_JSON_SCHEMA, PROJECT_FIELDS, answerSchema, toProposals, type Proposal, type ProjectField } from "@/features/meetings/proposals";
+import { ANSWER_JSON_SCHEMA, answerSchema, toProposals } from "@/features/meetings/answer";
+import { PROJECT_FIELDS, type Proposal, type ProjectField } from "@/features/meetings/proposals";
 
 // Suggested changes from a meeting's notes (docs/MEETINGS_SPEC.md, step 2). Claude reads the notes
 // with what the project already holds and answers in a fixed shape (structured output); every

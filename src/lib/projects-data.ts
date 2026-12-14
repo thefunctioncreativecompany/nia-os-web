@@ -42,26 +42,17 @@ export const getProject = cache(
   async (id: string): Promise<{ project: Project; role: ProjectRole; userId: string; now: number }> => {
     const { supabase, user, now } = await requireUser();
     if (!/^[0-9a-f-]{36}$/.test(id)) notFound();
-    const { data, error } = await supabase
-      .from("projects")
-      .select(PROJECT_COLUMNS)
-      .eq("id", id)
-      .is("deleted_at", null)
-      .maybeSingle();
+    // The project and this person's membership at once, so a project shared with them opens
+    // after one trip to the database instead of two (2026-11-24 performance audit).
+    const [{ data, error }, { data: membership }] = await Promise.all([
+      supabase.from("projects").select(PROJECT_COLUMNS).eq("id", id).is("deleted_at", null).maybeSingle(),
+      supabase.from("project_members").select("role").eq("project_id", id).eq("user_id", user.id).maybeSingle(),
+    ]);
     if (error) throw new Error(`Couldn't load this project: ${error.message}`);
     if (!data) notFound();
 
-    let role: ProjectRole = "owner";
-    if (data.owner_id !== user.id) {
-      const { data: membership } = await supabase
-        .from("project_members")
-        .select("role")
-        .eq("project_id", id)
-        .eq("user_id", user.id)
-        .maybeSingle();
-      // No membership row means they see it through the workspace, where everyone edits.
-      role = (membership?.role as ProjectRole | undefined) ?? "editor";
-    }
+    // No membership row means they see it through the workspace, where everyone edits.
+    const role: ProjectRole = data.owner_id === user.id ? "owner" : ((membership?.role as ProjectRole | undefined) ?? "editor");
     return { project: toProject(data), role, userId: user.id, now };
   },
 );

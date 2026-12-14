@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 
-import { answerSchema, readProposals, toProposals, type Answer } from "./proposals";
+import { answerSchema, toProposals, type Answer } from "./answer";
+import { readProposals } from "./proposals";
 
 const change = (c: Partial<Answer["changes"][number]>): Answer["changes"][number] => ({
   kind: "action",

@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Crew pass personal recap</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&amp;family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&amp;family=Instrument+Serif:ital@0;1&amp;display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div style="width: 540px; height: 960px; box-sizing: border-box; background: {{ground}}; padding: 0 44px 40px; font-family: 'DM Sans', sans-serif; color: #0F0E0C; display: flex; flex-direction: column; align-items: center; overflow: hidden">
+  <div style="width: 40px; height: 120px; background: #0F0E0C; display: flex; align-items: flex-end; justify-content: center; padding-bottom: 6px; box-sizing: border-box"><span style="font-family: 'DM Mono', monospace; font-size: 8px; color: #F4F4F2; writing-mode: vertical-rl; transform: rotate(180deg); letter-spacing: 0.2em">NIA · NIGHT RIDE</span></div>
+  <div style="width: 54px; height: 22px; border: 3px solid #6B6B66; border-top: none; border-radius: 0 0 12px 12px; margin-top: -2px"></div>
+
+  <div style="width: 100%; flex-grow: 1; background: #FBFAF6; border-radius: 20px; margin-top: -4px; display: flex; flex-direction: column; overflow: hidden; box-shadow: 0 18px 40px rgba(0,0,0,0.25)">
+    <div style="display: flex; justify-content: center; padding-top: 16px"><div style="width: 62px; height: 12px; border-radius: 6px; background: {{ground}}"></div></div>
+    <div style="background: #0F0E0C; color: #FBFAF6; margin-top: 16px; padding: 12px 22px; display: flex; justify-content: space-between; align-items: center">
+      <span style="font-family: 'Instrument Serif', serif; font-size: 44px; line-height: 1">CREW</span>
+      <span style="font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 0.12em; text-align: right">ALL ACCESS<br>OCT 12–15, 2026</span>
+    </div>
+
+    <div style="padding: 20px 22px 0; display: flex; gap: 16px; align-items: center">
+      <div style="width: 74px; height: 74px; border-radius: 50%; background: #E8E7E3; display: flex; align-items: center; justify-content: center; font-family: 'Instrument Serif', serif; font-size: 30px; flex-shrink: 0">AR</div>
+      <div>
+        <div style="font-family: 'Instrument Serif', serif; font-size: 40px; line-height: 1">Ana Ruiz</div>
+        <div style="font-size: 14px; margin-top: 4px">1st AC · Camera department</div>
+      </div>
+    </div>
+
+    <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin: 20px 22px 0; border-top: 1px solid #0F0E0C">
+      <div style="padding: 12px 0; border-bottom: 1px solid #D9D8D3"><div style="font-family: 'Instrument Serif', serif; font-size: 38px; line-height: 1">4 / 4</div><div style="font-size: 12px; margin-top: 4px">days called</div></div>
+      <div style="padding: 12px 0; border-bottom: 1px solid #D9D8D3"><div style="font-family: 'Instrument Serif', serif; font-size: 38px; line-height: 1">46h</div><div style="font-size: 12px; margin-top: 4px">on set</div></div>
+      <div style="padding: 12px 0; border-bottom: 1px solid #D9D8D3"><div style="font-family: 'Instrument Serif', serif; font-size: 38px; line-height: 1">05:30</div><div style="font-size: 12px; margin-top: 4px">earliest call · Day 2</div></div>
+      <div style="padding: 12px 0; border-bottom: 1px solid #D9D8D3"><div style="font-family: 'Instrument Serif', serif; font-size: 38px; line-height: 1">3</div><div style="font-size: 12px; margin-top: 4px">lenses on the rental log</div></div>
+    </div>
+
+    <div style="margin: 18px 22px 0; background: #F1EFE8; border-radius: 12px; padding: 14px 16px">
+      <div style="font-family: 'DM Mono', monospace; font-size: 9px; letter-spacing: 0.1em; color: #55554F">#COMMENT · SHOTLIST 14A</div>
+      <div style="font-family: 'Instrument Serif', serif; font-style: italic; font-size: 20px; line-height: 1.25; margin-top: 6px">“Every night take on Day 3 was pin sharp. Ana saved the shutter-wall scene.”</div>
+      <div style="font-size: 12px; margin-top: 8px">Ikanyeng Rammutla, Director</div>
+    </div>
+
+    <div style="flex-grow: 1"></div>
+    <div style="padding: 0 22px 18px; display: flex; justify-content: space-between; align-items: flex-end">
+      <div style="font-family: 'DM Mono', monospace; font-size: 8.5px; line-height: 1.6; color: #55554F">CREDIT VERIFIED ON 4 CALL SHEETS<br>SOURCES: CREW LIST · CALL SHEETS ·<br>EQUIPMENT RENTAL LOG · COMMENTS</div>
+      <span style="font-weight: 700; font-size: 20px; letter-spacing: -0.03em">nia</span>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"ground":{"editor":"color","default":"#0B7A75","options":["#0B7A75","#E05018","#F8C820","#3C1860"]},"$preview":{"width":540,"height":960}}'>
+class Component extends DCLogic {
+  renderVals() { return { ground: this.props.ground ?? '#0B7A75' }; }
+}
+</script>
+</body>
+</html>

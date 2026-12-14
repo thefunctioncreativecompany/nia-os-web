@@ -1,0 +1,52 @@
+{
+  "v": 3,
+  "createdOnFiles": {"v": 1, "at": "2026-11-27T12:00:00Z"},
+  "title": "Nia — Project Recap Exports (20 variations)",
+  "launch": {"view": "canvas"},
+  "pages": [],
+  "boards": {
+    "Main.dc.html": {"x": 0, "y": 0, "w": 960, "h": 540, "title": "01 · Bento Classic — Landscape 16:9"},
+    "02-bento-story.dc.html": {"x": 1040, "y": 0, "w": 540, "h": 960, "title": "02 · Bento Stack — Story 9:16"},
+    "03-bento-photo.dc.html": {"x": 1660, "y": 0, "w": 540, "h": 675, "title": "03 · Bento + Still — Post 4:5"},
+    "04-bento-mono.dc.html": {"x": 2280, "y": 0, "w": 540, "h": 540, "title": "04 · Bento Mono — Square 1:1"},
+
+    "05-insights-sheet.dc.html": {"x": 0, "y": 1340, "w": 540, "h": 700, "title": "05 · Insights Sheet — Letter"},
+    "06-wrap-report.dc.html": {"x": 620, "y": 1340, "w": 540, "h": 764, "title": "06 · Wrap Report — A4 PDF"},
+    "07-receipt.dc.html": {"x": 1240, "y": 1340, "w": 360, "h": 800, "title": "07 · Production Receipt — Story"},
+    "08-call-sheet-recap.dc.html": {"x": 1680, "y": 1340, "w": 540, "h": 675, "title": "08 · Call Sheet Stamp — Post 4:5"},
+
+    "09-thats-a-wrap.dc.html": {"x": 0, "y": 2520, "w": 540, "h": 960, "title": "09 · That’s a Wrap — Story"},
+    "10-contact-sheet.dc.html": {"x": 620, "y": 2520, "w": 540, "h": 960, "title": "10 · Contact Sheet — Story"},
+    "11-credits-roll.dc.html": {"x": 1240, "y": 2520, "w": 540, "h": 960, "title": "11 · End Credits — Story"},
+    "12-crew-pass.dc.html": {"x": 1860, "y": 2520, "w": 540, "h": 960, "title": "12 · Crew Pass (personal) — Story"},
+
+    "13-data-poster.dc.html": {"x": 0, "y": 3860, "w": 540, "h": 675, "title": "13 · Swiss Data Poster — Post 4:5"},
+    "14-calendar.dc.html": {"x": 620, "y": 3860, "w": 540, "h": 675, "title": "14 · Production Calendar — Post 4:5"},
+    "15-plan-vs-actual.dc.html": {"x": 1240, "y": 3860, "w": 540, "h": 675, "title": "15 · Plan vs Actual — Post 4:5"},
+    "16-location-map.dc.html": {"x": 1860, "y": 3860, "w": 540, "h": 675, "title": "16 · Location Map — Post 4:5"},
+
+    "17-carousel.dc.html": {"x": 0, "y": 4915, "w": 1700, "h": 620, "title": "17 · Carousel (3 of 5 slides) — 1:1"},
+    "18-year-wrapped.dc.html": {"x": 1780, "y": 4915, "w": 540, "h": 960, "title": "18 · Year in Production — Story"},
+    "19-linkedin-card.dc.html": {"x": 2400, "y": 4915, "w": 960, "h": 502, "title": "19 · Client Delivery — LinkedIn 1.91:1"},
+    "20-release-report.dc.html": {"x": 3440, "y": 4915, "w": 540, "h": 675, "title": "20 · Release Report (+ social) — Post 4:5"}
+  },
+  "order": [
+    "Main.dc.html", "02-bento-story.dc.html", "03-bento-photo.dc.html", "04-bento-mono.dc.html",
+    "05-insights-sheet.dc.html", "06-wrap-report.dc.html", "07-receipt.dc.html", "08-call-sheet-recap.dc.html",
+    "09-thats-a-wrap.dc.html", "10-contact-sheet.dc.html", "11-credits-roll.dc.html", "12-crew-pass.dc.html",
+    "13-data-poster.dc.html", "14-calendar.dc.html", "15-plan-vs-actual.dc.html", "16-location-map.dc.html",
+    "17-carousel.dc.html", "18-year-wrapped.dc.html", "19-linkedin-card.dc.html", "20-release-report.dc.html"
+  ],
+  "notes": {
+    "tA": {"x": 0, "y": -260, "text": "A · Bento — colour-block stat grids (from your references)", "kind": "title1", "maxW": 2820},
+    "tB": {"x": 0, "y": 1080, "text": "B · Documents — report, receipt, call-sheet language", "kind": "title1", "maxW": 2220},
+    "tC": {"x": 0, "y": 2260, "text": "C · Story-first — built for the 9:16 share", "kind": "title1", "maxW": 2400},
+    "tD": {"x": 0, "y": 3600, "text": "D · Data posters — one idea, drawn big", "kind": "title1", "maxW": 2400},
+    "tE": {"x": 0, "y": 4655, "text": "E · Series, people & proof", "kind": "title1", "maxW": 3980},
+    "p1": {"x": -760, "y": -260, "w": 600, "size": "m", "fill": "orange", "text": "NIA RECAPS — the idea\n\nWhen a project wraps, Nia turns data it already holds (schedule, shot list, crew, budget, locations, documents) into a graphic people want to post. Project → Share → Recap: pick a layout, pick a format, toggle stats, export or post.\n\nAll numbers here are SAMPLE data for a fictional project, “Night Ride”. Stills are from your reel. Artboards are drawn at 0.5× (story 540×960 exports at 1080×1920)."},
+    "p2": {"x": -760, "y": 400, "w": 600, "size": "m", "fill": "green", "text": "DATA ALREADY IN NIA → WHERE IT SHOWS UP\n\n• Project details + description / logline (Series Bible) → title, client, dates, logline: all, #17 #19\n• Crew Contact List → headcount, roles, names (opt-in): #11 #12 #18\n• Shoot days + Call Sheets (call, wrap, weather, Alert/Notice, Locations) → #8 #14 #16\n• Shotlist (Type, I/E, Move) × Shot Logging Sheet (Use) → shots, coverage: #10 #13 #15\n• Continuity Log → takes, setups: #5 #7\n• Storyboard frames + uploads → stills: #3 #10 #17\n• References / moodboard → ref vs final frame: #17\n• Production Budget → spend vs plan (hidden by default): #6 #15\n• Equipment Rental Log → kit credits: #12\n• Filming Notice → permits, parking: #14 #16\n• #Comments → quotes (author approves): #12 #17 #19\n• Production notes → day notes: #14\n• Press kit, Press Junket Brief, Content Guideline (BTS / EPK) → #20\n• Optional Instagram connect → post-launch stats: #20\n• Across all projects (template use, collaborators) → #18"},
+    "p3": {"x": -760, "y": 1340, "w": 600, "size": "m", "fill": "teal", "text": "EXPORT + EDITOR\n\nFormats: Story 9:16 · Post 4:5 · Square 1:1 · Landscape 16:9 · LinkedIn 1.91:1 · PDF one-pager\n\nEditor: stat on/off toggles, palette swap, still picker, ‘hide money’ switch.\n\nPrivacy defaults: budget and names off; crew opt in before they appear.\n\nShare: IG Story, download PNG/PDF, copy a live recap link, ‘Send to crew’ (everyone gets their own Crew Pass, #12)."},
+    "p4": {"x": -760, "y": 2520, "w": 600, "size": "m", "fill": "purple", "text": "BUILD PLAN (after you pick)\n\n1. getProjectRecap(projectId) → one stats object built only from what Nia already stores: documents.data per template code, crew, schedule, references, comments, press kit (nothing typed in twice)\n2. Each chosen layout = one React component reading that object\n3. Server render to PNG at 1080 px (next/og or headless Chrome); PDF via print CSS\n4. Recap editor + share sheet at /projects/[id]/recap\n5. Per-crew passes + live recap link\n6. Later: animated MP4 version (counters tick up)\n\nPick 3–5 favourites and I’ll build those first."}
+  },
+  "designSystems": []
+}

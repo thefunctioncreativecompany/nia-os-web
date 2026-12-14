@@ -9,6 +9,8 @@ import { addedOn, allEntries, metaLine, titleCover, titleHref } from "./made-in-
 
 export type LibraryItem = {
   key: string;
+  /** Its id across Explore (items.ts): what its hover trailer is looked up by. */
+  slug: string;
   title: string;
   /** Who made it, or what it is ("TV Series · 2020 · South Africa"). */
   credit: string;
@@ -27,6 +29,7 @@ const norm = (s: string) => s.toLowerCase().replace(/[^a-z0-9]/g, "");
 
 const fromList: LibraryItem[] = allEntries.map((e) => ({
   key: `t:${e.title.slug}`,
+  slug: e.title.slug,
   title: e.title.title,
   credit: e.title.credit ?? metaLine(e.title),
   ...titleCover(e.title.slug),
@@ -38,6 +41,7 @@ const listed = new Set(allEntries.map((e) => norm(e.title.title)));
 
 const fromFilms: LibraryItem[] = FILMS.filter((f) => !listed.has(norm(f.title))).map((f) => ({
   key: `f:${f.id}`,
+  slug: `film-${f.id}`,
   title: f.title,
   credit: f.director,
   image: f.posterUrl ?? f.stillUrl ?? null,
@@ -47,6 +51,7 @@ const fromFilms: LibraryItem[] = FILMS.filter((f) => !listed.has(norm(f.title)))
 
 const fromCreators: LibraryItem[] = creatorFilms.map((f, i) => ({
   key: `c:${f.code}`,
+  slug: f.slug,
   title: f.title,
   credit: leadCredit(f),
   image: creatorImage(f),

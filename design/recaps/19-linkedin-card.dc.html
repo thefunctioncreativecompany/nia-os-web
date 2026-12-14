@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Client delivery LinkedIn card</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&amp;family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&amp;family=Instrument+Serif:ital@0;1&amp;display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div style="width: 960px; height: 502px; display: flex; font-family: 'DM Sans', sans-serif; color: #0F0E0C; background: #F6F6F4; overflow: hidden">
+  <div style="width: 340px; flex-shrink: 0; position: relative">
+    <img src="/_blob/d783f518339c44dc2305319a26a07c28" alt="Rider seated on a scooter in front of a shutter wall" style="width: 100%; height: 100%; object-fit: cover; object-position: 50% 35%; display: block">
+    <div style="position: absolute; left: 18px; top: 18px; background: #F6F6F4; padding: 6px 10px; font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 0.1em">DELIVERED · OCT 31, 2026</div>
+  </div>
+
+  <div style="flex-grow: 1; padding: 32px 36px 26px; display: flex; flex-direction: column; min-width: 0">
+    <div style="font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 0.12em; color: #55554F">CASE STUDY · CAMPAIGN FILM</div>
+    <div style="font-family: 'Instrument Serif', serif; font-size: 52px; line-height: 1; margin-top: 8px">Night Ride <span style="font-style: italic; color: #55554F">for Northbound</span></div>
+    <div style="font-size: 14px; line-height: 1.5; margin-top: 12px; max-width: 520px">A 60-second launch film and social kit for an electric scooter, shot over four nights across New York. Brief to delivery in 34 days.</div>
+
+    <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; margin-top: 20px">
+      <div>
+        <div style="font-family: 'DM Mono', monospace; font-size: 9.5px; letter-spacing: 0.1em; border-bottom: 1px solid #0F0E0C; padding-bottom: 5px">DELIVERABLES</div>
+        <sc-for list="{{dels}}" as="d" hint-placeholder-count="4">
+          <div style="display: flex; justify-content: space-between; font-size: 13px; padding: 6px 0; border-bottom: 1px solid #DEDDD8"><span>{{d.k}}</span><span style="font-weight: 700">{{d.v}}</span></div>
+        </sc-for>
+      </div>
+      <div style="background: #FFFFFF; border: 1px solid #DEDDD8; padding: 14px 16px; display: flex; flex-direction: column">
+        <div style="font-family: 'DM Mono', monospace; font-size: 9px; letter-spacing: 0.1em; color: #55554F">CLIENT COMMENT · ON FINAL CUT</div>
+        <div style="font-family: 'Instrument Serif', serif; font-style: italic; font-size: 19px; line-height: 1.25; margin-top: 8px">“Exactly the city we pictured. The team made four night shoots feel easy.”</div>
+        <div style="flex-grow: 1"></div>
+        <div style="font-size: 12px; margin-top: 8px">Brand lead, Northbound <span style="color: #55554F">· approved for sharing</span></div>
+      </div>
+    </div>
+
+    <div style="flex-grow: 1"></div>
+    <div style="display: flex; justify-content: space-between; align-items: flex-end; border-top: 1px solid #0F0E0C; padding-top: 10px">
+      <div style="font-size: 12px">Directed by Ikanyeng Rammutla · with Maya Okafor, Theo Lindqvist + 11 crew</div>
+      <div style="display: flex; align-items: center; gap: 6px; font-family: 'DM Mono', monospace; font-size: 9px; color: #55554F">MADE WITH <span style="font-family: 'DM Sans', sans-serif; font-weight: 700; font-size: 17px; color: #0F0E0C; letter-spacing: -0.03em">nia</span></div>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":960,"height":502}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const dels = [{ k: 'Hero film, 60s', v: '1' }, { k: 'Instagram reels', v: '4' }, { k: 'Cutdowns 6–15s', v: '6' }, { k: 'Campaign stills', v: '12' }];
+    return { dels };
+  }
+}
+</script>
+</body>
+</html>

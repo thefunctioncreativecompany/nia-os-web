@@ -68,9 +68,9 @@ async function Tour() {
 async function HomeBody() {
   return (
     <>
-      <Suspense fallback={null}>
-        <Upcoming />
-      </Suspense>
+      {/* No boundary of its own: it arrives with the rest of the body. Streamed in separately, it
+          appeared above Recent projects and pushed everything down (2026-11-24 performance audit). */}
+      <Upcoming />
 
       <section aria-labelledby="recent-projects" className="flex flex-col gap-5">
         {/* View all beside the heading, as on Activity, Explore and the project page (Ika, 2026-11-12). */}

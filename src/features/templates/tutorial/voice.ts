@@ -3,7 +3,7 @@ import type { TutorialVoice } from "./template-tutorial";
 
 // Which templates have a voice-over (made by scripts/make-tutorial-voices.mjs) and how long each
 // scene's clip runs. No entry: the tutorial plays silent, with no sound button.
-const VOICES = voices as Record<string, { seconds: [number, number, number] }>;
+const VOICES = voices as unknown as Record<string, { seconds: [number, number, number] }>;
 
 // The same object each time for a code, so the player doesn't reload its clips on every render.
 const made = new Map<string, TutorialVoice | null>();

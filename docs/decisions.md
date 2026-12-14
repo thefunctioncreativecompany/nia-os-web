@@ -1489,3 +1489,41 @@ onboarding's Import profile and Follow creators describe features removed in the
   (app) layout only, so log in, share links and onboarding never show it; hidden from tablet
   width up; remembered per phone, applied before the page draws so it never flashes). Failed
   saves and sends stay as short toasts on the page, so no work is lost.
+- (2026-11-15) Supabase egress, the last two leaks: 6.16 GB used by 15 Nov, a grace period until 14 Dec
+  (restrictions only if the new cycle from 17 Nov also goes over). Ika stays on the free plan. Instagram
+  reference covers and global search's file previews made a fresh signed link every time (search also
+  showed the original); both now go through `src/lib/file-link-actions.ts` (read as the person first,
+  then `file-links.ts`), search shows the smaller copy. Watch Usage › Egress: under about 160 MB a day
+  keeps a month under 5 GB. If it isn't enough, the next step is project files on Cloudflare R2 (free
+  downloads), not an upgrade.
+- (2026-11-21) Trailers on the Explore all canvas (Ika: "can we have the autoplay on cover
+  implemented on the explore all"; plan agreed: "go"). As in Explore's rows (FEEDBACK VE2), but the
+  canvas's tiles have fixed places, so resting on a tile for about a third of a second draws a 16:9 frame
+  as tall as a poster (about 515 × 290 on desktop) open from the tile over its neighbours: the
+  trailer's still, then YouTube's player with sound where the browser allows. It stays in view and
+  clear of the top bar, the help line and Send feedback (nothing may cover YouTube's player).
+  Leaving closes it; another tile hands over; dragging, scrolling or the arrow keys close it and
+  nothing opens while the canvas moves; a click opens the title or the film's pop-up. The
+  background sound rests while it plays. Desktop mouse only; off under reduced motion and a data
+  saver; portrait creator films and Instagram films don't play (`canvas-trailer.tsx`; the
+  YouTube player code shared with the rows moved to `trailer-player.ts`). Not in Figma yet.
+  Same day, faster (Ika: "very slow"): the wait before opening is 300ms (rows keep 450ms), the
+  player loads while the frame opens instead of after, and the canvas connects to YouTube ahead
+  of the first trailer: about 1 s from resting on a tile to playing (was about 1.9 s). Sound
+  (Ika: "not playing with sound"): browsers only allow it once you've clicked, dragged or pressed
+  a key in the app in that tab (Chrome keeps that across pages of the app; a fresh tab or reload
+  starts without it); before that the trailer plays muted. Safari keeps it muted.
+- (2026-11-24) Performance audit of Home, Projects and the project page (Ika: "conduct a
+  performance audit and improvement for projects and home screens and flows"). Measured on a
+  production build with the test account. Every screen already needs one trip to the database
+  (its reads run side by side); moving between screens takes 0.3-0.4 s. Fixed: Home no longer jumps
+  as it loads (layout shift 0.075 to 0.000; Upcoming schedule drew only in the browser and pushed
+  Recent projects down 168 px, so the server now draws its heading and a placeholder per row),
+  and its largest picture shows sooner (640 to 340 ms); the project page no longer sends zod to
+  the browser (30 KB compressed; Claude's answer for meeting suggestions moved to
+  `features/meetings/answer.ts`); a project shared with someone opens after one trip to the
+  database, not two (project and membership read together); `20261124000000_activity_recent_index.sql`
+  (to run) keeps Home's Recent activity quick as activity grows. Open: check that Supabase's region
+  is near Vercel's (functions run in iad1, Washington, D.C.); Explore's page sends its press kits and
+  film data to the browser (about 250 KB compressed), which every page also downloads in the
+  background because the navbar links to Explore.
