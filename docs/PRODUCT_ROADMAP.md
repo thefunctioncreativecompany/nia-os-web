@@ -58,6 +58,7 @@ stack and the counts.
 | Meetings (steps 2 and 4 of 4) | 🔄 Steps 1 and 3 live (see Live now); step 2 (Claude's suggested changes on Apply) built, off until an `ANTHROPIC_API_KEY` is added | Add the key for step 2; then Gemini notes arriving by themselves (4). `docs/MEETINGS_SPEC.md` |
 | Desktop app | 🔄 Steps 1, offline documents and notifications live 2026-11-24/25; notifications with Nia closed live 2026-11-27 | Safari check (D2, Ika); a downloadable Tauri app only with a reason (D3); phones after desktop (D4) |
 | Notifications (D8) | 🔄 Part 1 live 2026-11-28: new documents, added to a cast or crew, shoot dates, deliverables and budget changes | Part 2 @mentions in comments live 2026-11-28; part 3 in meeting notes and documents live 2026-11-28; part 4 mentions of people outside the project (email via Resend); Inbox messages with the Inbox |
+| Final assets gallery (B13) | 🔄 Built, waits on a migration | Ika runs `20261215000000_final_assets_gallery.sql`; then the owner turns on Share → Final assets gallery and the link opens the final assets only (view, download one, Download all as a zip). Later: a PDF of the gallery, watermarks, expiry |
 | Gear (4.8) | ✅ Basic list live | A project's Gear tab: catalogue by department, search, add your own, quantity, remove. Later: status, rental log, gear page, pictures, no double-booking (`docs/GEAR_SPEC.md`) |
 | Onboarding (1.4) | 🔄 | "How did you hear about us" as an optional tap; "What you can do" as slides (waits on Figma) |
 
@@ -148,7 +149,7 @@ From beta testers, November 2026 (full list and permissions: [FEEDBACK.md](FEEDB
 | Data | Supabase: Postgres with row-level security, Auth, Storage, Realtime |
 | Hosting | Vercel Pro since 2026-11-27 (deploys from `main`; pictures resized by Vercel's own image service), GitHub |
 | Desktop | Installable web app (`src/app/manifest.ts`), a service worker for offline documents and notifications (`public/sw.js`) |
-| Documents | jsPDF + jspdf-autotable (PDF), docx (Word), pdf.js (reading PDFs), mammoth (reading Word meeting notes) |
+| Documents | jsPDF + jspdf-autotable (PDF), docx (Word), pdf.js (reading PDFs), mammoth (reading Word meeting notes), fflate 0.8.3 (a final assets gallery's Download all, zipped in the browser; `src/features/gallery/zip.ts`) |
 | Other UI | Recharts, react-day-picker, d3-time, cmdk, Sonner, Vaul, react-easy-crop |
 | Notifications | web-push 3.6.7 (sends desktop notices through the browser's own push service: Google's for Chrome and Edge, Apple's for Safari; `src/lib/push.ts`) |
 | Text editing | TipTap 3.32.2 (formatting as you type, saved as Markdown; `@tiptap/extension-mention` and `@tiptap/suggestion` for @mentions in comments; `src/components/nia/rich-text-editor.tsx`) |

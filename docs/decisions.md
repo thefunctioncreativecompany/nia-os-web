@@ -1542,3 +1542,12 @@ onboarding's Import profile and Follow creators describe features removed in the
   Status, the gear page and panel, paste, kit details, pictures and double-booking wait. Product
   pictures: Commons found 30 of 530 branded items, a third of them wrong, so brand permission
   emails were drafted (`docs/GEAR_IMAGE_PERMISSIONS.md`) and the search script kept, unused.
+- (2026-12-14) Final assets gallery (Ika: share final assets "as a complete gallery, where the
+  receiver can view or download individual content or the full collection", "without viewing the
+  rest of the project details"). A second link, separate from the project's share link, kept in
+  its own table (`project_galleries`) that only database functions read, so the guard on
+  `projects` is untouched. Owner only, on or off in Share. The page shows the title, who shared it
+  and the files tagged Final, laid out as on the project; nothing else. Download all zips in the
+  browser with fflate (files are at most 50 MB each), files stored as they are. The functions
+  take the link as `$1`: the table's own `token` column would otherwise win over the parameter's
+  name and match every gallery (caught in review, checked in a rolled-back transaction).
