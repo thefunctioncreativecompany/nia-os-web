@@ -1527,3 +1527,11 @@ onboarding's Import profile and Follow creators describe features removed in the
   is near Vercel's (functions run in iad1, Washington, D.C.); Explore's page sends its press kits and
   film data to the browser (about 250 KB compressed), which every page also downloads in the
   background because the navbar links to Explore.
+- (2026-12-14) Project picture links, the real leak (Supabase egress ~320 MB in a day, twice the
+  ~160 MB that keeps a month under 5 GB; 1,982 new links a day; one session downloaded the same
+  twenty pictures 25-33 times in an hour). `file-links.ts` cached each link with `use cache`, which
+  on Vercel lives in one server's memory and is usually gone by the next request, so nearly every
+  page signed a new link and the browser couldn't reuse its copy. Now `use cache: remote` (Vercel's
+  shared runtime cache): one link per picture for 45 minutes across every server. Originals uploaded
+  through the progress uploader also get `max-age=3600` (556 older files are stored `no-cache`;
+  with a steady link the browser only checks them, a few bytes, rather than downloading again).
