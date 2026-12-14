@@ -337,6 +337,11 @@ mute, delete, upload rows) are on `main`, and all interactive motion follows the
 guide: one press everywhere (`Button` included, none under reduced motion), real ease-in-out,
 layout glides at 250ms. Presses not yet tried by hand on the live site.
 
+Project page (2026-12-14, PR #40): Final assets stills are an even 3:4 grid, 4 across with
+small gaps (Instagram-like), the first 12 then View all; the Final asset chip shows on hover.
+Phones keep 2 across until their own design. Share's who-has-access list loads when Share is
+pointed at, focused or tapped, and stays between openings. Not yet checked by hand on a project.
+
 Milestone 5 — Copilot: not started.
 
 Milestone 6 — Share & launch
