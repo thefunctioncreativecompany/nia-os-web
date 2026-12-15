@@ -13,12 +13,15 @@ export function ViewAll({
   disabled,
   children = "View all",
   className,
+  size,
 }: {
   href?: string;
   onClick?: () => void;
   disabled?: boolean;
   children?: React.ReactNode;
   className?: string;
+  /** "sm" (32px) beside an icon button in a heading. */
+  size?: "sm";
 }) {
   const body = (
     <>
@@ -28,12 +31,12 @@ export function ViewAll({
   );
   if (href)
     return (
-      <Button variant="secondary" asChild className={className}>
+      <Button variant="secondary" size={size} asChild className={className}>
         <Link href={href}>{body}</Link>
       </Button>
     );
   return (
-    <Button variant="secondary" onClick={onClick} disabled={disabled} className={className}>
+    <Button variant="secondary" size={size} onClick={onClick} disabled={disabled} className={className}>
       {body}
     </Button>
   );

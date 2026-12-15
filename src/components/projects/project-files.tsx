@@ -498,7 +498,7 @@ export function useProjectFiles(files: ProjectFile[]) {
 type Picking = { picked: Set<string>; pick: (file: ProjectFile, range: boolean) => void };
 
 /** Files by kind: stills as a mood board (with a viewer), documents as covers, audio, video. */
-function FileGroups({ files, canEdit, now, remove, retag, picking, viewAllHref }: { files: ProjectFile[]; canEdit: boolean; now: number; remove: (file: ProjectFile) => void; retag: (file: ProjectFile, tag: FileTag) => void; picking?: Picking | null; /** Where View all goes once there are more stills than the preview shows. */ viewAllHref?: string }) {
+function FileGroups({ files, canEdit, now, remove, retag, picking, preview = false }: { files: ProjectFile[]; canEdit: boolean; now: number; remove: (file: ProjectFile) => void; retag: (file: ProjectFile, tag: FileTag) => void; picking?: Picking | null; /** Overview's preview: the first 12 stills (View all sits in the heading). */ preview?: boolean }) {
   const [viewing, setViewing] = useState<number | null>(null);
   // While selecting, a layer over each file picks it instead of opening it.
   const pickLayer = (file: ProjectFile) => {
@@ -521,7 +521,7 @@ function FileGroups({ files, canEdit, now, remove, retag, picking, viewAllHref }
   const of = (kind: FileKind) => files.filter((f) => f.kind === kind);
   const stills = of("image");
   // Stills read like an Instagram grid (Ika, 2026-12-14): 4 x 3, the rest behind View all.
-  const shownStills = viewAllHref ? stills.slice(0, FEED_MAX) : stills;
+  const shownStills = preview ? stills.slice(0, FEED_MAX) : stills;
 
   const actions = (file: ProjectFile) => (
     <span className="flex shrink-0 items-center gap-1">
@@ -613,7 +613,6 @@ function FileGroups({ files, canEdit, now, remove, retag, picking, viewAllHref }
             </li>
           ))}
         </ul>,
-        viewAllHref && stills.length > FEED_MAX && <ViewAll href={viewAllHref} />,
       )}
       {group(
         "Documents",
@@ -723,10 +722,14 @@ export function ProjectFinalAssets({ projectId, title, files, canEdit, isOwner, 
         <h2 id="final-assets" className="text-subtitle font-semibold text-foreground">
           Final assets
         </h2>
-        {isOwner && <GalleryShareButton projectId={projectId} title={title} />}
+        {/* View all beside the share, in the heading (Ika, 2026-12-14). */}
+        <div className="flex items-center gap-2">
+          <ViewAll size="sm" href={`/projects/${projectId}?tab=finals`} />
+          {isOwner && <GalleryShareButton projectId={projectId} title={title} />}
+        </div>
       </div>
       {/* A preview: the Final assets tab has the rest, with folders (Ika, 2026-12-14). */}
-      <FileGroups files={finals} canEdit={canEdit} now={now} remove={remove} retag={retag} viewAllHref={`/projects/${projectId}?tab=finals`} />
+      <FileGroups files={finals} canEdit={canEdit} now={now} remove={remove} retag={retag} preview />
     </section>
   );
 }
