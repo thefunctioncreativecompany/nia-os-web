@@ -173,6 +173,10 @@ export type ProjectFile = {
   note?: string | null;
   /** The Final assets folder it sits in (20261216000000_final_asset_folders.sql); undefined before that migration. */
   finalFolderId?: string | null;
+  /** The References folder it sits in (20261126000000_reference_folders.sql). */
+  folderId?: string | null;
+  /** Who uploaded it (shown as "added by" in the gallery). */
+  uploadedBy?: string | null;
 };
 
 /** Files uploaded to this project, each with a link that works for an hour (the bucket is private). */
@@ -202,5 +206,7 @@ export async function listProjectFiles(projectId: string): Promise<ProjectFile[]
     position: typeof f.position === "number" ? f.position : null,
     note: "note" in f ? (typeof f.note === "string" ? f.note : null) : undefined,
     finalFolderId: "final_folder_id" in f ? ((f.final_folder_id as string | null) ?? null) : undefined,
+    folderId: "folder_id" in f ? ((f.folder_id as string | null) ?? null) : undefined,
+    uploadedBy: (f.uploaded_by as string | null) ?? null,
   }));
 }

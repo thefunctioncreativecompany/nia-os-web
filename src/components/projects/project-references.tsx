@@ -159,7 +159,8 @@ export function ProjectReferences({
   const [folders, setFolders] = useState<Folder[] | null>(null);
   // Folders need their migration; until it's run the gallery shows without them.
   const [foldersOn, setFoldersOn] = useState(true);
-  const [explore, setExplore] = useState<{ id: string; slug: string; at: string }[] | null>(null);
+  // Final assets have no Explore titles, so they show without waiting (null: still loading).
+  const [explore, setExplore] = useState<{ id: string; slug: string; at: string }[] | null>(final ? [] : null);
   const [posts, setPosts] = useState<InstagramReference[] | null>(null);
   const [postsOff, setPostsOff] = useState(false);
   const [problem, setProblem] = useState<string | null>(null);
@@ -169,19 +170,19 @@ export function ProjectReferences({
   // Names of the people on the project, for "added by".
   const [names, setNames] = useState<Map<string, string>>(new Map());
 
+  // A file's folder, place and note come with the page's files, so the gallery shows at once
+  // (2026-12-15: it used to ask the database again each time the tab opened). When the page's
+  // files change (an upload, a refresh), their places are read from them again.
   const fileIds = files.map((f) => f.id).join(",");
-  const loadFilePlaces = useCallback(async () => {
-    const db = createClient();
-    const { data, error } = await db.from("project_files").select(`id, ${folderColumn}, position, note, uploaded_by`).eq("project_id", projectId).is("deleted_at", null);
-    if (error) return;
+  const [placedFrom, setPlacedFrom] = useState<string | null>(null);
+  if (placedFrom !== fileIds) {
+    setPlacedFrom(fileIds);
     setPlaced((was) => {
       const next = new Map(was);
-      for (const r of data as unknown as ({ id: string; position: number | null; note: string | null; uploaded_by: string | null } & Record<string, string | null>)[]) next.set(r.id, { folder: r[folderColumn], position: r.position, note: r.note, by: r.uploaded_by });
+      for (const f of files) next.set(f.id, { folder: (final ? f.finalFolderId : f.folderId) ?? null, position: f.position, note: f.note ?? null, by: f.uploadedBy ?? null });
       return next;
     });
-    // A new upload arrives with the page's next files (fileIds), so its folder is read then.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [projectId, fileIds, folderColumn]);
+  }
 
   /** Loads the linked references and folders; returns the Instagram posts as loaded. */
   const loadLinked = useCallback(async () => {
@@ -225,10 +226,6 @@ export function ProjectReferences({
     return (ig ?? []) as InstagramReference[];
   }, [projectId, final]);
 
-  useEffect(() => {
-    // eslint-disable-next-line react-hooks/set-state-in-effect -- state changes only after the database answers
-    void loadFilePlaces();
-  }, [loadFilePlaces]);
   useEffect(() => {
     // eslint-disable-next-line react-hooks/set-state-in-effect -- state changes only after the database answers
     void loadLinked();
