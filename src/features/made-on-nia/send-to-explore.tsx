@@ -11,7 +11,7 @@ import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/compone
 import { Input } from "@/components/ui/input";
 import { cn } from "@/lib/utils";
 import { cleanLinks } from "./links";
-import { madeOnNiaHref, MADE_ON_NIA, type Link as LinkRow, type Submission } from "./types";
+import { madeOnNiaHref, madeOnNiaPreviewHref, MADE_ON_NIA, type Link as LinkRow, type Submission } from "./types";
 
 // Made on Nia, from the project's Share pop-up (owner only): send the project to Explore with its
 // press and video links, see where it stands, take it off. Nia staff approve it before it shows
@@ -63,11 +63,9 @@ export function ExploreSection({ projectId, heading = true }: { projectId: strin
     <section className="flex flex-col gap-3">
       <div className={cn("flex items-center gap-3", heading ? "justify-between" : "justify-end empty:hidden")}>
         {heading && <h3 className="text-small leading-normal font-bold text-muted-foreground">Explore</h3>}
-        {submission?.status === "approved" && (
-          <Link href={madeOnNiaHref(projectId)} className="text-caption font-semibold text-foreground hover:underline">
-            View on Explore
-          </Link>
-        )}
+        <Link href={madeOnNiaHref(projectId)} className="text-caption font-semibold text-foreground hover:underline">
+          {submission?.status === "approved" ? "View on Explore" : "Preview"}
+        </Link>
       </div>
       {submission ? (
         <>
@@ -168,9 +166,17 @@ function SendDialog({ projectId, open, onOpenChange, initial, onSent }: { projec
         </DialogDescription>
         <Links label="Press features" placeholder="https://… (an article or feature)" links={press} onChange={setPress} />
         <Links label="Videos" placeholder="https://youtube.com/… or https://vimeo.com/…" links={videos} onChange={setVideos} />
-        <Button type="button" disabled={busy} onClick={() => void send()} className="w-full">
-          Send for review
-        </Button>
+        <div className="flex flex-col-reverse gap-2 sm:flex-row">
+          {/* As it would look on Explore, with the links typed so far, in a new tab. */}
+          <Button variant="secondary" className="sm:flex-1" asChild>
+            <a href={madeOnNiaPreviewHref(projectId, { press: cleanLinks(press), videos: cleanLinks(videos) })} target="_blank" rel="noopener">
+              Preview
+            </a>
+          </Button>
+          <Button type="button" disabled={busy} onClick={() => void send()} className="sm:flex-1">
+            Send for review
+          </Button>
+        </div>
       </DialogContent>
     </Dialog>
   );

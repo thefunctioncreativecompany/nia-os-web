@@ -55,7 +55,11 @@ export function MadeOnNiaView({ project: p }: { project: NiaProject }) {
 
       {p.status !== "approved" && (
         <p className="-mt-6 rounded-xl border border-nia-blue/50 bg-nia-blue/10 px-4 py-3 text-sm text-foreground">
-          {p.status === "waiting" ? "In review: only Nia staff can see this page until it's approved." : "Declined: only Nia staff can see this page."}
+          {p.status === null
+            ? "Preview: this is how it would look on Explore. Only you can see it."
+            : p.status === "waiting"
+              ? "In review: only the project's owner and Nia can see this page until it's approved."
+              : "Not added this time: only the project's owner and Nia can see this page."}
         </p>
       )}
 

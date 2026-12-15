@@ -13,20 +13,22 @@ export const metadata: Metadata = {
 };
 
 // A Made on Nia project (Ika, 2026-12-14): approved by Nia staff, shown to everyone signed in, in
-// Explore's title format. Read live from the project, so changes to it show here.
-export default function Page({ params }: PageProps<"/explore/made-on-nia/[id]">) {
+// Explore's title format. Read live from the project, so changes to it show here. Its owner can
+// open it any time as a preview (2026-12-15), with `?draft=` carrying links not yet saved.
+export default function Page({ params, searchParams }: PageProps<"/explore/made-on-nia/[id]">) {
   return (
     <Suspense fallback={<ProjectSkeleton />}>
-      <Project params={params} />
+      <Project params={params} searchParams={searchParams} />
     </Suspense>
   );
 }
 
-async function Project({ params }: Pick<PageProps<"/explore/made-on-nia/[id]">, "params">) {
+async function Project({ params, searchParams }: Pick<PageProps<"/explore/made-on-nia/[id]">, "params" | "searchParams">) {
   // Supabase reads the clock, so this runs per request (CLAUDE.md working notes).
   await connection();
   const { id } = await params;
-  const project = await loadMadeOnNia(id);
+  const { draft } = await searchParams;
+  const project = await loadMadeOnNia(id, typeof draft === "string" ? draft.slice(0, 20000) : undefined);
   if (!project) notFound();
   return <MadeOnNiaView project={project} />;
 }
