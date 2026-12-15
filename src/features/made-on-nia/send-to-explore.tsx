@@ -72,11 +72,10 @@ export function ExploreSection({ projectId, heading = true }: { projectId: strin
           <p className="text-small text-muted-foreground">{STATUS_TEXT[submission.status]}</p>
           {submission.note && <p className="rounded-lg border border-border bg-nia-surface p-3 text-small text-foreground">{submission.note}</p>}
           <div className="flex flex-wrap gap-2">
-            {submission.status !== "waiting" && (
-              <Button type="button" variant="secondary" size="compact" disabled={busy} onClick={() => setSending(true)}>
-                Send again
-              </Button>
-            )}
+            {/* In review, the owner can still change what reviewers see; it stays in review. */}
+            <Button type="button" variant="secondary" size="compact" disabled={busy} onClick={() => setSending(true)}>
+              {submission.status === "waiting" ? "Edit" : "Send again"}
+            </Button>
             <Button type="button" variant="ghost" size="compact" disabled={busy} onClick={() => void withdraw()}>
               {submission.status === "approved" ? "Take off Explore" : submission.status === "waiting" ? "Withdraw" : "Clear"}
             </Button>
@@ -91,6 +90,8 @@ export function ExploreSection({ projectId, heading = true }: { projectId: strin
         </div>
       )}
       <SendDialog
+        // Fresh from what's saved each time it opens.
+        key={sending ? "open" : "closed"}
         projectId={projectId}
         open={sending}
         onOpenChange={setSending}
@@ -147,22 +148,25 @@ function SendDialog({ projectId, open, onOpenChange, initial, onSent }: { projec
   const [press, setPress] = useState<LinkRow[]>(initial?.press ?? []);
   const [videos, setVideos] = useState<LinkRow[]>(initial?.videos ?? []);
   const [busy, setBusy] = useState(false);
+  const editing = initial?.status === "waiting";
 
   const send = async () => {
     setBusy(true);
     const { error } = await createClient().rpc("submit_to_explore", { pid: projectId, press: cleanLinks(press), videos: cleanLinks(videos) });
     setBusy(false);
     if (error) return void toast.error(error.message);
-    toast.success("Sent to Nia for review.");
+    toast.success(editing ? "Saved. Reviewers see your changes." : "Sent to Nia for review.");
     onSent();
   };
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="flex max-h-[calc(100svh-2rem)] flex-col gap-6 overflow-y-auto sm:max-w-130">
-        <DialogTitle className="text-subtitle font-bold">Send to Explore</DialogTitle>
+        <DialogTitle className="text-subtitle font-bold">{editing ? "Edit what Nia reviews" : "Send to Explore"}</DialogTitle>
         <DialogDescription className="text-small text-muted-foreground">
-          Explore shows the cover, details, cast and crew, final assets and references, credited to your team. Nia reviews it first.
+          {editing
+            ? "It stays in review. Changes to the project itself show on its Explore page as you make them."
+            : "Explore shows the cover, details, cast and crew, final assets and references, credited to your team. Nia reviews it first."}
         </DialogDescription>
         <Links label="Press features" placeholder="https://… (an article or feature)" links={press} onChange={setPress} />
         <Links label="Videos" placeholder="https://youtube.com/… or https://vimeo.com/…" links={videos} onChange={setVideos} />
@@ -174,7 +178,7 @@ function SendDialog({ projectId, open, onOpenChange, initial, onSent }: { projec
             </a>
           </Button>
           <Button type="button" disabled={busy} onClick={() => void send()} className="sm:flex-1">
-            Send for review
+            {editing ? "Save changes" : "Send for review"}
           </Button>
         </div>
       </DialogContent>
