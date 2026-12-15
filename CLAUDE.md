@@ -342,6 +342,17 @@ small gaps (Instagram-like), the first 12 then View all; the Final asset chip sh
 Phones keep 2 across until their own design. Share's who-has-access list loads when Share is
 pointed at, focused or tapped, and stays between openings. Not yet checked by hand on a project.
 
+Final assets (2026-12-14, PRs #46–#51): its own project tab, the References gallery in a
+`final` mode (`project-references.tsx`): folders of its own (scope `final`, `final_folder_id`),
+Finder-style selecting, dragging, the viewer, Delete to the archive, uploads into the open
+folder and Add from All, as an even 3:4 grid with thin gaps. Overview keeps a 4x3 preview with
+View all beside the gallery share icon. The gallery link (`/gallery/[token]`) uses the
+project cover as its preview, shows folders as sections and zips them; Download all becomes
+Download N selected once some are picked, with a progress bar. Turning the gallery link off
+pauses it and keeps its address. Not yet tried by hand: dragging, box select, uploading into a
+folder. Global search names both folder links on `project_files` (any new embed of
+`project_reference_folders` from it must name its foreign key).
+
 Milestone 5 — Copilot: not started.
 
 Milestone 6 — Share & launch
@@ -365,5 +376,5 @@ Migrations run so far: `20261018000000_profiles_settings_workspaces.sql`,
 `20261106000000_project_details_crew.sql`; also `20261028000000_plans.sql`,
 `20261029000000_marketplace_waitlist.sql` and `20261103000000_explore_views.sql` (found run,
 2026-10-28); `20261107000000_security_function_access.sql`, `20261108000000_explore_top.sql` and
-`20261109000000_people.sql`. `20261111000000_link_access_requests.sql` (2026-11-11). `20261111010000_shared_reference_stills.sql` (2026-11-11). `20261112000000_comments.sql` (2026-11-11). `20261114000000_portfolios.sql` and `20261115000000_portfolios_look.sql` (found run, 2026-11-14). `20261116000000_portfolios_delete.sql` and `20261117000000_portfolios_signed_out.sql` (2026-11-15). `20261118000000_project_references_arrange.sql` and `20261119000000_project_milestones.sql` (2026-11-15). `20261120000000_meetings.sql` and `20261121000000_meeting_proposals.sql` (2026-11-18). `20261122000000_google_calendar.sql` (2026-11-19). `20261129000000_crew_photos.sql` (2026-11-28). `20261128000000_gear.sql` and `20261128010000_gear_catalog_v1.sql` (2026-11-28; 667 catalogue items, 18 access checks with the two test accounts). `20261130000000_pr_directory.sql` (2026-12-01; NiaPR directory, filled by `scripts/seed-pr-directory.mjs`). `20261125000000_milestones_detail.sql` and `20261126000000_reference_folders.sql` (2026-11-25). `20261128000000_more_notifications.sql` (2026-11-28). `20261129000000_mentions.sql` (2026-11-28). `20261130000000_mentions_notes_documents.sql` (2026-11-28). `20261215000000_final_assets_gallery.sql` (2026-12-14, run by Claude with Ika's OK). Not run: `20261110000000_explore_open.sql` (until it is, only invited people can save titles or add them to projects), `20261030000000_explore_made_in_africa.sql` (Explore reads
+`20261109000000_people.sql`. `20261111000000_link_access_requests.sql` (2026-11-11). `20261111010000_shared_reference_stills.sql` (2026-11-11). `20261112000000_comments.sql` (2026-11-11). `20261114000000_portfolios.sql` and `20261115000000_portfolios_look.sql` (found run, 2026-11-14). `20261116000000_portfolios_delete.sql` and `20261117000000_portfolios_signed_out.sql` (2026-11-15). `20261118000000_project_references_arrange.sql` and `20261119000000_project_milestones.sql` (2026-11-15). `20261120000000_meetings.sql` and `20261121000000_meeting_proposals.sql` (2026-11-18). `20261122000000_google_calendar.sql` (2026-11-19). `20261129000000_crew_photos.sql` (2026-11-28). `20261128000000_gear.sql` and `20261128010000_gear_catalog_v1.sql` (2026-11-28; 667 catalogue items, 18 access checks with the two test accounts). `20261130000000_pr_directory.sql` (2026-12-01; NiaPR directory, filled by `scripts/seed-pr-directory.mjs`). `20261125000000_milestones_detail.sql` and `20261126000000_reference_folders.sql` (2026-11-25). `20261128000000_more_notifications.sql` (2026-11-28). `20261129000000_mentions.sql` (2026-11-28). `20261130000000_mentions_notes_documents.sql` (2026-11-28). `20261215000000_final_assets_gallery.sql` (2026-12-14, run by Claude with Ika's OK). `20261216000000_final_asset_folders.sql` (2026-12-14). `20261217000000_gallery_link_keeps_address.sql` (2026-12-14, run by Claude with Ika's OK). Not run: `20261110000000_explore_open.sql` (until it is, only invited people can save titles or add them to projects), `20261030000000_explore_made_in_africa.sql` (Explore reads
 sample data).
