@@ -54,7 +54,7 @@ as $$
   select coalesce(jsonb_agg(jsonb_build_object('title', left(coalesce(l->>'title', ''), 200), 'url', l->>'url')), '[]'::jsonb)
   from (
     select l from jsonb_array_elements(case when jsonb_typeof(links) = 'array' then links else '[]'::jsonb end) l
-    where jsonb_typeof(l) = 'object' and (l->>'url') ~ '^https?://[^\s]{3,490}$'
+    where jsonb_typeof(l) = 'object' and (l->>'url') ~ '^https?://[^[:space:]]+$' and char_length(l->>'url') between 10 and 500
     limit 10
   ) x;
 $$;
