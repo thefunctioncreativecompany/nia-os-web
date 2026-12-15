@@ -47,7 +47,8 @@ export const PREVIEW = 12;
 export const MADE_ON_NIA_HREF = "/explore/made-on-nia";
 export const MADE_ON_NIA = "Made on Nia";
 
-/** A Made on Nia project as an Explore card (wide, at its cover's 19:10). */
+/** A Made on Nia project as an Explore card: 16:9 at a poster's height, the size a trailer opens
+ * to on hover (Ika, 2026-12-15). */
 export const niaItem = (c: NiaCard): ExploreItem => ({
   slug: `nia-${c.id}`,
   kind: "nia",
@@ -56,7 +57,7 @@ export const niaItem = (c: NiaCard): ExploreItem => ({
   meta: c.type ? sentenceCase(c.type) : "Made on Nia",
   image: c.cover,
   grain: "grain-2",
-  aspect: 19 / 10,
+  aspect: 16 / 9,
   href: () => madeOnNiaHref(c.id),
 });
 
