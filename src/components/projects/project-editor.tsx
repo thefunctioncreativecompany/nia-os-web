@@ -3,7 +3,7 @@
 import { useRef, useState } from "react";
 import Image from "next/image";
 import { useRouter, useSearchParams } from "next/navigation";
-import { Camera, Crop, Users } from "lucide-react";
+import { Camera, Crop, LoaderPinwheel, Users } from "lucide-react";
 import { toast } from "sonner";
 
 import { checkCoverFile } from "@/lib/images";
@@ -19,6 +19,7 @@ import { Button } from "@/components/ui/button";
 import { EditDetailsDialog } from "@/components/projects/edit-details-dialog";
 import { ShareProjectDialog } from "@/components/projects/share-project-dialog";
 import { ShareButton } from "@/components/arc/share-button/share-button";
+import { ExploreDialog } from "@/features/made-on-nia/send-to-explore";
 import { copyLinkAction, emailAction, niaUrl, sendAction, useCanSend } from "@/lib/share";
 import { EditableDate } from "@/components/projects/editable-date";
 import { EditableText } from "@/components/projects/editable-text";
@@ -161,6 +162,7 @@ export function ProjectEditor({
   const [savedAt, setSavedAt] = useState<number | null>(null);
   // The share dialog, opened from the Share button's "Invite people".
   const [sharing, setSharing] = useState(false);
+  const [exploring, setExploring] = useState(false);
   const [shareWarm, setShareWarm] = useState(false);
   const warmShare = () => setShareWarm(true);
   const canSendLink = useCanSend();
@@ -383,9 +385,11 @@ export function ProjectEditor({
                       ...(canSendLink ? [sendAction(project.title || "A project on Nia", { url: () => niaUrl(`/share/${project.shareToken}`) })] : []),
                     ]
                   : []),
+                ...(role === "owner" ? [{ id: "explore", label: "Send to Explore", icon: <LoaderPinwheel />, run: () => setExploring(true) }] : []),
               ]}
             />
             </span>
+            {role === "owner" && <ExploreDialog projectId={project.id} open={exploring} onOpenChange={setExploring} />}
             <ShareProjectDialog projectId={project.id} role={role} shareToken={project.shareToken} open={sharing} onOpenChange={setSharing} warm={shareWarm} />
           </div>
         </div>
