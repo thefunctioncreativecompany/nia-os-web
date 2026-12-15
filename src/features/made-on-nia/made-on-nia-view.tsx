@@ -20,6 +20,7 @@ import { VideoThumbnail } from "@/components/explore/video-thumbnail";
 import { ReferenceStill } from "@/components/projects/reference-still";
 import type { GalleryFile } from "@/features/gallery/types";
 import { videoFromUrl } from "./links";
+import { ReviewBar } from "./review-list";
 import type { Link, NiaProject } from "./types";
 
 // A Made on Nia project on Explore (Ika, 2026-12-14), in the same format as Explore's titles: the
@@ -39,7 +40,8 @@ const host = (url: string) => {
   }
 };
 
-export function MadeOnNiaView({ project: p }: { project: NiaProject }) {
+/** `reviewer`: a Nia reviewer, who decides on the page (the review bar). */
+export function MadeOnNiaView({ project: p, reviewer = false }: { project: NiaProject; reviewer?: boolean }) {
   const row = (label: string, value: string) => (
     <div key={label} className="flex items-start gap-4 sm:gap-6">
       <dt className="w-24 shrink-0 pt-1.5 text-sm leading-[1.4] font-bold text-foreground sm:w-28">{label}</dt>
@@ -53,7 +55,9 @@ export function MadeOnNiaView({ project: p }: { project: NiaProject }) {
         ← Back to Explore
       </BackLink>
 
-      {p.status !== "approved" && (
+      {reviewer && p.status ? (
+        <ReviewBar projectId={p.id} title={p.title} status={p.status} />
+      ) : p.status !== "approved" && (
         <p className="-mt-6 rounded-xl border border-nia-blue/50 bg-nia-blue/10 px-4 py-3 text-sm text-foreground">
           {p.status === null
             ? "Preview: this is how it would look on Explore. Only you can see it."

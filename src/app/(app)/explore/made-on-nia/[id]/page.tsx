@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { connection } from "next/server";
 
 import { Skeleton } from "@/components/ui/skeleton";
-import { loadMadeOnNia } from "@/features/made-on-nia/data";
+import { isNiaStaff, loadMadeOnNia } from "@/features/made-on-nia/data";
 import { MadeOnNiaView } from "@/features/made-on-nia/made-on-nia-view";
 
 export const metadata: Metadata = {
@@ -28,9 +28,9 @@ async function Project({ params, searchParams }: Pick<PageProps<"/explore/made-o
   await connection();
   const { id } = await params;
   const { draft } = await searchParams;
-  const project = await loadMadeOnNia(id, typeof draft === "string" ? draft.slice(0, 20000) : undefined);
+  const [project, reviewer] = await Promise.all([loadMadeOnNia(id, typeof draft === "string" ? draft.slice(0, 20000) : undefined), isNiaStaff()]);
   if (!project) notFound();
-  return <MadeOnNiaView project={project} />;
+  return <MadeOnNiaView project={project} reviewer={reviewer} />;
 }
 
 // Shaped like the page, as Explore's titles.

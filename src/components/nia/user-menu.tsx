@@ -1,8 +1,8 @@
 "use client";
 
-import { useEffect, useMemo, useSyncExternalStore } from "react";
+import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
 import { useRouter } from "next/navigation";
-import { CompassIcon, GemIcon, MessageSquareIcon, SettingsIcon, UserRoundIcon } from "lucide-react";
+import { CompassIcon, GemIcon, LoaderPinwheel, MessageSquareIcon, SettingsIcon, UserRoundIcon } from "lucide-react";
 import { toast } from "sonner";
 
 import type { CurrentUser } from "@/lib/auth";
@@ -37,6 +37,16 @@ export function UserMenu({ user }: { user: CurrentUser }) {
   const raw = useSyncExternalStore(subscribe, snapshot, () => "[]");
   const others = useMemo(() => parseAccounts(raw).filter((a) => a.id !== user.id), [raw, user.id]);
 
+  // Made on Nia reviewers (20261220000000_explore_review_workflow.sql) get Review, with how many
+  // are waiting; asked when the menu opens, not on every page.
+  const [waiting, setWaiting] = useState<number | null>(null);
+  const checkReview = (open: boolean) => {
+    if (!open) return;
+    void createClient()
+      .rpc("explore_review_count")
+      .then(({ data, error }) => setWaiting(error || typeof data !== "number" ? null : data));
+  };
+
   // Keeps this account's saved sign-in current, so switching back to it later works.
   useEffect(() => keepRemembering(createClient(), user.avatarUrl), [user.avatarUrl]);
 
@@ -53,6 +63,7 @@ export function UserMenu({ user }: { user: CurrentUser }) {
       // Avatar only (Ika, 2026-11-08, navbar decision 6): the tabs carry their names, and the search gets the room.
       showName={false}
       showTheme={false}
+      onOpenChange={checkReview}
       // Accounts (Ika, 2026-11-11, from her reference): one section listing this account ticked, the
       // others on this device to switch to, and Add another account; not separate menu rows.
       accounts={{
@@ -66,6 +77,7 @@ export function UserMenu({ user }: { user: CurrentUser }) {
         { label: "Profile", icon: <UserRoundIcon size={16} />, onSelect: () => router.push("/settings/profile") },
         { label: "Settings", icon: <SettingsIcon size={16} />, onSelect: () => router.push("/settings/general") },
         { label: "Plans", icon: <GemIcon size={16} />, onSelect: () => router.push("/plans") },
+        ...(waiting !== null ? [{ label: waiting ? `Review (${waiting} waiting)` : "Review", icon: <LoaderPinwheel size={16} />, onSelect: () => router.push("/explore/review") }] : []),
         { label: "Take the tour", icon: <CompassIcon size={16} />, onSelect: () => router.push("/home?tour=1") },
         { label: "Send feedback", icon: <MessageSquareIcon size={16} />, onSelect: openFeedback },
       ]}
