@@ -105,7 +105,7 @@ async function load(): Promise<Result[]> {
   const [projects, documents, files, templates, explore, pr, meetings, gear] = await Promise.all([
     supabase.from("projects").select("id, title, production_type, stage, director, genres, description, cover_url, updated_at, client, crew").is("deleted_at", null).order("updated_at", { ascending: false }).limit(300),
     supabase.from("documents").select("id, template_code, title, status, updated_at, project:projects(id, title)").is("deleted_at", null).order("updated_at", { ascending: false }).limit(300),
-    supabase.from("project_files").select("id, name, kind, tag, size, path, thumb_path, created_at, project:projects(id, title), folder:project_reference_folders(name)").is("deleted_at", null).order("created_at", { ascending: false }).limit(300),
+    supabase.from("project_files").select("id, name, kind, tag, size, path, thumb_path, created_at, project:projects(id, title), folder:project_reference_folders!project_files_folder_id_fkey(name), final_folder:project_reference_folders!project_files_final_folder_id_fkey(name)").is("deleted_at", null).order("created_at", { ascending: false }).limit(300),
     loadTemplateIndex().catch(() => []),
     exploreAccess(supabase).catch(() => false),
     supabase.rpc("pr_has_directory").then(({ data }) => data === true, () => false),
@@ -166,8 +166,9 @@ async function load(): Promise<Result[]> {
     }),
     ...(files.data ?? []).map((f): Result => {
       const project = f.project as unknown as Ref;
-      // A reference's folder (PR1): shown with it, and its name finds what's in it.
-      const folder = (f.folder as unknown as { name: string } | null)?.name ?? null;
+      // Its folder (References' or, for a final asset, Final assets'; two links to the same table,
+      // so each is named): shown with it, and its name finds what's in it.
+      const folder = ((f.tag === "final" ? f.final_folder : f.folder) as unknown as { name: string } | null)?.name ?? null;
       return {
         key: `f:${f.id}`,
         kind: "file",
