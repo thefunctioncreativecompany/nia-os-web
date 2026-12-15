@@ -3,3 +3,5 @@ node_modules/
 out/
 # A capture run's holding folder (scripts/capture/lib.mjs).
 screens/.*-new/
+# The Flow gallery link token flow-data.mjs writes for the pack recorder.
+scripts/pack/.flow-gallery
