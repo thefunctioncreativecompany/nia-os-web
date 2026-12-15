@@ -11,6 +11,7 @@ import { ProjectEditor } from "@/components/projects/project-editor";
 import { ProjectLive } from "@/components/projects/project-live";
 import { ProjectDocuments } from "@/components/projects/project-documents";
 import { ProjectMeetings } from "@/components/projects/project-meetings";
+import { projectAi } from "@/lib/ai";
 import { googleConfigured } from "@/lib/google";
 import { ProjectFinalAssets } from "@/components/projects/project-files";
 import { ProjectInspiration, ProjectReferences } from "@/components/projects/project-inspiration-lazy";
@@ -60,7 +61,7 @@ export default function Page({ params }: PageProps<"/projects/[id]">) {
 
 async function ProjectPage({ params }: Pick<PageProps<"/projects/[id]">, "params">) {
   const { id } = await params;
-  const [{ project, role, now, userId }, activity, people, documents, files, extras, meetings, gear] = await Promise.all([
+  const [{ project, role, now, userId }, activity, people, documents, files, extras, meetings, gear, ai] = await Promise.all([
     getProject(id),
     listActivity({ projectId: id, limit: 8 }),
     countProjectPeople(id),
@@ -70,6 +71,7 @@ async function ProjectPage({ params }: Pick<PageProps<"/projects/[id]">, "params
     listProjectMeetings(id),
     // Supabase reads the clock, so the page first says it renders per request.
     connection().then(createClient).then((supabase) => listProjectGear(supabase, id)),
+    getProject(id).then(({ userId }) => projectAi(id, userId)),
   ]);
   const canEdit = role !== "viewer";
   // Stills tagged Reference (newest first, as listed): Overview shows three, the tab counts them all.
@@ -81,9 +83,9 @@ async function ProjectPage({ params }: Pick<PageProps<"/projects/[id]">, "params
     .map((f) => ({ id: f.id, name: f.name, url: (f.thumbUrl ?? f.url)!, note: f.note ?? null, notes: f.note !== undefined }));
 
   // Meetings sit under Details on Overview, for editors only (Ika, 2026-11-18: notes are often
-  // personal). Suggested changes need ANTHROPIC_API_KEY and booking Google Meet needs the Google
-  // settings (lib/google.ts); until they're set, each shows as not yet.
-  const meetingsSection = canEdit ? <ProjectMeetings projectId={id} meetings={meetings} aiReady={!!process.env.ANTHROPIC_API_KEY} googleReady={googleConfigured()} /> : null;
+  // personal). Suggested changes need the workspace's AI account (Settings > Integrations) and
+  // booking Google Meet needs the Google settings (lib/google.ts).
+  const meetingsSection = canEdit ? <ProjectMeetings projectId={id} meetings={meetings} aiReady={ai.ready} aiOwner={ai.owner} googleReady={googleConfigured()} /> : null;
 
   return (
     <>

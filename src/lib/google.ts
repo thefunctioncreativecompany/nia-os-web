@@ -1,5 +1,4 @@
 import "server-only";
-import { createCipheriv, createDecipheriv, randomBytes } from "node:crypto";
 
 import { createAdminClient } from "@/lib/supabase/admin";
 
@@ -30,26 +29,9 @@ export function withParam(path: string, key: string, value: string) {
 
 export const googleConfigured = () => !!(process.env.GOOGLE_CLIENT_ID && process.env.GOOGLE_CLIENT_SECRET && process.env.GOOGLE_TOKEN_KEY);
 
-const key = () => {
-  const k = Buffer.from(process.env.GOOGLE_TOKEN_KEY ?? "", "base64");
-  if (k.length !== 32) throw new Error("GOOGLE_TOKEN_KEY must be 32 bytes, base64");
-  return k;
-};
-
-/** "iv.tag.text", each base64. */
-export function seal(text: string, k = key()) {
-  const iv = randomBytes(12);
-  const cipher = createCipheriv("aes-256-gcm", k, iv);
-  const body = Buffer.concat([cipher.update(text, "utf8"), cipher.final()]);
-  return [iv, cipher.getAuthTag(), body].map((b) => b.toString("base64")).join(".");
-}
-
-export function unseal(sealed: string, k = key()) {
-  const [iv, tag, body] = sealed.split(".").map((p) => Buffer.from(p, "base64"));
-  const decipher = createDecipheriv("aes-256-gcm", k, iv);
-  decipher.setAuthTag(tag);
-  return Buffer.concat([decipher.update(body), decipher.final()]).toString("utf8");
-}
+// The key is sealed with GOOGLE_TOKEN_KEY (lib/seal.ts).
+import { seal, unseal } from "@/lib/seal";
+export { seal, unseal };
 
 export const redirectUri = (origin: string) => `${origin}/api/google/callback`;
 

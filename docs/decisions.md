@@ -1579,3 +1579,15 @@ onboarding's Import profile and Follow creators describe features removed in the
   characters, deleted on Disconnect, never logged. Build order: connections table and Vault
   (migration) → one server helper every AI feature calls → Settings → AI (designed in Claude
   Design first) → Meetings on it → Made on Nia production notes.
+- (2026-12-15) AI accounts, as built. It lives in Settings → Integrations (Ika: "with the other
+  connectors"), beside Google Calendar and Meet (Apple Calendar shown as not yet); the unbuilt
+  "Connected apps" tab became Integrations. Keys are sealed by the app (AES-256-GCM with
+  `GOOGLE_TOKEN_KEY`, `src/lib/seal.ts`, as Google's refresh keys already are) in
+  `ai_connections` rather than Supabase Vault: one way of keeping secrets, no extension to switch
+  on. The three providers are called directly (`src/lib/ai.ts`: the Anthropic SDK, OpenAI's and
+  Gemini's REST APIs with structured output) instead of the Vercel AI SDK, so no new
+  dependencies. Test and connect checks the key by listing its models; the model list comes from
+  the provider (Claude starts on Sonnet, OpenAI on its newest GPT, Gemini on its newest Pro), and
+  the owner can change it. Disconnect deletes the row (a key isn't archived). Meetings'
+  suggestions now run on the workspace's account; with none, the owner sees "Connect an AI
+  account" and others are asked to tell the owner. Design: Claude Design canvas "Settings → AI".
