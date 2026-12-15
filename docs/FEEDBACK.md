@@ -29,7 +29,7 @@ Status: ⬜ logged, not started · 🔍 being studied · 🔄 in progress · ✅
 | MN2 | Final assets and references: first 12 on the Made on Nia page, View all opens the full gallery | Both were a sideways row of 10 | ✅ Even 3:4 grids, gallery pages (2026-12-15) |
 | MN3 | AI suggests production notes for Explore from the project's meetings and documents | Meetings already use Claude for suggestions (`features/meetings/propose.ts`) | ⬜ After AI1 |
 | MN4 | "Where do reviewers review?": a clear workflow | Reviewers weren't told, and nothing linked to /explore/review | ✅ Notification, Review in the profile menu, decide on the page (2026-12-15) |
-| AI1 | "For AI features, users can connect their own LLM accounts so they use their own credits; Nia just simplifies the workflow/integration" | Every AI call uses Nia's own `ANTHROPIC_API_KEY` today (Meetings) | ⬜ Plan with Ika first: which providers, where the key is kept (encrypted, never sent to the browser), what happens with no key connected |
+| AI1 | "For AI features, users can connect their own LLM accounts so they use their own credits; Nia just simplifies the workflow/integration" | Every AI call uses Nia's own `ANTHROPIC_API_KEY` today (Meetings) | ⬜ Planned 2026-12-15 (docs/decisions.md): the workspace connects a Claude Console or OpenAI API key in Settings → AI; AI asks to connect first. Next: the Settings → AI design |
 
 ---
 
