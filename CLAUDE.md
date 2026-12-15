@@ -349,8 +349,8 @@ folder and Add from All, as an even 3:4 grid with thin gaps. Overview keeps a 4x
 View all beside the gallery share icon. The gallery link (`/gallery/[token]`) uses the
 project cover as its preview, shows folders as sections and zips them; Download all becomes
 Download N selected once some are picked, with a progress bar. Turning the gallery link off
-pauses it and keeps its address. Not yet tried by hand: dragging, box select, uploading into a
-folder. Global search names both folder links on `project_files` (any new embed of
+pauses it and keeps its address. Dragging, box select (holding ⌘/Ctrl it can start on a tile)
+and uploading into a folder checked on the live site in a test browser (2026-12-15). Global search names both folder links on `project_files` (any new embed of
 `project_reference_folders` from it must name its foreign key).
 
 Milestone 5 — Copilot: not started.
