@@ -31,6 +31,16 @@ export type Update = {
 
 export const UPDATES: Update[] = [
   {
+    id: "made-on-nia",
+    date: "2026-12-15",
+    title: "Put your project on Explore",
+    body: "Click the Explore icon in a project's Share row to send it to Made on Nia. Preview how it will look first. Once Nia approves it, it shows on Explore, credited to your team.",
+    href: "/projects",
+    cta: "Open a project",
+    icon: "seal",
+    weight: { production: 0.7, fashion: 1, creator: 1 },
+  },
+  {
     id: "final-assets-tab",
     date: "2026-12-14",
     title: "Final assets have their own tab",
