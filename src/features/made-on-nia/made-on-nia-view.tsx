@@ -2,26 +2,23 @@
 
 import { useState } from "react";
 import Image from "next/image";
+import NextLink from "next/link";
 import { ArrowUpRight, ChevronLeft, ChevronRight, Download, FileText, Music, Play, X } from "lucide-react";
 
 import { cn } from "@/lib/utils";
 import { embedUrl, type Video } from "@/lib/explore";
 import { RichText } from "@/lib/rich-text";
-import { ROW_MAX } from "@/lib/rows";
 import { servedSized } from "@/lib/served-sized";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
 import { BackLink } from "@/components/nia/back-link";
+import { ViewAll } from "@/components/nia/view-all";
 import { CastCrewRow } from "@/components/nia/cast-crew-row";
-import { ScrollRow } from "@/components/nia/scroll-row";
-import { ExploreCard, cardSpan } from "@/components/explore/title-card";
-import { ROW_CELL, ROW_SIZES } from "@/components/explore/row-cell";
 import { VideoThumbnail } from "@/components/explore/video-thumbnail";
-import { ReferenceStill } from "@/components/projects/reference-still";
 import type { GalleryFile } from "@/features/gallery/types";
 import { videoFromUrl } from "./links";
 import { ReviewBar } from "./review-list";
-import type { Link, NiaProject } from "./types";
+import { madeOnNiaHref, type Link, type NiaProject } from "./types";
 
 // A Made on Nia project on Explore (Ika, 2026-12-14), in the same format as Explore's titles: the
 // cover, title and description on the left and Details on the right, then Cast & Crew (names and
@@ -91,9 +88,9 @@ export function MadeOnNiaView({ project: p, reviewer = false }: { project: NiaPr
 
       <CastCrewRow people={p.crew.map((c, i) => ({ key: `${i}-${c.name}`, name: c.name, role: c.role, href: "" }))} />
 
-      {p.finals.length > 0 && <FinalAssets files={p.finals} />}
+      {p.finals.length > 0 && <FinalAssets files={p.finals} limit={PREVIEW} viewAllHref={`${madeOnNiaHref(p.id)}/final-assets`} />}
 
-      {p.references.length + p.stills.length > 0 && <References project={p} />}
+      {p.references.length + p.stills.length > 0 && <References project={p} limit={PREVIEW} viewAllHref={`${madeOnNiaHref(p.id)}/references`} />}
 
       {p.press.length > 0 && <Press links={p.press} />}
 
@@ -102,21 +99,40 @@ export function MadeOnNiaView({ project: p, reviewer = false }: { project: NiaPr
   );
 }
 
-function FinalAssets({ files }: { files: GalleryFile[] }) {
-  const stills = files.filter((f) => f.kind === "image");
-  const videos = files.filter((f) => f.kind === "video");
-  const others = files.filter((f) => f.kind === "document" || f.kind === "audio");
+/** How many final assets and references the project page shows before View all (Ika, 2026-12-15). */
+const PREVIEW = 12;
+
+function SectionHead({ id, title, viewAllHref }: { id: string; title: string; viewAllHref?: string }) {
+  return (
+    <div className="flex items-center justify-between gap-3">
+      <h2 id={id} className="text-subtitle font-semibold text-foreground">
+        {title}
+      </h2>
+      {viewAllHref && <ViewAll href={viewAllHref} />}
+    </div>
+  );
+}
+
+/** Final assets: stills in an even 3:4 grid (with a viewer), then video, then other files. With
+ * `limit`, only that many in all (stills first), and View all opens the full gallery. */
+export function FinalAssets({ files, limit, viewAllHref, heading = true }: { files: GalleryFile[]; limit?: number; viewAllHref?: string; heading?: boolean }) {
+  const allStills = files.filter((f) => f.kind === "image");
+  const allVideos = files.filter((f) => f.kind === "video");
+  const allOthers = files.filter((f) => f.kind === "document" || f.kind === "audio");
+  const room = limit ?? Infinity;
+  const stills = allStills.slice(0, room);
+  const videos = allVideos.slice(0, Math.max(0, room - stills.length));
+  const others = allOthers.slice(0, Math.max(0, room - stills.length - videos.length));
+  const more = stills.length + videos.length + others.length < files.length;
   const [viewing, setViewing] = useState<number | null>(null);
   const step = (by: number) => setViewing((i) => (i === null ? i : (i + by + stills.length) % stills.length));
   const still = viewing !== null ? stills[viewing] : null;
 
   return (
     <section aria-labelledby="final-assets" className="flex flex-col gap-4">
-      <h2 id="final-assets" className="text-subtitle font-semibold text-foreground">
-        Final assets <span className="text-micro font-normal text-muted-foreground">{files.length}</span>
-      </h2>
+      {heading && <SectionHead id="final-assets" title="Final assets" viewAllHref={more ? viewAllHref : undefined} />}
       {stills.length > 0 && (
-        <ul className="grid grid-cols-2 gap-1 sm:grid-cols-4">
+        <ul aria-label="Final assets" className="grid grid-cols-2 gap-1 sm:grid-cols-4">
           {stills.map((file, i) => (
             <li key={file.id} className="group relative">
               <button type="button" aria-label={`Open ${file.name}`} onClick={() => setViewing(i)} className="relative block aspect-[3/4] w-full overflow-hidden rounded-sm bg-muted outline-none focus-visible:ring-3 focus-visible:ring-ring/50">
@@ -150,42 +166,51 @@ function FinalAssets({ files }: { files: GalleryFile[] }) {
         </ul>
       )}
 
-      <Dialog open={still !== null} onOpenChange={(o) => !o && setViewing(null)}>
-        <DialogContent
-          showCloseButton={false}
-          className="max-w-[min(92vw,72rem)] border-0 bg-foreground p-0 sm:max-w-[min(92vw,72rem)]"
-          onKeyDown={(e) => {
-            if (e.key === "ArrowRight") step(1);
-            if (e.key === "ArrowLeft") step(-1);
-          }}
-        >
-          <DialogTitle className="sr-only">{still?.name ?? "Still"}</DialogTitle>
-          <DialogDescription className="sr-only">Left and right arrows move between stills.</DialogDescription>
-          {still && (
-            <div className="relative flex max-h-[86svh] items-center justify-center">
-              {/* eslint-disable-next-line @next/next/no-img-element -- a private file's link that lasts an hour */}
-              <img src={still.thumbUrl ?? still.url} alt={still.name} className="max-h-[86svh] w-auto rounded-lg object-contain" />
+      <Viewer stills={stills} viewing={viewing} still={still} step={step} close={() => setViewing(null)} />
+    </section>
+  );
+}
+
+// The full picture, one at a time: arrows (and the arrow keys) move between them.
+function Viewer({ stills, still, step, close, download = true }: { stills: GalleryFile[]; viewing: number | null; still: GalleryFile | null; step: (by: number) => void; close: () => void; download?: boolean }) {
+  return (
+    <Dialog open={still !== null} onOpenChange={(o) => !o && close()}>
+      <DialogContent
+        showCloseButton={false}
+        className="max-w-[min(92vw,72rem)] border-0 bg-foreground p-0 sm:max-w-[min(92vw,72rem)]"
+        onKeyDown={(e) => {
+          if (e.key === "ArrowRight") step(1);
+          if (e.key === "ArrowLeft") step(-1);
+        }}
+      >
+        <DialogTitle className="sr-only">{still?.name ?? "Still"}</DialogTitle>
+        <DialogDescription className="sr-only">Left and right arrows move between stills.</DialogDescription>
+        {still && (
+          <div className="relative flex max-h-[86svh] items-center justify-center">
+            {/* eslint-disable-next-line @next/next/no-img-element -- a private file's link that lasts an hour */}
+            <img src={still.thumbUrl ?? still.url} alt={still.name} className="max-h-[86svh] w-auto rounded-lg object-contain" />
+            {download && (
               <a href={downloadHref(still)} aria-label={`Download ${still.name}`} className={`${round} absolute top-3 left-3`}>
                 <Download className="size-4" />
               </a>
-              <button type="button" aria-label="Close" onClick={() => setViewing(null)} className={`${round} absolute top-3 right-3`}>
-                <X className="size-4" />
-              </button>
-              {stills.length > 1 && (
-                <>
-                  <button type="button" aria-label="Previous" onClick={() => step(-1)} className={`${round} absolute top-1/2 left-3 size-10 -translate-y-1/2`}>
-                    <ChevronLeft />
-                  </button>
-                  <button type="button" aria-label="Next" onClick={() => step(1)} className={`${round} absolute top-1/2 right-3 size-10 -translate-y-1/2`}>
-                    <ChevronRight />
-                  </button>
-                </>
-              )}
-            </div>
-          )}
-        </DialogContent>
-      </Dialog>
-    </section>
+            )}
+            <button type="button" aria-label="Close" onClick={close} className={`${round} absolute top-3 right-3`}>
+              <X className="size-4" />
+            </button>
+            {stills.length > 1 && (
+              <>
+                <button type="button" aria-label="Previous" onClick={() => step(-1)} className={`${round} absolute top-1/2 left-3 size-10 -translate-y-1/2`}>
+                  <ChevronLeft />
+                </button>
+                <button type="button" aria-label="Next" onClick={() => step(1)} className={`${round} absolute top-1/2 right-3 size-10 -translate-y-1/2`}>
+                  <ChevronRight />
+                </button>
+              </>
+            )}
+          </div>
+        )}
+      </DialogContent>
+    </Dialog>
   );
 }
 
@@ -207,25 +232,41 @@ function FileLine({ file, icon = false }: { file: GalleryFile; icon?: boolean })
   );
 }
 
-// The project's Explore titles, then its reference stills in the places left (ten in all).
-function References({ project: p }: { project: NiaProject }) {
-  const titles = p.references.slice(0, ROW_MAX);
-  const stills = p.stills.slice(0, Math.max(0, ROW_MAX - titles.length));
+// The project's Explore titles, then its reference pictures, in the same even 3:4 grid as the
+// final assets: a title opens its Explore page, a picture opens in the viewer. With `limit`, only
+// that many, and View all opens the full gallery.
+export function References({ project: p, limit, viewAllHref, heading = true }: { project: NiaProject; limit?: number; viewAllHref?: string; heading?: boolean }) {
+  const room = limit ?? Infinity;
+  const titles = p.references.slice(0, room);
+  const stills = p.stills.slice(0, Math.max(0, room - titles.length));
+  const more = titles.length + stills.length < p.references.length + p.stills.length;
+  const [viewing, setViewing] = useState<number | null>(null);
+  const step = (by: number) => setViewing((i) => (i === null ? i : (i + by + stills.length) % stills.length));
+  const still = viewing !== null ? stills[viewing] : null;
   return (
     <section aria-labelledby="references" className="flex flex-col gap-4">
-      <h2 id="references" className="text-subtitle font-semibold text-foreground">
-        References <span className="text-micro font-normal text-muted-foreground">{p.references.length + p.stills.length}</span>
-      </h2>
-      <ScrollRow label="References">
+      {heading && <SectionHead id="references" title="References" viewAllHref={more ? viewAllHref : undefined} />}
+      <ul aria-label="References" className="grid grid-cols-2 gap-1 sm:grid-cols-4">
         {titles.map((item) => (
-          <li key={item.slug} className={ROW_CELL} style={cardSpan(item)}>
-            <ExploreCard item={item} href={item.href()} sizes={ROW_SIZES} />
+          <li key={item.slug} className="group relative">
+            <NextLink href={item.href()} className="relative block aspect-[3/4] w-full overflow-hidden rounded-sm bg-muted outline-none focus-visible:ring-3 focus-visible:ring-ring/50">
+              {item.image && <Image src={item.image} unoptimized={servedSized(item.image)} alt="" fill sizes="(min-width: 640px) 25vw, 50vw" className="object-cover transition-transform duration-base ease-out group-hover:scale-[1.02]" />}
+              <span className="absolute inset-x-0 bottom-0 bg-linear-to-t from-black/70 to-transparent px-3 pt-8 pb-2.5 text-left">
+                <span className="line-clamp-2 text-sm font-bold text-white">{item.title}</span>
+                {item.credit && <span className="block truncate text-caption text-white/75">{item.credit}</span>}
+              </span>
+            </NextLink>
           </li>
         ))}
-        {stills.map((file) => (
-          <ReferenceStill key={file.id} url={file.thumbUrl ?? file.url} name={file.name} className={ROW_CELL} />
+        {stills.map((file, i) => (
+          <li key={file.id} className="group relative">
+            <button type="button" aria-label={`Open ${file.name}`} onClick={() => setViewing(i)} className="relative block aspect-[3/4] w-full overflow-hidden rounded-sm bg-muted outline-none focus-visible:ring-3 focus-visible:ring-ring/50">
+              <Image src={file.thumbUrl ?? file.url} alt={file.name} fill sizes="(min-width: 640px) 25vw, 50vw" className="object-cover transition-transform duration-base ease-out group-hover:scale-[1.02]" />
+            </button>
+          </li>
         ))}
-      </ScrollRow>
+      </ul>
+      <Viewer stills={stills} viewing={viewing} still={still} step={step} close={() => setViewing(null)} download={false} />
     </section>
   );
 }
