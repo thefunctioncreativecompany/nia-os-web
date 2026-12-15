@@ -18,7 +18,7 @@ import { VideoThumbnail } from "@/components/explore/video-thumbnail";
 import type { GalleryFile } from "@/features/gallery/types";
 import { videoFromUrl } from "./links";
 import { ReviewBar } from "./review-list";
-import { madeOnNiaHref, type Link, type NiaProject } from "./types";
+import { madeOnNiaHref, PREVIEW, type Link, type NiaProject } from "./types";
 
 // A Made on Nia project on Explore (Ika, 2026-12-14), in the same format as Explore's titles: the
 // cover, title and description on the left and Details on the right, then Cast & Crew (names and
@@ -88,9 +88,9 @@ export function MadeOnNiaView({ project: p, reviewer = false }: { project: NiaPr
 
       <CastCrewRow people={p.crew.map((c, i) => ({ key: `${i}-${c.name}`, name: c.name, role: c.role, href: "" }))} />
 
-      {p.finals.length > 0 && <FinalAssets files={p.finals} limit={PREVIEW} viewAllHref={`${madeOnNiaHref(p.id)}/final-assets`} />}
+      {p.finals.length > 0 && <FinalAssets files={p.finals} total={p.totals.finals} limit={PREVIEW} viewAllHref={`${madeOnNiaHref(p.id)}/final-assets`} />}
 
-      {p.references.length + p.stills.length > 0 && <References project={p} limit={PREVIEW} viewAllHref={`${madeOnNiaHref(p.id)}/references`} />}
+      {p.references.length + p.totals.stills > 0 && <References project={p} limit={PREVIEW} viewAllHref={`${madeOnNiaHref(p.id)}/references`} />}
 
       {p.press.length > 0 && <Press links={p.press} />}
 
@@ -99,8 +99,6 @@ export function MadeOnNiaView({ project: p, reviewer = false }: { project: NiaPr
   );
 }
 
-/** How many final assets and references the project page shows before View all (Ika, 2026-12-15). */
-const PREVIEW = 12;
 
 function SectionHead({ id, title, viewAllHref }: { id: string; title: string; viewAllHref?: string }) {
   return (
@@ -115,7 +113,7 @@ function SectionHead({ id, title, viewAllHref }: { id: string; title: string; vi
 
 /** Final assets: stills in an even 3:4 grid (with a viewer), then video, then other files. With
  * `limit`, only that many in all (stills first), and View all opens the full gallery. */
-export function FinalAssets({ files, limit, viewAllHref, heading = true }: { files: GalleryFile[]; limit?: number; viewAllHref?: string; heading?: boolean }) {
+export function FinalAssets({ files, total = files.length, limit, viewAllHref, heading = true }: { files: GalleryFile[]; total?: number; limit?: number; viewAllHref?: string; heading?: boolean }) {
   const allStills = files.filter((f) => f.kind === "image");
   const allVideos = files.filter((f) => f.kind === "video");
   const allOthers = files.filter((f) => f.kind === "document" || f.kind === "audio");
@@ -123,7 +121,7 @@ export function FinalAssets({ files, limit, viewAllHref, heading = true }: { fil
   const stills = allStills.slice(0, room);
   const videos = allVideos.slice(0, Math.max(0, room - stills.length));
   const others = allOthers.slice(0, Math.max(0, room - stills.length - videos.length));
-  const more = stills.length + videos.length + others.length < files.length;
+  const more = stills.length + videos.length + others.length < total;
   const [viewing, setViewing] = useState<number | null>(null);
   const step = (by: number) => setViewing((i) => (i === null ? i : (i + by + stills.length) % stills.length));
   const still = viewing !== null ? stills[viewing] : null;
@@ -239,7 +237,7 @@ export function References({ project: p, limit, viewAllHref, heading = true }: {
   const room = limit ?? Infinity;
   const titles = p.references.slice(0, room);
   const stills = p.stills.slice(0, Math.max(0, room - titles.length));
-  const more = titles.length + stills.length < p.references.length + p.stills.length;
+  const more = titles.length + stills.length < p.references.length + p.totals.stills;
   const [viewing, setViewing] = useState<number | null>(null);
   const step = (by: number) => setViewing((i) => (i === null ? i : (i + by + stills.length) % stills.length));
   const still = viewing !== null ? stills[viewing] : null;
