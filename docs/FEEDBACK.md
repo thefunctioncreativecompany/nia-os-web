@@ -21,6 +21,18 @@ Status: ⬜ logged, not started · 🔍 being studied · 🔄 in progress · ✅
 
 ---
 
+## 00000000000. Logged 2026-12-15: Ika, Made on Nia review and AI on people's own accounts
+
+| # | What | Found | Status |
+|---|------|-------|--------|
+| MN1 | Owners edit a project while it's in review | The project page was always live; only the press and video links were locked while waiting | ✅ Edit while in review (2026-12-15) |
+| MN2 | Final assets and references: first 12 on the Made on Nia page, View all opens the full gallery | Both were a sideways row of 10 | ✅ Even 3:4 grids, gallery pages (2026-12-15) |
+| MN3 | AI suggests production notes for Explore from the project's meetings and documents | Meetings already use Claude for suggestions (`features/meetings/propose.ts`) | ⬜ After AI1 |
+| MN4 | "Where do reviewers review?": a clear workflow | Reviewers weren't told, and nothing linked to /explore/review | ✅ Notification, Review in the profile menu, decide on the page (2026-12-15) |
+| AI1 | "For AI features, users can connect their own LLM accounts so they use their own credits; Nia just simplifies the workflow/integration" | Every AI call uses Nia's own `ANTHROPIC_API_KEY` today (Meetings) | ⬜ Plan with Ika first: which providers, where the key is kept (encrypted, never sent to the browser), what happens with no key connected |
+
+---
+
 ## 0000000000. Logged 2026-12-14: Ika, a picker for Nia's voices, avatars and agents
 
 | # | What | Found | Status |
