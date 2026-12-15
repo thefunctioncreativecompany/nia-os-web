@@ -6,6 +6,7 @@ import { shootDatesText } from "@/lib/projects";
 import { sentenceCase } from "@/lib/sentence-case";
 import { exploreItem } from "@/features/explore/items";
 import type { GalleryFile, GalleryKind } from "@/features/gallery/types";
+import { cleanLinks } from "./links";
 import type { Link, NiaCard, NiaProject, ReviewItem, SubmissionStatus } from "./types";
 
 // Made on Nia, read on the server (20261217000000_made_on_nia.sql). The database decides who sees
@@ -17,7 +18,7 @@ type CardRow = { project_id: string; title: string; cover_url: string | null; pr
 type ProjectRow = {
   project_id: string; title: string; description: string | null; cover_url: string | null; production_type: string | null; production_date: string | null;
   duration: string | null; genres: string | null; client: string | null; agency: string | null; shoot_start: string | null; shoot_end: string | null;
-  logline: string | null; crew: { name?: string; role?: string }[] | null; team: string; status: SubmissionStatus; press: Link[] | null; videos: Link[] | null;
+  logline: string | null; crew: { name?: string; role?: string }[] | null; team: string; status: SubmissionStatus | null; press: Link[] | null; videos: Link[] | null;
 };
 type FileRow = { id: string; name: string; path: string; thumb_path: string | null; mime: string; size: number; kind: GalleryKind; tag: "final" | "reference" };
 type QueueRow = { project_id: string; title: string; cover_url: string | null; production_type: string | null; team: string; status: SubmissionStatus; submitted_at: string; finals: number };
@@ -45,15 +46,30 @@ export async function reviewQueue(): Promise<ReviewItem[]> {
   return ((data as QueueRow[] | null) ?? []).map((r) => ({ id: r.project_id, title: r.title || "Untitled project", cover: r.cover_url, type: r.production_type, team: r.team, status: r.status, submittedAt: r.submitted_at, finals: Number(r.finals) }));
 }
 
-/** A Made on Nia page: null when it isn't approved (or the person isn't staff). */
-export async function loadMadeOnNia(id: string): Promise<NiaProject | null> {
+/** The press and video links in a preview address, or null if it can't be read. */
+function readDraft(draft: string): { press: Link[]; videos: Link[] } | null {
+  try {
+    const value = JSON.parse(Buffer.from(draft, "base64url").toString("utf8"));
+    const list = (v: unknown) => (Array.isArray(v) ? v.filter((l): l is Link => typeof l?.title === "string" && typeof l?.url === "string") : []);
+    return { press: cleanLinks(list(value?.press)), videos: cleanLinks(list(value?.videos)) };
+  } catch {
+    return null;
+  }
+}
+
+/** A Made on Nia page: null when the person may not see it (the database decides: approved for
+ * everyone, sent ones for staff, any of their own for the owner, as a preview). `draft`: the
+ * owner's unsaved press and video links, shown only to the owner. */
+export async function loadMadeOnNia(id: string, draft?: string): Promise<NiaProject | null> {
   if (!/^[0-9a-f-]{36}$/.test(id)) return null;
   const db = await createClient();
-  const [project, files, refs] = await Promise.all([
+  const [project, files, refs, owner] = await Promise.all([
     db.rpc("made_on_nia_project", { pid: id }).maybeSingle<ProjectRow>(),
     db.rpc("made_on_nia_files", { pid: id }),
     db.rpc("made_on_nia_references", { pid: id }),
+    draft ? db.rpc("is_project_owner", { pid: id }) : Promise.resolve({ data: false }),
   ]);
+  const links = owner.data === true && draft ? readDraft(draft) : null;
   const p = project.data;
   if (!p) return null;
   const rows = (files.data as FileRow[] | null) ?? [];
@@ -88,7 +104,7 @@ export async function loadMadeOnNia(id: string): Promise<NiaProject | null> {
       const item = exploreItem(slug);
       return item ? [item] : [];
     }),
-    press: p.press ?? [],
-    videos: p.videos ?? [],
+    press: links?.press ?? p.press ?? [],
+    videos: links?.videos ?? p.videos ?? [],
   };
 }
