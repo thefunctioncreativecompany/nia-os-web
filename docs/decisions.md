@@ -1557,3 +1557,12 @@ onboarding's Import profile and Follow creators describe features removed in the
   still saved for their own Recently viewed, collections and references. Prompted by Children of
   Blood and Bone sitting 5th on two opens while one team account had opened 96 titles in 30 days.
   `20261218000000_explore_top_without_team.sql`.
+- (2026-12-14) Made on Nia (Ika: "publish their projects on Explore", a new category "above Best of
+  2026", "my approval first", "team name only", "follow consistently the format of current
+  explore projects: project details, cast and crew, final assets, underneath references, press
+  features, videos"). The owner sends it from Share (one place for sharing), adding press and
+  video links; it needs a cover and a final asset. Staff (`nia_staff`, added by hand) approve at
+  `/explore/review`, and the owner gets a notification with the note. The page reads the live
+  project, so archiving it or untagging its final assets takes it down. Credited to the team;
+  Cast & Crew shows names and roles with initials, never photos (pictures only with consent).
+  Signed-in people only, as Explore. The Explore row is hidden until one is approved.

@@ -102,7 +102,7 @@ let cache: Loaded | null = null;
 async function load(): Promise<Result[]> {
   if (cache && Date.now() - cache.at < FRESH_MS) return cache.results;
   const supabase = createClient();
-  const [projects, documents, files, templates, explore, pr, meetings, gear] = await Promise.all([
+  const [projects, documents, files, templates, explore, pr, meetings, gear, madeOnNia] = await Promise.all([
     supabase.from("projects").select("id, title, production_type, stage, director, genres, description, cover_url, updated_at, client, crew").is("deleted_at", null).order("updated_at", { ascending: false }).limit(300),
     supabase.from("documents").select("id, template_code, title, status, updated_at, project:projects(id, title)").is("deleted_at", null).order("updated_at", { ascending: false }).limit(300),
     supabase.from("project_files").select("id, name, kind, tag, size, path, thumb_path, created_at, project:projects(id, title), folder:project_reference_folders!project_files_folder_id_fkey(name), final_folder:project_reference_folders!project_files_final_folder_id_fkey(name)").is("deleted_at", null).order("created_at", { ascending: false }).limit(300),
@@ -113,6 +113,8 @@ async function load(): Promise<Result[]> {
     supabase.from("meetings").select("id, title, held_on, source_app, attendees, created_at, project:projects(id, title)").is("deleted_at", null).order("created_at", { ascending: false }).limit(300),
     // Gear on each project (basic Gear, 2026-12-14): a project is found by the kit on its list.
     supabase.from("project_gear").select("project_id, gear:gear(name, brand)").is("deleted_at", null).limit(2000),
+    // Made on Nia (2026-12-14): projects approved for Explore; none before the migration.
+    supabase.rpc("made_on_nia"),
   ]);
   const gearWords = new Map<string, string>();
   for (const g of gear.data ?? []) {
@@ -245,6 +247,16 @@ async function load(): Promise<Result[]> {
       words: "franchise series sequels",
       href: franchiseHref(f.id),
       explore: { image: f.cover },
+    })),
+    // Made on Nia projects (2026-12-14), each opening its Explore page.
+    ...(explore ? ((madeOnNia.data as { project_id: string; title: string; cover_url: string | null; production_type: string | null; team: string }[] | null) ?? []) : []).map((m): Result => ({
+      key: `mon:${m.project_id}`,
+      kind: "explore",
+      title: m.title,
+      meta: ["Made on Nia", m.team].join(" · "),
+      words: `made on nia ${m.team} ${m.production_type ?? ""}`,
+      href: `/explore/made-on-nia/${m.project_id}`,
+      explore: { image: m.cover_url, aspect: 19 / 10 },
     })),
     // Explore's cast & crew come from the name lookup as people type (personResults), all of them.
     ...(pr ? PR_PAGES : []),
