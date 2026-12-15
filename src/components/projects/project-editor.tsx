@@ -233,7 +233,7 @@ export function ProjectEditor({
   const cropper = useCoverCropper((file) => changeCover(file));
   const genres = toList(project.genres);
   // Linked references (Explore titles, Instagram posts) lead the Overview row; pictures fill the rest.
-  const linked = useLinkedReferences(project.id)?.slice(0, ROW_MAX) ?? null;
+  const linked = useLinkedReferences(project.id, tab === "overview")?.slice(0, ROW_MAX) ?? null;
   const coverButton =
     "flex items-center gap-2 rounded-full bg-card/90 px-4 py-2 text-small font-semibold text-foreground shadow-sm outline-none transition-opacity duration-fast focus-visible:ring-3 focus-visible:ring-ring/50 md:opacity-0 md:group-hover:opacity-100 md:focus-visible:opacity-100";
   const readValues = (values: string[]) => (
