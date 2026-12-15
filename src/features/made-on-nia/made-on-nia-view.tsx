@@ -111,7 +111,7 @@ function SectionHead({ id, title, viewAllHref }: { id: string; title: string; vi
   );
 }
 
-/** Final assets: stills in an even 3:4 grid (with a viewer), then video, then other files. With
+/** Final assets: stills in an even 3:4 grid like a project's Final assets tab (with a viewer), then video, then other files. With
  * `limit`, only that many in all (stills first), and View all opens the full gallery. */
 export function FinalAssets({ files, total = files.length, limit, viewAllHref, heading = true }: { files: GalleryFile[]; total?: number; limit?: number; viewAllHref?: string; heading?: boolean }) {
   const allStills = files.filter((f) => f.kind === "image");
@@ -130,11 +130,11 @@ export function FinalAssets({ files, total = files.length, limit, viewAllHref, h
     <section aria-labelledby="final-assets" className="flex flex-col gap-4">
       {heading && <SectionHead id="final-assets" title="Final assets" viewAllHref={more ? viewAllHref : undefined} />}
       {stills.length > 0 && (
-        <ul aria-label="Final assets" className="grid grid-cols-2 gap-1 sm:grid-cols-4">
+        <ul aria-label="Final assets" className="grid grid-cols-2 gap-1 sm:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6">
           {stills.map((file, i) => (
             <li key={file.id} className="group relative">
               <button type="button" aria-label={`Open ${file.name}`} onClick={() => setViewing(i)} className="relative block aspect-[3/4] w-full overflow-hidden rounded-sm bg-muted outline-none focus-visible:ring-3 focus-visible:ring-ring/50">
-                <Image src={file.thumbUrl ?? file.url} alt={file.name} fill sizes="(min-width: 640px) 25vw, 50vw" priority={i < 4} className="object-cover transition-transform duration-base ease-out group-hover:scale-[1.02]" />
+                <Image src={file.thumbUrl ?? file.url} alt={file.name} fill sizes="(min-width: 1280px) 17vw, (min-width: 1024px) 20vw, (min-width: 640px) 25vw, 50vw" priority={i < 4} className="object-cover transition-transform duration-base ease-out group-hover:scale-[1.02]" />
               </button>
               <a href={downloadHref(file)} aria-label={`Download ${file.name}`} className={`${round} absolute top-1.5 right-1.5 opacity-0 transition-opacity duration-fast group-hover:opacity-100 focus-visible:opacity-100 [@media(hover:none)]:hidden`}>
                 <Download className="size-4" />
@@ -244,14 +244,15 @@ export function References({ project: p, limit, viewAllHref, heading = true }: {
   return (
     <section aria-labelledby="references" className="flex flex-col gap-4">
       {heading && <SectionHead id="references" title="References" viewAllHref={more ? viewAllHref : undefined} />}
-      <ul aria-label="References" className="grid grid-cols-2 gap-1 sm:grid-cols-4">
+      {/* As small as a project's references (Ika, 2026-12-15), in an even grid. */}
+      <ul aria-label="References" className="grid grid-cols-3 gap-1 sm:grid-cols-4 md:grid-cols-6 xl:grid-cols-8">
         {titles.map((item) => (
           <li key={item.slug} className="group relative">
             <NextLink href={item.href()} className="relative block aspect-[3/4] w-full overflow-hidden rounded-sm bg-muted outline-none focus-visible:ring-3 focus-visible:ring-ring/50">
-              {item.image && <Image src={item.image} unoptimized={servedSized(item.image)} alt="" fill sizes="(min-width: 640px) 25vw, 50vw" className="object-cover transition-transform duration-base ease-out group-hover:scale-[1.02]" />}
-              <span className="absolute inset-x-0 bottom-0 bg-linear-to-t from-black/70 to-transparent px-3 pt-8 pb-2.5 text-left">
-                <span className="line-clamp-2 text-sm font-bold text-white">{item.title}</span>
-                {item.credit && <span className="block truncate text-caption text-white/75">{item.credit}</span>}
+              {item.image && <Image src={item.image} unoptimized={servedSized(item.image)} alt="" fill sizes="(min-width: 1280px) 13vw, (min-width: 768px) 17vw, (min-width: 640px) 25vw, 33vw" className="object-cover transition-transform duration-base ease-out group-hover:scale-[1.02]" />}
+              <span className="absolute inset-x-0 bottom-0 bg-linear-to-t from-black/70 to-transparent px-2 pt-6 pb-2 text-left">
+                <span className="line-clamp-2 text-caption font-bold text-white">{item.title}</span>
+                {item.credit && <span className="block truncate text-micro text-white/75">{item.credit}</span>}
               </span>
             </NextLink>
           </li>
@@ -259,7 +260,7 @@ export function References({ project: p, limit, viewAllHref, heading = true }: {
         {stills.map((file, i) => (
           <li key={file.id} className="group relative">
             <button type="button" aria-label={`Open ${file.name}`} onClick={() => setViewing(i)} className="relative block aspect-[3/4] w-full overflow-hidden rounded-sm bg-muted outline-none focus-visible:ring-3 focus-visible:ring-ring/50">
-              <Image src={file.thumbUrl ?? file.url} alt={file.name} fill sizes="(min-width: 640px) 25vw, 50vw" className="object-cover transition-transform duration-base ease-out group-hover:scale-[1.02]" />
+              <Image src={file.thumbUrl ?? file.url} alt={file.name} fill sizes="(min-width: 1280px) 13vw, (min-width: 768px) 17vw, (min-width: 640px) 25vw, 33vw" className="object-cover transition-transform duration-base ease-out group-hover:scale-[1.02]" />
             </button>
           </li>
         ))}

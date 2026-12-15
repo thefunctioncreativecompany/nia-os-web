@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -10,7 +10,7 @@ import { createClient } from "@/lib/supabase/client";
 import { servedSized } from "@/lib/served-sized";
 import { sentenceCase } from "@/lib/sentence-case";
 import { Button } from "@/components/ui/button";
-import { Textarea } from "@/components/ui/textarea";
+import { Input } from "@/components/ui/input";
 import { madeOnNiaHref, MADE_ON_NIA, type ReviewItem, type SubmissionStatus } from "./types";
 
 // The Made on Nia review workflow (Ika, 2026-12-15): a reviewer is told when a project is sent
@@ -53,7 +53,7 @@ function Row({ item }: { item: ReviewItem }) {
         href={madeOnNiaHref(item.id)}
         className="hover-sweep flex flex-col gap-3 rounded-2xl border border-border bg-card p-3 outline-none focus-visible:ring-3 focus-visible:ring-ring/50 sm:flex-row sm:items-center"
       >
-        <span className="relative aspect-[19/10] w-full shrink-0 overflow-hidden rounded-xl bg-muted sm:w-48">
+        <span className="relative aspect-video w-full shrink-0 overflow-hidden rounded-xl bg-muted sm:w-48">
           {item.cover && <Image src={item.cover} unoptimized={servedSized(item.cover)} alt="" fill sizes="12rem" className="object-cover" />}
         </span>
         <span className="flex min-w-0 flex-1 flex-col gap-1">
@@ -70,22 +70,18 @@ function Row({ item }: { item: ReviewItem }) {
   );
 }
 
-/** On a Made on Nia page, for reviewers: where it stands and the decision. */
+/** On a Made on Nia page, for reviewers: one slim line with where it stands and the decision
+ * (Ika, 2026-12-15: a full panel was too much). Declining (or taking an approved project off
+ * Explore) asks for a reason first, in the same line. */
 export function ReviewBar({ projectId, title, status }: { projectId: string; title: string; status: SubmissionStatus }) {
   const router = useRouter();
-  const [note, setNote] = useState("");
+  const [declining, setDeclining] = useState(false);
+  const [reason, setReason] = useState("");
   const [busy, setBusy] = useState(false);
-  const [needReason, setNeedReason] = useState(false);
-  const noteRef = useRef<HTMLTextAreaElement>(null);
 
   const decide = async (approve: boolean) => {
-    if (!approve && !note.trim()) {
-      setNeedReason(true);
-      noteRef.current?.focus();
-      return;
-    }
     setBusy(true);
-    const { error } = await createClient().rpc("review_explore", { pid: projectId, approve, note: note.trim() || null });
+    const { error } = await createClient().rpc("review_explore", { pid: projectId, approve, note: approve ? null : reason.trim() });
     setBusy(false);
     if (error) return void toast.error(error.message);
     toast.success(approve ? `${title} is on Explore` : `${title} declined. The team has your reason.`);
@@ -94,41 +90,46 @@ export function ReviewBar({ projectId, title, status }: { projectId: string; tit
   };
 
   return (
-    <section aria-label="Review" className="-mt-6 flex flex-col gap-3 rounded-2xl border border-nia-blue/50 bg-nia-blue/10 p-4">
-      <p className="text-sm text-foreground">
-        {status === "waiting" ? "Waiting for review. Look through the page, then decide." : status === "approved" ? "On Explore. You can still take it off by declining." : "Declined. You can still approve it."}
-      </p>
-      <Textarea
-        ref={noteRef}
-        value={note}
-        onChange={(e) => {
-          setNote(e.target.value);
-          if (e.target.value.trim()) setNeedReason(false);
-        }}
-        maxLength={500}
-        rows={2}
-        placeholder="Note for the team (needed when you decline)"
-        aria-label="Note for the team"
-        aria-invalid={needReason || undefined}
-        aria-describedby={needReason ? "review-reason" : undefined}
-      />
-      {needReason && (
-        <p id="review-reason" className="text-caption text-destructive">
-          Add a reason so the team knows what to change.
-        </p>
+    <section aria-label="Review" className="-mt-6 flex w-fit max-w-full flex-wrap items-center gap-x-3 gap-y-2 rounded-full border border-border bg-muted/50 py-1.5 pr-1.5 pl-4">
+      {declining ? (
+        <form
+          className="flex min-w-0 items-center gap-2"
+          onSubmit={(e) => {
+            e.preventDefault();
+            if (reason.trim()) void decide(false);
+          }}
+        >
+          <Input
+            autoFocus
+            value={reason}
+            onChange={(e) => setReason(e.target.value)}
+            maxLength={500}
+            placeholder="Reason for the team"
+            aria-label="Reason for the team"
+            className="h-8 w-72 max-w-full min-w-0 rounded-full"
+          />
+          <Button type="submit" variant="secondary" size="compact" disabled={busy || !reason.trim()}>
+            {status === "approved" ? "Take off" : "Decline"}
+          </Button>
+          <Button type="button" variant="ghost" size="compact" onClick={() => setDeclining(false)}>
+            Cancel
+          </Button>
+        </form>
+      ) : (
+        <>
+          <p className="min-w-0 text-small text-foreground">{status === "waiting" ? "Waiting for review" : status === "approved" ? "On Explore" : "Declined"}</p>
+          {status !== "approved" && (
+            <Button type="button" size="compact" disabled={busy} onClick={() => void decide(true)}>
+              Approve
+            </Button>
+          )}
+          {status !== "declined" && (
+            <Button type="button" variant="ghost" size="compact" disabled={busy} onClick={() => setDeclining(true)}>
+              {status === "approved" ? "Take off Explore" : "Decline"}
+            </Button>
+          )}
+        </>
       )}
-      <div className="flex flex-wrap gap-2">
-        {status !== "approved" && (
-          <Button type="button" disabled={busy} onClick={() => void decide(true)}>
-            Approve
-          </Button>
-        )}
-        {status !== "declined" && (
-          <Button type="button" variant="secondary" disabled={busy} onClick={() => void decide(false)}>
-            Decline
-          </Button>
-        )}
-      </div>
     </section>
   );
 }
