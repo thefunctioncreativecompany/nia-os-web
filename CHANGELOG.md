@@ -5,6 +5,7 @@ Newest first. The full story of each change is in its commit and in docs/decisio
 
 ## Recent Changes
 
+- 2026-12-15 · `perf/linked-references-overview-only` → `main` · Overview's linked references load only when Overview is open, and Explore's catalogue only when the project links Explore titles, so other project tabs stop downloading it (`use-linked-references.ts`, `project-editor.tsx`).
 - 2026-12-15 · `fix/file-links-fast` → `main` · Big projects open again: picture links come from each server's memory first, then the shared cache a dozen at a time, and after 3 seconds the rest are signed in one request (a 150-file project was asking for ~300 at once and hanging on timeouts). `src/lib/file-links.ts`.
 - 2026-12-15 · `perf/load-tabs-when-opened` → `main` · The References gallery loads Explore's catalogue only when Explore titles are in view, so the Final assets tab no longer downloads it (`project-references.tsx`).
 - 2026-12-15 · `perf/finals-tab-instant` → `main` · The Final assets tab shows at once: each file's folder, place, note and uploader come with the page's files instead of a second database read every time the tab opens (`projects-data.ts`, `project-references.tsx`).
