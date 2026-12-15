@@ -1,0 +1,94 @@
+import "server-only";
+
+import { createClient } from "@/lib/supabase/server";
+import { fileLinks } from "@/lib/file-links";
+import { shootDatesText } from "@/lib/projects";
+import { sentenceCase } from "@/lib/sentence-case";
+import { exploreItem } from "@/features/explore/items";
+import type { GalleryFile, GalleryKind } from "@/features/gallery/types";
+import type { Link, NiaCard, NiaProject, ReviewItem, SubmissionStatus } from "./types";
+
+// Made on Nia, read on the server (20261217000000_made_on_nia.sql). The database decides who sees
+// what: approved projects for everyone signed in, waiting ones for Nia staff too. Only after that
+// check are the project's files opened, each with a link that lasts an hour.
+
+type Client = Awaited<ReturnType<typeof createClient>>;
+type CardRow = { project_id: string; title: string; cover_url: string | null; production_type: string | null; team: string };
+type ProjectRow = {
+  project_id: string; title: string; description: string | null; cover_url: string | null; production_type: string | null; production_date: string | null;
+  duration: string | null; genres: string | null; client: string | null; agency: string | null; shoot_start: string | null; shoot_end: string | null;
+  logline: string | null; crew: { name?: string; role?: string }[] | null; team: string; status: SubmissionStatus; press: Link[] | null; videos: Link[] | null;
+};
+type FileRow = { id: string; name: string; path: string; thumb_path: string | null; mime: string; size: number; kind: GalleryKind; tag: "final" | "reference" };
+type QueueRow = { project_id: string; title: string; cover_url: string | null; production_type: string | null; team: string; status: SubmissionStatus; submitted_at: string; finals: number };
+
+/** Approved projects, newest first (empty before the migration is run). */
+export async function listMadeOnNia(supabase?: Client): Promise<NiaCard[]> {
+  const db = supabase ?? (await createClient());
+  const { data, error } = await db.rpc("made_on_nia");
+  if (error) return [];
+  return ((data as CardRow[] | null) ?? []).flatMap((r) => (r.cover_url ? [{ id: r.project_id, title: r.title || "Untitled project", cover: r.cover_url, type: r.production_type, team: r.team }] : []));
+}
+
+/** Is the signed-in person Nia staff (reviews Made on Nia)? */
+export async function isNiaStaff(supabase?: Client) {
+  const db = supabase ?? (await createClient());
+  const { data, error } = await db.rpc("is_nia_staff");
+  return !error && data === true;
+}
+
+/** Staff: projects waiting for review, then the latest decisions. */
+export async function reviewQueue(): Promise<ReviewItem[]> {
+  const db = await createClient();
+  const { data, error } = await db.rpc("explore_review_queue");
+  if (error) return [];
+  return ((data as QueueRow[] | null) ?? []).map((r) => ({ id: r.project_id, title: r.title || "Untitled project", cover: r.cover_url, type: r.production_type, team: r.team, status: r.status, submittedAt: r.submitted_at, finals: Number(r.finals) }));
+}
+
+/** A Made on Nia page: null when it isn't approved (or the person isn't staff). */
+export async function loadMadeOnNia(id: string): Promise<NiaProject | null> {
+  if (!/^[0-9a-f-]{36}$/.test(id)) return null;
+  const db = await createClient();
+  const [project, files, refs] = await Promise.all([
+    db.rpc("made_on_nia_project", { pid: id }).maybeSingle<ProjectRow>(),
+    db.rpc("made_on_nia_files", { pid: id }),
+    db.rpc("made_on_nia_references", { pid: id }),
+  ]);
+  const p = project.data;
+  if (!p) return null;
+  const rows = (files.data as FileRow[] | null) ?? [];
+  // Checked by the database above: only this project's final assets and reference stills.
+  const urls = await fileLinks(rows.flatMap((f) => [f.path, f.thumb_path]));
+  const toFile = (f: FileRow): GalleryFile[] => {
+    const url = urls.get(f.path);
+    return url ? [{ id: f.id, name: f.name, mime: f.mime, size: Number(f.size), kind: f.kind, url, thumbUrl: (f.thumb_path && urls.get(f.thumb_path)) || null }] : [];
+  };
+  const details: [string, string][] = [
+    ["Type", p.production_type ? sentenceCase(p.production_type) : ""],
+    ["Shoot dates", shootDatesText(p.shoot_start, p.shoot_end)],
+    ["Client", p.client ?? ""],
+    ["Agency", p.agency ?? ""],
+    ["Genres", p.genres ?? ""],
+    ["Duration", p.duration ?? ""],
+    ["Logline", p.logline ?? ""],
+    ["Made by", p.team],
+  ].filter((d): d is [string, string] => Boolean(d[1]?.trim()));
+  return {
+    id: p.project_id,
+    title: p.title || "Untitled project",
+    description: p.description ?? "",
+    cover: p.cover_url,
+    team: p.team,
+    status: p.status,
+    details,
+    crew: (p.crew ?? []).flatMap((c) => (c.name?.trim() ? [{ name: c.name.trim(), role: c.role?.trim() ?? "" }] : [])),
+    finals: rows.filter((f) => f.tag === "final").flatMap(toFile),
+    stills: rows.filter((f) => f.tag === "reference" && f.kind === "image").flatMap(toFile),
+    references: ((refs.data as string[] | null) ?? []).flatMap((slug) => {
+      const item = exploreItem(slug);
+      return item ? [item] : [];
+    }),
+    press: p.press ?? [],
+    videos: p.videos ?? [],
+  };
+}

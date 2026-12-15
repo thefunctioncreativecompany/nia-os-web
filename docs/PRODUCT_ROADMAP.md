@@ -42,6 +42,7 @@ stack and the counts.
 | Desktop | Install Nia as an app from Chrome, Edge or Safari (own window and icon); documents opened stay readable offline (`/offline`); desktop notifications while Nia is open (shares, access requests, comments) |
 | Everywhere | Global search, welcome tour and What's new, Send feedback, dark mode, switch between accounts, Settings (Profile, General), Plans (Free, Starter, Creator, Pro; no payments yet), link previews for every page |
 | Final assets gallery | Share → Final assets gallery: a link that opens only a project's final assets (no sign-in), to view, download one, or Download all as a zip; the owner turns it off at any time |
+| Made on Nia | Send a finished project to Explore from Share; once Nia approves it, it shows in Made on Nia above Best of 2026, with its details, cast and crew, final assets, references, press and videos, credited to the team |
 
 ## In development
 
