@@ -16,7 +16,8 @@ export type NiaProject = {
   description: string;
   cover: string | null;
   team: string;
-  status: SubmissionStatus;
+  /** null: never sent (the owner's preview). */
+  status: SubmissionStatus | null;
   details: [string, string][];
   crew: { name: string; role: string }[];
   finals: GalleryFile[];
@@ -33,6 +34,12 @@ export type Submission = { status: SubmissionStatus; note: string | null; press:
 export type ReviewItem = { id: string; title: string; cover: string | null; type: string | null; team: string; status: SubmissionStatus; submittedAt: string; finals: number };
 
 export const madeOnNiaHref = (id: string) => `/explore/made-on-nia/${id}`;
+/** The owner's preview of the page, with the press and video links typed so far (not yet saved). */
+export const madeOnNiaPreviewHref = (id: string, draft: { press: Link[]; videos: Link[] }) => {
+  const bytes = new TextEncoder().encode(JSON.stringify(draft));
+  const base64 = btoa(Array.from(bytes, (b) => String.fromCharCode(b)).join(""));
+  return `${madeOnNiaHref(id)}?draft=${base64.replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "")}`;
+};
 export const MADE_ON_NIA_HREF = "/explore/made-on-nia";
 export const MADE_ON_NIA = "Made on Nia";
 
