@@ -160,7 +160,9 @@ export function ProjectReferences({ projectId, files, canEdit, now }: { projectI
       loadReferences(db, projectId),
       loadInstagramReferences(db, projectId).catch(() => null),
       db.from("project_references").select("id, folder_id, position, note, added_by").eq("project_id", projectId).is("deleted_at", null),
-      db.from("project_reference_folders").select("id, name, position").eq("project_id", projectId).is("deleted_at", null),
+      // Every column, so it reads before 20261216000000_final_asset_folders.sql adds `scope`; Final
+      // assets' folders are left out below.
+      db.from("project_reference_folders").select("*").eq("project_id", projectId).is("deleted_at", null),
       db.rpc("project_people", { pid: projectId }),
       currentUser(db),
     ]);
@@ -182,7 +184,13 @@ export function ProjectReferences({ projectId, files, canEdit, now }: { projectI
     if (fl.error) {
       setFoldersOn(false);
       setFolders([]);
-    } else setFolders((fl.data as Folder[]).toSorted((a, b) => (a.position ?? last) - (b.position ?? last) || a.name.localeCompare(b.name)));
+    } else
+      setFolders(
+        (fl.data as (Folder & { scope?: string })[])
+          .filter((f) => (f.scope ?? "references") === "references")
+          .map(({ id, name, position }) => ({ id, name, position }))
+          .toSorted((a, b) => (a.position ?? last) - (b.position ?? last) || a.name.localeCompare(b.name)),
+      );
     return ig ?? [];
   }, [projectId]);
 

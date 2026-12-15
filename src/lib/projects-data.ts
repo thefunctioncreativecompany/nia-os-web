@@ -171,6 +171,8 @@ export type ProjectFile = {
   position: number | null;
   /** A line about it (a reference's note, 2026-11-15); null until written; undefined before its migration. */
   note?: string | null;
+  /** The Final assets folder it sits in (20261216000000_final_asset_folders.sql); undefined before that migration. */
+  finalFolderId?: string | null;
 };
 
 /** Files uploaded to this project, each with a link that works for an hour (the bucket is private). */
@@ -199,5 +201,6 @@ export async function listProjectFiles(projectId: string): Promise<ProjectFile[]
     thumbUrl: f.thumb_path ? urls.get(f.thumb_path) ?? null : null,
     position: typeof f.position === "number" ? f.position : null,
     note: "note" in f ? (typeof f.note === "string" ? f.note : null) : undefined,
+    finalFolderId: "final_folder_id" in f ? ((f.final_folder_id as string | null) ?? null) : undefined,
   }));
 }

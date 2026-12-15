@@ -22,6 +22,7 @@ import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/compone
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { ViewAll } from "@/components/nia/view-all";
 import { GalleryShareButton } from "./gallery-share-button";
+import { useFinalFolders } from "./final-asset-folders";
 import { AttachmentRow, type AttachmentStatus } from "@/components/nia/attachment-row";
 import { motionTokens } from "@/components/arc/motion-tokens";
 import { DeleteButton } from "@/components/arc/delete-button/delete-button";
@@ -497,7 +498,7 @@ export function useProjectFiles(files: ProjectFile[]) {
 type Picking = { picked: Set<string>; pick: (file: ProjectFile, range: boolean) => void };
 
 /** Files by kind: stills as a mood board (with a viewer), documents as covers, audio, video. */
-function FileGroups({ files, canEdit, now, remove, retag, picking }: { files: ProjectFile[]; canEdit: boolean; now: number; remove: (file: ProjectFile) => void; retag: (file: ProjectFile, tag: FileTag) => void; picking?: Picking | null }) {
+function FileGroups({ files, canEdit, now, remove, retag, picking, tileExtra }: { files: ProjectFile[]; canEdit: boolean; now: number; remove: (file: ProjectFile) => void; retag: (file: ProjectFile, tag: FileTag) => void; picking?: Picking | null; /** More on a still's tile (its folder). */ tileExtra?: (file: ProjectFile) => React.ReactNode }) {
   const [viewing, setViewing] = useState<number | null>(null);
   // While selecting, a layer over each file picks it instead of opening it.
   const pickLayer = (file: ProjectFile) => {
@@ -606,7 +607,10 @@ function FileGroups({ files, canEdit, now, remove, retag, picking }: { files: Pr
                 <span className="pointer-events-auto rounded-full bg-card/90 shadow-sm">
                   <TagMenu file={file} canEdit={canEdit} onChange={(t) => retag(file, t)} />
                 </span>
-                <span className="pointer-events-auto rounded-lg bg-card/90 shadow-sm">{actions(file)}</span>
+                <span className="pointer-events-auto flex items-center gap-1 rounded-lg bg-card/90 shadow-sm">
+                  {tileExtra?.(file)}
+                  {actions(file)}
+                </span>
               </span>
             </li>
           ))}
@@ -713,6 +717,7 @@ function FileGroups({ files, canEdit, now, remove, retag, picking }: { files: Pr
 export function ProjectFinalAssets({ projectId, title, files, canEdit, isOwner, now }: { projectId: string; title: string; files: ProjectFile[]; canEdit: boolean; isOwner: boolean; now: number }) {
   const { live, remove, retag } = useProjectFiles(files);
   const finals = live.filter(isFinal);
+  const folders = useFinalFolders(projectId, finals, canEdit);
   if (finals.length === 0) return null;
   return (
     <section aria-labelledby="final-assets" className="flex flex-col gap-4">
@@ -723,7 +728,12 @@ export function ProjectFinalAssets({ projectId, title, files, canEdit, isOwner, 
         </h2>
         {isOwner && <GalleryShareButton projectId={projectId} title={title} />}
       </div>
-      <FileGroups files={finals} canEdit={canEdit} now={now} remove={remove} retag={retag} />
+      {folders.chips}
+      {folders.shown.length > 0 ? (
+        <FileGroups files={folders.shown} canEdit={canEdit} now={now} remove={remove} retag={retag} tileExtra={folders.moveMenu} />
+      ) : (
+        <p className="py-6 text-small text-muted-foreground">Nothing in this folder yet. Move final assets in from All.</p>
+      )}
     </section>
   );
 }

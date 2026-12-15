@@ -22,17 +22,22 @@ const round = "flex size-9 items-center justify-center rounded-full bg-black/50 
 
 export function GalleryView({ gallery }: { gallery: Gallery }) {
   const { title, ownerName, files } = gallery;
-  const stills = files.filter((f) => f.kind === "image");
+  const sections = byFolder(files);
+  // In the order they're shown, so the viewer steps through them as laid out.
+  const ordered = sections.flatMap((sec) => sec.files);
+  const stills = ordered.filter((f) => f.kind === "image");
+  const open = (file: GalleryFile) => setViewing(stills.indexOf(file));
   const videos = files.filter((f) => f.kind === "video");
   const others = files.filter((f) => f.kind === "document" || f.kind === "audio");
   const total = files.reduce((n, f) => n + f.size, 0);
   const [viewing, setViewing] = useState<number | null>(null);
-  const [progress, setProgress] = useState<{ done: number; of: number } | null>(null);
+  // Download all's progress, 0 to 1 (null: not downloading).
+  const [progress, setProgress] = useState<number | null>(null);
 
   const all = async () => {
-    setProgress({ done: 0, of: files.length });
+    setProgress(0);
     try {
-      await downloadAll(title, files, (done) => setProgress({ done, of: files.length }));
+      await downloadAll(title, files, setProgress);
     } catch {
       toast.error("Couldn't download everything. Try again, or download them one by one.");
     } finally {
@@ -59,63 +64,43 @@ export function GalleryView({ gallery }: { gallery: Gallery }) {
           {summary.length > 0 && <p className="text-small text-muted-foreground">{summary.join(" · ")}</p>}
         </div>
         {files.length > 0 && (
-          <Button type="button" onClick={() => void all()} disabled={progress !== null}>
-            <Download />
-            {progress ? `Preparing ${Math.min(progress.done + 1, progress.of)} of ${progress.of}…` : "Download all"}
+          <Button
+            type="button"
+            onClick={() => void all()}
+            disabled={progress !== null}
+            aria-busy={progress !== null}
+            className="relative overflow-hidden disabled:opacity-100"
+          >
+            {/* The bar fills the button as the files come in. */}
+            {progress !== null && (
+              <span
+                aria-hidden
+                className="absolute inset-y-0 left-0 bg-white/25 transition-[width] duration-base ease-out motion-reduce:transition-none"
+                style={{ width: `${Math.round(progress * 100)}%` }}
+              />
+            )}
+            <span className="relative flex items-center gap-2" role={progress !== null ? "status" : undefined}>
+              <Download />
+              {progress !== null ? `Preparing ${Math.round(progress * 100)}%` : "Download all"}
+            </span>
           </Button>
         )}
       </div>
 
       {files.length === 0 && <p className="py-15 text-center text-lead text-muted-foreground">Nothing here yet.</p>}
 
-      {stills.length > 0 && (
-        <section aria-label="Stills">
-          <ul className="grid grid-cols-2 gap-1 sm:grid-cols-4">
-            {stills.map((file, i) => (
-              <li key={file.id} className="group relative">
-                <button type="button" aria-label={`Open ${file.name}`} onClick={() => setViewing(i)} className="relative block aspect-[3/4] w-full overflow-hidden rounded-sm bg-muted outline-none focus-visible:ring-3 focus-visible:ring-ring/50">
-                  {/* Resized to the tile by Vercel (next.config.ts), the first row straight away. */}
-                  <Image src={file.thumbUrl ?? file.url} alt={file.name} fill sizes="(min-width: 640px) 25vw, 50vw" priority={i < 4} className="object-cover transition-transform duration-base ease-out group-hover:scale-[1.02]" />
-                </button>
-                <a href={downloadHref(file)} aria-label={`Download ${file.name}`} className={`${round} absolute top-1.5 right-1.5 opacity-0 transition-opacity duration-fast group-hover:opacity-100 focus-visible:opacity-100 [@media(hover:none)]:hidden`}>
-                  <Download className="size-4" />
-                </a>
-              </li>
-            ))}
-          </ul>
-        </section>
-      )}
-
-      {videos.length > 0 && (
-        <section aria-labelledby="gallery-video" className="flex flex-col gap-3">
-          <h2 id="gallery-video" className="text-subtitle font-semibold text-foreground">
-            Video
-          </h2>
-          <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-            {videos.map((file) => (
-              <li key={file.id} className="flex flex-col gap-2">
-                <video controls playsInline preload="metadata" src={file.url} className="aspect-video w-full rounded-lg bg-foreground" />
-                <FileLine file={file} />
-              </li>
-            ))}
-          </ul>
-        </section>
-      )}
-
-      {others.length > 0 && (
-        <section aria-labelledby="gallery-files" className="flex flex-col gap-3">
-          <h2 id="gallery-files" className="text-subtitle font-semibold text-foreground">
-            Files
-          </h2>
-          <ul className="flex flex-col gap-2">
-            {others.map((file) => (
-              <li key={file.id} className="flex flex-col gap-2 rounded-xl border border-border bg-card p-3">
-                <FileLine file={file} icon />
-                {file.kind === "audio" && <audio controls preload="none" src={file.url} className="h-9 w-full" />}
-              </li>
-            ))}
-          </ul>
-        </section>
+      {sections.some((sec) => sec.name) ? (
+        // The owner's folders as sections, in their order; files in no folder last.
+        sections.map((sec, n) => (
+          <section key={sec.id ?? "more"} aria-labelledby={`folder-${n}`} className="flex flex-col gap-4">
+            <h2 id={`folder-${n}`} className="text-subtitle font-semibold text-foreground">
+              {sec.name ?? "More"}
+            </h2>
+            <Kinds files={sec.files} first={n === 0} open={open} nested />
+          </section>
+        ))
+      ) : (
+        <Kinds files={ordered} first open={open} />
       )}
 
       <Dialog open={still !== null} onOpenChange={(o) => !o && setViewing(null)}>
@@ -175,5 +160,76 @@ function FileLine({ file, icon = false }: { file: GalleryFile; icon?: boolean })
         </a>
       </Button>
     </div>
+  );
+}
+
+type Section = { id: string | null; name: string | null; files: GalleryFile[] };
+
+/** The owner's folders in their order (Ika, 2026-12-14), then the files in none. */
+function byFolder(files: GalleryFile[]): Section[] {
+  const map = new Map<string | null, Section & { position: number }>();
+  for (const f of files) {
+    const key = f.folder?.id ?? null;
+    if (!map.has(key)) map.set(key, { id: key, name: f.folder?.name ?? null, position: f.folder ? (f.folder.position ?? Number.MAX_SAFE_INTEGER - 1) : Number.MAX_SAFE_INTEGER, files: [] });
+    map.get(key)!.files.push(f);
+  }
+  return [...map.values()].toSorted((a, b) => a.position - b.position || (a.name ?? "").localeCompare(b.name ?? "")).map(({ id, name, files }) => ({ id, name, files }));
+}
+
+/** Stills in an even grid, then video, then other files. */
+function Kinds({ files, first, open, nested = false }: { files: GalleryFile[]; first: boolean; open: (file: GalleryFile) => void; nested?: boolean }) {
+  const images = files.filter((f) => f.kind === "image");
+  const videos = files.filter((f) => f.kind === "video");
+  const others = files.filter((f) => f.kind === "document" || f.kind === "audio");
+  // Inside a folder the kinds are subheadings.
+  const heading = (text: string) => (nested ? <h3 className="text-small font-bold text-muted-foreground">{text}</h3> : <h2 className="text-subtitle font-semibold text-foreground">{text}</h2>);
+  return (
+    <>
+      {images.length > 0 && (
+        <section aria-label="Stills">
+          <ul className="grid grid-cols-2 gap-1 sm:grid-cols-4">
+            {images.map((file, i) => (
+              <li key={file.id} className="group relative">
+                <button type="button" aria-label={`Open ${file.name}`} onClick={() => open(file)} className="relative block aspect-[3/4] w-full overflow-hidden rounded-sm bg-muted outline-none focus-visible:ring-3 focus-visible:ring-ring/50">
+                  {/* Resized to the tile by Vercel (next.config.ts), the first row straight away. */}
+                  <Image src={file.thumbUrl ?? file.url} alt={file.name} fill sizes="(min-width: 640px) 25vw, 50vw" priority={first && i < 4} className="object-cover transition-transform duration-base ease-out group-hover:scale-[1.02]" />
+                </button>
+                <a href={downloadHref(file)} aria-label={`Download ${file.name}`} className={`${round} absolute top-1.5 right-1.5 opacity-0 transition-opacity duration-fast group-hover:opacity-100 focus-visible:opacity-100 [@media(hover:none)]:hidden`}>
+                  <Download className="size-4" />
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      {videos.length > 0 && (
+        <section aria-label="Video" className="flex flex-col gap-3">
+          {heading("Video")}
+          <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            {videos.map((file) => (
+              <li key={file.id} className="flex flex-col gap-2">
+                <video controls playsInline preload="metadata" src={file.url} className="aspect-video w-full rounded-lg bg-foreground" />
+                <FileLine file={file} />
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      {others.length > 0 && (
+        <section aria-label="Files" className="flex flex-col gap-3">
+          {heading("Files")}
+          <ul className="flex flex-col gap-2">
+            {others.map((file) => (
+              <li key={file.id} className="flex flex-col gap-2 rounded-xl border border-border bg-card p-3">
+                <FileLine file={file} icon />
+                {file.kind === "audio" && <audio controls preload="none" src={file.url} className="h-9 w-full" />}
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+    </>
   );
 }

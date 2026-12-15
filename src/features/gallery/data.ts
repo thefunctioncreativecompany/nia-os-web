@@ -10,7 +10,7 @@ import type { Gallery, GalleryKind } from "./types";
 // does the server open each file with a link that lasts an hour.
 
 type Head = { title: string; cover_url: string | null; production_type: string | null; owner_name: string | null };
-type Row = { id: string; name: string; path: string; thumb_path: string | null; mime: string; size: number; kind: GalleryKind };
+type Row = { id: string; name: string; path: string; thumb_path: string | null; mime: string; size: number; kind: GalleryKind; folder_id?: string | null; folder_name?: string | null; folder_position?: number | null };
 
 /** The gallery's title and who shared it, or null when the link is off (one lookup per request). */
 export const galleryHead = cache(async (token: string) => {
@@ -32,7 +32,9 @@ export async function loadGallery(token: string): Promise<Gallery | null> {
     ownerName: head.owner_name,
     files: rows.flatMap((f) => {
       const url = urls.get(f.path);
-      return url ? [{ id: f.id, name: f.name, mime: f.mime, size: Number(f.size), kind: f.kind, url, thumbUrl: (f.thumb_path && urls.get(f.thumb_path)) || null }] : [];
+      // Folders come with 20261216000000_final_asset_folders.sql; before it, every file is in none.
+      const folder = f.folder_id && f.folder_name ? { id: f.folder_id, name: f.folder_name, position: f.folder_position ?? null } : null;
+      return url ? [{ id: f.id, name: f.name, mime: f.mime, size: Number(f.size), kind: f.kind, url, thumbUrl: (f.thumb_path && urls.get(f.thumb_path)) || null, folder }] : [];
     }),
   };
 }
