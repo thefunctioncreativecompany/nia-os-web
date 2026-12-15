@@ -1551,3 +1551,9 @@ onboarding's Import profile and Follow creators describe features removed in the
   browser with fflate (files are at most 50 MB each), files stored as they are. The functions
   take the link as `$1`: the table's own `token` column would otherwise win over the parameter's
   name and match every gallery (caught in review, checked in a rolled-back transaction).
+- (2026-12-15) Explore's Top 10 counts beta users only (Ika). Every @niatechnologies.co account
+  (test, demo1–demo5, the team's) and the accounts in `team_accounts` (team members signing in with
+  another email; Ika's personal sign-in to start) are left out of `explore_top()`. Their activity is
+  still saved for their own Recently viewed, collections and references. Prompted by Children of
+  Blood and Bone sitting 5th on two opens while one team account had opened 96 titles in 30 days.
+  `20261218000000_explore_top_without_team.sql`.
