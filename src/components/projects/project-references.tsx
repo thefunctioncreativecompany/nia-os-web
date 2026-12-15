@@ -11,7 +11,6 @@ import { currentUser } from "@/lib/supabase/current-user";
 import type { FileTag, ProjectFile } from "@/lib/projects-data";
 import { timeAgo } from "@/lib/projects";
 import { cn } from "@/lib/utils";
-import { exploreItem, hoverVideoId } from "@/features/explore/items";
 import { loadReferences, removeReference } from "@/features/explore/saves";
 import { loadInstagramReferences, referenceHref, type InstagramReference } from "@/lib/instagram-references";
 import { instagramEmbedFor, type InstagramLink } from "@/lib/instagram";
@@ -153,6 +152,17 @@ export function ProjectReferences({
   const [kind, setKind] = useState<Shown>("reference");
   const live = allFiles.filter((f) => (final ? f.tag === "final" : f.tag !== "final" && (kind === "all" || f.tag === kind)));
   const withLinks = !final && (kind === "reference" || kind === "all");
+  // Explore's catalogue (a large download) turns a saved title back into a card; it loads only
+  // when Explore titles are in view, never for Final assets (2026-12-15 performance audit).
+  const [catalogue, setCatalogue] = useState<typeof import("@/features/explore/items") | null>(null);
+  useEffect(() => {
+    if (!withLinks || catalogue) return;
+    let live = true;
+    void import("@/features/explore/items").then((m) => live && setCatalogue(m));
+    return () => {
+      live = false;
+    };
+  }, [withLinks, catalogue]);
   // Where a file's folder is kept, and what the things in view are called.
   const folderColumn = final ? "final_folder_id" : "folder_id";
   const noun = (n: number) => (final ? (n === 1 ? "final asset" : "final assets") : n === 1 ? "reference" : "references");
@@ -248,9 +258,9 @@ export function ProjectReferences({
       file: f,
       play: f.kind === "video" ? { kind: "video" } : f.kind === "audio" ? { kind: "audio" } : undefined,
     })),
-    ...(withLinks ? (explore ?? []) : []).flatMap((r): Item[] => {
-      const entry = exploreItem(r.slug);
-      const trailer = hoverVideoId(r.slug);
+    ...(withLinks && catalogue ? (explore ?? []) : []).flatMap((r): Item[] => {
+      const entry = catalogue!.exploreItem(r.slug);
+      const trailer = catalogue!.hoverVideoId(r.slug);
       return entry
         ? [{ id: r.id, table: "project_references", name: entry.title, thumb: entry.image, picture: entry.image, at: r.at, source: "From Explore", link: { href: entry.href(), label: "Open in Explore" }, play: trailer ? { kind: "youtube", id: trailer } : undefined, shape: entry.aspect ?? POSTER }]
         : [];
@@ -280,7 +290,7 @@ export function ProjectReferences({
   };
   const inView = (v: View) => (v === "all" ? ordered : v === "unsorted" ? ordered.filter((i) => !folderOf(i.id)) : ordered.filter((i) => folderOf(i.id) === v));
   const shown = inView(view);
-  const loading = explore === null && !problem;
+  const loading = (explore === null || (withLinks && !!explore.length && !catalogue)) && !problem;
   const currentFolder = folders?.find((f) => f.id === view) ?? null;
 
   // ---- Changes ----
