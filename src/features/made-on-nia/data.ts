@@ -61,7 +61,7 @@ export async function loadMadeOnNia(id: string): Promise<NiaProject | null> {
   const urls = await fileLinks(rows.flatMap((f) => [f.path, f.thumb_path]));
   const toFile = (f: FileRow): GalleryFile[] => {
     const url = urls.get(f.path);
-    return url ? [{ id: f.id, name: f.name, mime: f.mime, size: Number(f.size), kind: f.kind, url, thumbUrl: (f.thumb_path && urls.get(f.thumb_path)) || null }] : [];
+    return url ? [{ id: f.id, name: f.name, mime: f.mime, size: Number(f.size), kind: f.kind, url, thumbUrl: (f.thumb_path && urls.get(f.thumb_path)) || null, folder: null }] : [];
   };
   const details: [string, string][] = [
     ["Type", p.production_type ? sentenceCase(p.production_type) : ""],

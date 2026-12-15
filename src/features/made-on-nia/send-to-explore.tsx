@@ -9,6 +9,7 @@ import { createClient } from "@/lib/supabase/client";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
+import { cn } from "@/lib/utils";
 import { cleanLinks } from "./links";
 import { madeOnNiaHref, MADE_ON_NIA, type Link as LinkRow, type Submission } from "./types";
 
@@ -22,7 +23,7 @@ const STATUS_TEXT = {
   declined: "Not added this time.",
 } as const;
 
-export function ExploreSection({ projectId }: { projectId: string }) {
+export function ExploreSection({ projectId, heading = true }: { projectId: string; heading?: boolean }) {
   // undefined: loading (or the migration isn't run: stays hidden); null: never sent.
   const [submission, setSubmission] = useState<Submission | undefined>(undefined);
   const [sending, setSending] = useState(false);
@@ -60,8 +61,8 @@ export function ExploreSection({ projectId }: { projectId: string }) {
   if (submission === undefined) return null;
   return (
     <section className="flex flex-col gap-3">
-      <div className="flex items-center justify-between gap-3">
-        <h3 className="text-small leading-normal font-bold text-muted-foreground">Explore</h3>
+      <div className={cn("flex items-center gap-3", heading ? "justify-between" : "justify-end empty:hidden")}>
+        {heading && <h3 className="text-small leading-normal font-bold text-muted-foreground">Explore</h3>}
         {submission?.status === "approved" && (
           <Link href={madeOnNiaHref(projectId)} className="text-caption font-semibold text-foreground hover:underline">
             View on Explore
@@ -102,6 +103,45 @@ export function ExploreSection({ projectId }: { projectId: string }) {
         }}
       />
     </section>
+  );
+}
+
+/** The Explore icon in the project's Share row (owner only): sends a project that hasn't been sent
+ * straight to the form; otherwise shows where it stands, with the same choices as in Share. */
+export function ExploreDialog({ projectId, open, onOpenChange }: { projectId: string; open: boolean; onOpenChange: (open: boolean) => void }) {
+  // undefined: loading; null: never sent.
+  const [submission, setSubmission] = useState<Submission | undefined>(undefined);
+  useEffect(() => {
+    if (!open) return;
+    let live = true;
+    createClient()
+      .rpc("explore_submission", { pid: projectId })
+      .then(({ data, error }) => {
+        if (!live) return;
+        if (error) {
+          toast.error(error.message);
+          onOpenChange(false);
+          return;
+        }
+        const row = (data as { status: "waiting" | "approved" | "declined"; note: string | null; press: LinkRow[]; videos: LinkRow[] }[] | null)?.[0];
+        setSubmission(row ? { status: row.status, note: row.note, press: row.press ?? [], videos: row.videos ?? [] } : null);
+      });
+    return () => {
+      live = false;
+      setSubmission(undefined);
+    };
+  }, [open, projectId, onOpenChange]);
+
+  if (!open || submission === undefined) return null;
+  if (submission === null) return <SendDialog projectId={projectId} open onOpenChange={onOpenChange} initial={null} onSent={() => onOpenChange(false)} />;
+  return (
+    <Dialog open onOpenChange={onOpenChange}>
+      <DialogContent className="flex flex-col gap-4 sm:max-w-110">
+        <DialogTitle className="text-subtitle font-bold">{MADE_ON_NIA}</DialogTitle>
+        <DialogDescription className="sr-only">Where this project stands on Explore.</DialogDescription>
+        <ExploreSection projectId={projectId} heading={false} />
+      </DialogContent>
+    </Dialog>
   );
 }
 
