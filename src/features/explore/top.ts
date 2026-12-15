@@ -4,7 +4,8 @@
 // counts once per title they opened; a save is worth three opens and an addition to a project
 // five, because those mean the title is being used for work; an open in the last week counts
 // twice, so the list moves with what's being looked at now. Until there's enough activity, or
-// before the migration is run, Explore's essentials fill the list in their curated order.
+// before the migration is run, Explore's essentials fill the list in their curated order. Test,
+// demo and team accounts don't count (Ika, 2026-12-15; 20261218000000_explore_top_without_team.sql).
 
 export type TopActivity = { slug: string; viewers: number; recent_viewers: number; saves: number; adds: number };
 
