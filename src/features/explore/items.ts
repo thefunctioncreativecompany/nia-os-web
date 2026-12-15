@@ -10,7 +10,7 @@ import { primaryVideo } from "@/lib/explore";
 
 export type ExploreItem = {
   slug: string;
-  kind: "title" | "creator" | "film";
+  kind: "title" | "creator" | "film" | "nia";
   title: string;
   /** Who made it. */
   credit: string;

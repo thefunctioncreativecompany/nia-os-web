@@ -1551,3 +1551,12 @@ onboarding's Import profile and Follow creators describe features removed in the
   browser with fflate (files are at most 50 MB each), files stored as they are. The functions
   take the link as `$1`: the table's own `token` column would otherwise win over the parameter's
   name and match every gallery (caught in review, checked in a rolled-back transaction).
+- (2026-12-14) Made on Nia (Ika: "publish their projects on Explore", a new category "above Best of
+  2026", "my approval first", "team name only", "follow consistently the format of current
+  explore projects: project details, cast and crew, final assets, underneath references, press
+  features, videos"). The owner sends it from Share (one place for sharing), adding press and
+  video links; it needs a cover and a final asset. Staff (`nia_staff`, added by hand) approve at
+  `/explore/review`, and the owner gets a notification with the note. The page reads the live
+  project, so archiving it or untagging its final assets takes it down. Credited to the team;
+  Cast & Crew shows names and roles with initials, never photos (pictures only with consent).
+  Signed-in people only, as Explore. The Explore row is hidden until one is approved.
