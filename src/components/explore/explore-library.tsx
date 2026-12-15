@@ -19,6 +19,8 @@ import { exploreItem } from "@/features/explore/items";
 import { TrailerCell } from "./trailer-cell";
 import type { RowPerson } from "@/components/nia/cast-crew-row";
 import { ScrollRow } from "@/components/nia/scroll-row";
+import { MadeOnNiaRow } from "@/features/made-on-nia/made-on-nia-row";
+import type { NiaCard } from "@/features/made-on-nia/types";
 
 // Explore, the library: Ika's Claude Design "ExploreLibrary" as designed (layout, motion, images),
 // in the platform's font, colours, buttons and sentence case. Drawn from explore-data.ts. The
@@ -28,7 +30,7 @@ import { ScrollRow } from "@/components/nia/scroll-row";
 // Browse by row (studio, people, festival, genre) in place of three; the page is titled Explore,
 // with Explore all (canvas or timeline) as a grey button beside the title.
 const noSubscribe = () => () => {};
-export function ExploreLibrary({ seed, top, recent = [], studios, people = [], festivals = [], genres = [], inSeason = [], searchCount }: { seed: number; top: Promise<string[]>; recent?: string[]; studios: StudioRow[]; people?: RowPerson[]; festivals?: FestivalRow[]; genres?: GenreRow[]; inSeason?: string[]; searchCount: number }) {
+export function ExploreLibrary({ seed, top, madeOnNia, recent = [], studios, people = [], festivals = [], genres = [], inSeason = [], searchCount }: { seed: number; top: Promise<string[]>; madeOnNia?: Promise<NiaCard[]>; recent?: string[]; studios: StudioRow[]; people?: RowPerson[]; festivals?: FestivalRow[]; genres?: GenreRow[]; inSeason?: string[]; searchCount: number }) {
   // Explore all opens the view this person last chose (the canvas or the timeline), as the round
   // button in the corner does (explore-all-button.tsx).
   const allHref = useSyncExternalStore(noSubscribe, rememberedView, () => LIBRARY_HREF);
@@ -41,6 +43,13 @@ export function ExploreLibrary({ seed, top, recent = [], studios, people = [], f
 
       {/* Search and production-detail filters (Ika, 2026-11-19); results take the rows' place. */}
       <ExploreSearch count={searchCount}>
+      {/* Made on Nia leads, above Best of 2026 (Ika, 2026-12-14): projects teams made on Nia,
+          approved by Nia staff. Hidden until one is approved; nothing waits for it. */}
+      {madeOnNia && (
+        <Suspense fallback={null}>
+          <MadeOnNiaRow cards={madeOnNia} />
+        </Suspense>
+      )}
       {/* Best of 2026 leads, above Top 10 (Ika, 2026-11-15), once enough of its twenty are here;
           it isn't repeated under By category. */}
       {bestOf2026.length >= BEST_OF_2026_MIN && (

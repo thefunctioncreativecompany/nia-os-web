@@ -32,6 +32,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { Switch } from "@/components/ui/switch";
+import { ExploreSection } from "@/features/made-on-nia/send-to-explore";
 
 type Person = {
   kind: "owner" | "member" | "invite";
@@ -461,6 +462,9 @@ export function ShareProjectDialog({
             )}
           </section>
         )}
+
+        {/* Made on Nia (Ika, 2026-12-14): send it to Explore, owner only. */}
+        {isOwner && open && <ExploreSection projectId={projectId} />}
 
         <Button type="button" onClick={() => setOpen(false)} className="h-auto w-full p-3.5">
           Done
