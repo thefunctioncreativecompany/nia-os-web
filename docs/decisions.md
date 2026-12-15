@@ -1570,7 +1570,7 @@ onboarding's Import profile and Follow creators describe features removed in the
 - (2026-12-15) AI on people's own accounts (Ika: "users can connect their own LLM accounts so they
   use their own credits; Nia just simplifies the workflow/integration"). The workspace connects
   one account in Settings → AI (the owner; everyone in the workspace uses it, one bill per team).
-  First version: paste a Claude Console API key or an OpenAI API key. Claude Pro/Max
+  First version: paste a Claude Console API key, an OpenAI API key or a Google AI Studio (Gemini) API key (Gemini added by Ika the same day). Claude Pro/Max
   subscriptions can't be used by other apps (Anthropic's terms since February 2026); OpenRouter's
   one-click connect and "Sign in with ChatGPT" (needs OpenAI's approval) were considered and left
   for later. With nothing connected, AI features ask to connect first: Nia pays for no AI, during
