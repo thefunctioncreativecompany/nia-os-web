@@ -30,6 +30,9 @@ import { CARD_DRAG_TYPE } from "@/components/nia/drag-reorder";
 import { ArchiveButton, Dropzone, PageIcon, TAGS, useProjectFiles } from "./project-files";
 import { AddInstagramReference } from "./add-instagram-reference";
 import { REFERENCES_CHANGED } from "./references-events";
+import { GalleryShareButton } from "./gallery-share-button";
+import { ZipDownloadButton } from "@/features/gallery/download-button";
+import type { GalleryFile } from "@/features/gallery/types";
 
 // A project's references in folders (Ika, 2026-11-24, PR1: "teams sort references into named
 // folders instead of one endless gallery; smaller tiles; a full-screen view with next/previous and
@@ -57,6 +60,11 @@ import { REFERENCES_CHANGED } from "./references-events";
 // briefs) are here too, behind Explore's dropdown "Type: References ▾" beside the folders; uploads
 // take the type in view. A folder's options (rename, move, remove) open on right-click, a long
 // press, or the menu key. Dragging to reorder shows a line where the tiles will land.
+// The Final assets tab is this same gallery (`mode="final"`, Ika 2026-12-14: "same functionalities
+// as references"): only files tagged Final, in their own folders (scope 'final', `final_folder_id`,
+// 20261216000000_final_asset_folders.sql), as an even 3:4 grid with thin gaps like Instagram's, with
+// the gallery link's share in the heading. No Type menu, Explore titles or Instagram posts there.
+// Inside a folder, Add from All brings in files already uploaded (Ika, 2026-12-14).
 
 type Folder = { id: string; name: string; position: number | null };
 type Table = "project_files" | "project_references";
@@ -120,12 +128,34 @@ function justify(shapes: number[], width: number) {
   return out;
 }
 
-export function ProjectReferences({ projectId, files, canEdit, now }: { projectId: string; files: ProjectFile[]; canEdit: boolean; now: number }) {
+export function ProjectReferences({
+  projectId,
+  files,
+  canEdit,
+  now,
+  mode = "references",
+  title = "",
+  isOwner = false,
+}: {
+  projectId: string;
+  files: ProjectFile[];
+  canEdit: boolean;
+  now: number;
+  /** References (with the project's other files by Type), or the Final assets tab. */
+  mode?: "references" | "final";
+  /** The project's name and whether this person owns it: the Final assets heading's gallery share. */
+  title?: string;
+  isOwner?: boolean;
+}) {
   const router = useRouter();
+  const final = mode === "final";
   const { live: allFiles, remove: archive, retag, retagMany, refresh, restored } = useProjectFiles(files);
   const [kind, setKind] = useState<Shown>("reference");
-  const live = allFiles.filter((f) => f.tag !== "final" && (kind === "all" || f.tag === kind));
-  const withLinks = kind === "reference" || kind === "all";
+  const live = allFiles.filter((f) => (final ? f.tag === "final" : f.tag !== "final" && (kind === "all" || f.tag === kind)));
+  const withLinks = !final && (kind === "reference" || kind === "all");
+  // Where a file's folder is kept, and what the things in view are called.
+  const folderColumn = final ? "final_folder_id" : "folder_id";
+  const noun = (n: number) => (final ? (n === 1 ? "final asset" : "final assets") : n === 1 ? "reference" : "references");
   const [folders, setFolders] = useState<Folder[] | null>(null);
   // Folders need their migration; until it's run the gallery shows without them.
   const [foldersOn, setFoldersOn] = useState(true);
@@ -142,24 +172,25 @@ export function ProjectReferences({ projectId, files, canEdit, now }: { projectI
   const fileIds = files.map((f) => f.id).join(",");
   const loadFilePlaces = useCallback(async () => {
     const db = createClient();
-    const { data, error } = await db.from("project_files").select("id, folder_id, position, note, uploaded_by").eq("project_id", projectId).is("deleted_at", null);
+    const { data, error } = await db.from("project_files").select(`id, ${folderColumn}, position, note, uploaded_by`).eq("project_id", projectId).is("deleted_at", null);
     if (error) return;
     setPlaced((was) => {
       const next = new Map(was);
-      for (const r of data as { id: string; folder_id: string | null; position: number | null; note: string | null; uploaded_by: string | null }[]) next.set(r.id, { folder: r.folder_id, position: r.position, note: r.note, by: r.uploaded_by });
+      for (const r of data as unknown as ({ id: string; position: number | null; note: string | null; uploaded_by: string | null } & Record<string, string | null>)[]) next.set(r.id, { folder: r[folderColumn], position: r.position, note: r.note, by: r.uploaded_by });
       return next;
     });
     // A new upload arrives with the page's next files (fileIds), so its folder is read then.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [projectId, fileIds]);
+  }, [projectId, fileIds, folderColumn]);
 
   /** Loads the linked references and folders; returns the Instagram posts as loaded. */
   const loadLinked = useCallback(async () => {
     const db = createClient();
     const [ex, ig, places, fl, people, me] = await Promise.all([
-      loadReferences(db, projectId),
-      loadInstagramReferences(db, projectId).catch(() => null),
-      db.from("project_references").select("id, folder_id, position, note, added_by").eq("project_id", projectId).is("deleted_at", null),
+      // Final assets are files only: no Explore titles or Instagram posts to load.
+      final ? Promise.resolve({ ready: true as const, data: [] }) : loadReferences(db, projectId),
+      final ? Promise.resolve([]) : loadInstagramReferences(db, projectId).catch(() => null),
+      final ? Promise.resolve({ data: [], error: null }) : db.from("project_references").select("id, folder_id, position, note, added_by").eq("project_id", projectId).is("deleted_at", null),
       // Every column, so it reads before 20261216000000_final_asset_folders.sql adds `scope`; Final
       // assets' folders are left out below.
       db.from("project_reference_folders").select("*").eq("project_id", projectId).is("deleted_at", null),
@@ -169,7 +200,7 @@ export function ProjectReferences({ projectId, files, canEdit, now }: { projectI
     setNames(new Map(((people.data ?? []) as { user_id: string | null; name: string | null }[]).flatMap((p) => (p.user_id && p.name ? [[p.user_id, p.user_id === me?.id ? "you" : p.name] as const] : []))));
     if (ex.ready) setExplore(ex.data.map((r) => ({ id: r.id, slug: r.slug, at: r.createdAt })));
     else setProblem(ex.error);
-    if (ig) setPosts(ig);
+    if (ig) setPosts(ig as InstagramReference[]);
     else {
       setPosts([]);
       setPostsOff(true);
@@ -187,12 +218,12 @@ export function ProjectReferences({ projectId, files, canEdit, now }: { projectI
     } else
       setFolders(
         (fl.data as (Folder & { scope?: string })[])
-          .filter((f) => (f.scope ?? "references") === "references")
+          .filter((f) => (f.scope ?? "references") === (final ? "final" : "references"))
           .map(({ id, name, position }) => ({ id, name, position }))
           .toSorted((a, b) => (a.position ?? last) - (b.position ?? last) || a.name.localeCompare(b.name)),
       );
-    return ig ?? [];
-  }, [projectId]);
+    return (ig ?? []) as InstagramReference[];
+  }, [projectId, final]);
 
   useEffect(() => {
     // eslint-disable-next-line react-hooks/set-state-in-effect -- state changes only after the database answers
@@ -268,15 +299,15 @@ export function ProjectReferences({ projectId, files, canEdit, now }: { projectI
       return next;
     });
     const byTable = (t: Table) => list.filter((i) => i.table === t).map((i) => i.id);
-    const results = await Promise.all((["project_files", "project_references"] as const).filter((t) => byTable(t).length).map((t) => db().from(t).update({ folder_id: folder }).in("id", byTable(t))));
+    const results = await Promise.all((["project_files", "project_references"] as const).filter((t) => byTable(t).length).map((t) => db().from(t).update({ [t === "project_files" ? folderColumn : "folder_id"]: folder }).in("id", byTable(t))));
     const failed = results.find((r) => r.error);
     if (failed) {
       setPlaced(before);
-      return void toast.error(`Couldn't move ${list.length === 1 ? list[0].name : "those references"}. Try again.`);
+      return void toast.error(`Couldn't move ${list.length === 1 ? list[0].name : `those ${noun(2)}`}. Try again.`);
     }
     const where = folder ? (folders?.find((f) => f.id === folder)?.name ?? "the folder") : "Unsorted";
-    toast.success(`${list.length === 1 ? list[0].name : `${list.length} references`} moved to ${where}`, {
-      action: { label: "Undo", onClick: () => void Promise.all(list.map((i) => update(i, { folder_id: before.get(i.id)?.folder ?? null }))).then(() => setPlaced(before)) },
+    toast.success(`${list.length === 1 ? list[0].name : `${list.length} ${noun(2)}`} moved to ${where}`, {
+      action: { label: "Undo", onClick: () => void Promise.all(list.map((i) => update(i, { [i.table === "project_files" ? folderColumn : "folder_id"]: before.get(i.id)?.folder ?? null }))).then(() => setPlaced(before)) },
     });
   };
 
@@ -320,6 +351,8 @@ export function ProjectReferences({ projectId, files, canEdit, now }: { projectI
   // `withSelection`: a new folder that takes what's selected (Finder's New Folder with Selection).
   const [naming, setNaming] = useState<{ folder: Folder | null; withSelection?: boolean } | null>(null);
   const [confirmRemove, setConfirmRemove] = useState<Folder | null>(null);
+  // Add from All: picking files already uploaded to go into the folder in view.
+  const [adding, setAdding] = useState(false);
   const saveFolder = async (name: string) => {
     const clean = name.trim().slice(0, 60);
     if (!clean || !folders) return false;
@@ -338,7 +371,7 @@ export function ProjectReferences({ projectId, files, canEdit, now }: { projectI
       setFolders((was) => was?.map((f) => (f.id === id ? { ...f, name: clean } : f)) ?? was);
       return true;
     }
-    const { data, error } = await db().from("project_reference_folders").insert({ project_id: projectId, name: clean, position: folders.length }).select("id, name, position").single();
+    const { data, error } = await db().from("project_reference_folders").insert({ project_id: projectId, name: clean, position: folders.length, ...(final ? { scope: "final" } : {}) }).select("id, name, position").single();
     if (error) {
       toast.error(error.code === "23505" ? `There's already a folder called ${clean}.` : "Couldn't make the folder. Try again.");
       return false;
@@ -372,7 +405,7 @@ export function ProjectReferences({ projectId, files, canEdit, now }: { projectI
     setPlaced((was) => new Map([...was].map(([id, p]) => [id, p.folder === folder.id ? { ...p, folder: null } : p])));
     setFolders((was) => was?.filter((f) => f.id !== folder.id) ?? was);
     setView("all");
-    toast.success(`Removed ${folder.name}. Its references are in Unsorted.`);
+    toast.success(`Removed ${folder.name}. Its ${noun(2)} are in Unsorted.`);
   };
 
   // ---- Selecting (Finder, File Explorer, Bridge) ----
@@ -508,7 +541,7 @@ export function ProjectReferences({ projectId, files, canEdit, now }: { projectI
     const failed = results.filter((r) => ("error" in r && r.error) || ("ready" in r && !r.ready)).length;
     clearPicked();
     if (failed) toast.error(`Couldn't remove ${failed} of them. Try again.`);
-    else toast.success(`Removed ${list.length} ${list.length === 1 ? "reference" : "references"}${filesOut.length ? "; pictures are in the archive" : ""}.`);
+    else toast.success(`Removed ${list.length} ${noun(list.length)}${filesOut.length ? "; files are in the archive" : ""}.`);
     if (filesOut.length) refresh();
     if (linksOut.length) {
       await loadLinked();
@@ -597,24 +630,42 @@ export function ProjectReferences({ projectId, files, canEdit, now }: { projectI
     if (at >= 0) setViewing(at);
   }, [loading, shown]);
 
+  // Final assets' Download: what's picked, or everything in view, as the gallery link's zip takes them
+  // (in folders, as on the link).
+  const zipFiles = (list: Item[]): GalleryFile[] =>
+    list.flatMap((i) => {
+      const f = i.file;
+      if (!f?.url) return [];
+      const folder = folders?.find((d) => d.id === folderOf(i.id)) ?? null;
+      return [{ id: f.id, name: f.name, mime: f.mime, size: f.size, kind: f.kind, url: f.url, thumbUrl: f.thumbUrl, folder }];
+    });
+
   const count = (v: View) => inView(v).length;
   const unsorted = count("unsorted");
   const hasFolders = foldersOn && (folders?.length ?? 0) > 0;
 
   return (
-    <section id="references" aria-labelledby="project-references" className="flex scroll-mt-24 flex-col gap-4">
+    <section id={final ? "final-assets" : "references"} aria-labelledby="project-references" className="flex scroll-mt-24 flex-col gap-4">
       <div className="flex items-center justify-between gap-3">
         <h2 id="project-references" className="text-subtitle font-semibold text-foreground">
-          References {items.length > 0 && <span className="text-micro font-normal text-muted-foreground">{items.length}</span>}
+          {final ? "Final assets" : <>References {items.length > 0 && <span className="text-micro font-normal text-muted-foreground">{items.length}</span>}</>}
         </h2>
-        {canEdit && (
+        {(canEdit || final) && (
           <div className="flex items-center gap-2">
-            {shown.length > 1 && (
+            {canEdit && currentFolder && (
+              <Button variant="ghost" size="compact" onClick={() => setAdding(true)}>
+                Add from All
+              </Button>
+            )}
+            {canEdit && shown.length > 1 && (
               // Touch screens: pointers select by clicking (see above).
               <Button variant="ghost" size="compact" className="pointer-fine:hidden" onClick={() => (choosing ? clearPicked() : setSelecting(true))}>
                 {choosing ? "Done" : "Select"}
               </Button>
             )}
+            {final && shown.length > 0 && <ZipDownloadButton variant="secondary" size="compact" title={currentFolder ? `${title} - ${currentFolder.name}` : title} files={zipFiles(picked.size ? pickedItems : shown)} selected={picked.size} onDone={clearPicked} />}
+            {/* One share for the lot: the gallery link (owners only). */}
+            {final && isOwner && <GalleryShareButton projectId={projectId} title={title} />}
           </div>
         )}
       </div>
@@ -683,13 +734,13 @@ export function ProjectReferences({ projectId, files, canEdit, now }: { projectI
             <FolderPlus aria-hidden className="size-4" /> New folder
           </button>
         )}
-        <ChipMenu label="Type:" value={kind} defaultValue="reference" onChange={setKind} options={TYPES} />
+        {!final && <ChipMenu label="Type:" value={kind} defaultValue="reference" onChange={setKind} options={TYPES} />}
       </ChipRow>
 
       {canEdit && (
         <div className="flex flex-col gap-3 rounded-2xl border border-border p-4">
-          <Dropzone projectId={projectId} tag={kind === "all" ? "auto" : kind} folderId={inFolder} onUploaded={refresh} hint={currentFolder ? `Pictures go into ${currentFolder.name}` : undefined} />
-          {postsOff ? <NotYet>Adding Instagram links isn&rsquo;t switched on yet.</NotYet> : <AddInstagramReference projectId={projectId} held={new Set((posts ?? []).map((p) => p.link.code))} onAdded={() => void postAdded()} />}
+          <Dropzone projectId={projectId} tag={final ? "final" : kind === "all" ? "auto" : kind} folderId={inFolder} onUploaded={refresh} hint={currentFolder ? `${final ? "Files" : "Pictures"} go into ${currentFolder.name}` : undefined} />
+          {final ? null : postsOff ? <NotYet>Adding Instagram links isn&rsquo;t switched on yet.</NotYet> : <AddInstagramReference projectId={projectId} held={new Set((posts ?? []).map((p) => p.link.code))} onAdded={() => void postAdded()} />}
         </div>
       )}
 
@@ -706,7 +757,7 @@ export function ProjectReferences({ projectId, files, canEdit, now }: { projectI
         </ul>
       ) : shown.length === 0 ? (
         <p className="text-sm text-muted-foreground">
-          {items.length === 0 ? (kind !== "reference" ? `No ${TYPES.find((t) => t.value === kind)!.label.toLowerCase()} yet.` : canEdit ? "No references yet. Add pictures or Instagram links, or titles from Inspiration below." : "No references yet.") : currentFolder ? `Nothing in ${currentFolder.name} yet.` : "Nothing here."}
+          {items.length === 0 && final ? (canEdit ? "No final assets yet. Upload them above, or tag files as Final." : "No final assets yet.") : items.length === 0 ? (kind !== "reference" ? `No ${TYPES.find((t) => t.value === kind)!.label.toLowerCase()} yet.` : canEdit ? "No references yet. Add pictures or Instagram links, or titles from Inspiration below." : "No references yet.") : currentFolder ? `Nothing in ${currentFolder.name} yet.` : "Nothing here."}
         </p>
       ) : (
         <div
@@ -718,16 +769,17 @@ export function ProjectReferences({ projectId, files, canEdit, now }: { projectI
           onPointerCancel={onGridPointerUp}
           onKeyDown={onGridKey}
         >
-          <ul aria-label="References" className="flex flex-wrap items-start gap-3">
+          {/* References at their own shape; final assets as an even 3:4 grid with thin gaps (Ika, 2026-12-14). */}
+          <ul aria-label={final ? "Final assets" : "References"} className={final ? "grid grid-cols-2 gap-1 sm:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6" : "flex flex-wrap items-start gap-3"}>
             {shown.map((item, i) => {
               const on = picked.has(item.id);
               const size = sizes[i] ?? { w: 160, h: 180 };
               return (
                 <li
-                  style={{ width: size.w }}
+                  style={final ? undefined : { width: size.w }}
                   key={item.id}
                   data-tile={item.id}
-                  className={cn("group relative flex shrink-0 flex-col gap-1.5 rounded-lg", dragging && (dragging === item.id || (picked.has(dragging) && on)) && "opacity-40")}
+                  className={cn("group relative flex shrink-0 flex-col gap-1.5", final ? "rounded-sm" : "rounded-lg", dragging && (dragging === item.id || (picked.has(dragging) && on)) && "opacity-40")}
                   draggable={canEdit && !selecting}
                   onDragStart={(e) => {
                     // A selected tile carries the whole selection.
@@ -757,15 +809,15 @@ export function ProjectReferences({ projectId, files, canEdit, now }: { projectI
                 >
                   {slot?.id === item.id && dragging && (
                     // The line where the dragged tiles will land, in the gap beside this one.
-                    <span aria-hidden className="pointer-events-none absolute top-0 z-10 w-0.5 rounded-full bg-nia-blue" style={{ height: size.h, [slot.after ? "right" : "left"]: -(GAP / 2) - 1 }} />
+                    <span aria-hidden className="pointer-events-none absolute top-0 z-10 w-0.5 rounded-full bg-nia-blue" style={{ height: final ? "100%" : size.h, [slot.after ? "right" : "left"]: -((final ? 4 : GAP) / 2) - 1 }} />
                   )}
                   <button
                     type="button"
                     data-open
                     aria-label={choosing ? `${on ? "Deselect" : "Select"} ${item.name}` : `Open ${item.name}`}
                     onClick={(e) => onTile(e, item, i)}
-                    className={cn("relative block w-full overflow-hidden rounded-lg bg-muted outline-none focus-visible:ring-3 focus-visible:ring-ring/50", on && "ring-3 ring-nia-blue")}
-                    style={{ height: size.h }}
+                    className={cn("relative block w-full overflow-hidden bg-muted outline-none focus-visible:ring-3 focus-visible:ring-ring/50", final ? "aspect-[3/4] rounded-sm" : "rounded-lg", on && "ring-3 ring-nia-blue ring-inset")}
+                    style={final ? undefined : { height: size.h }}
                   >
                     {item.thumb ? (
                       // eslint-disable-next-line @next/next/no-img-element
@@ -810,7 +862,7 @@ export function ProjectReferences({ projectId, files, canEdit, now }: { projectI
       )}
 
       {choosing && (
-        <div role="toolbar" aria-label="Selected references" className="fixed inset-x-0 bottom-28 z-40 mx-auto flex w-fit max-w-[calc(100%-2rem)] flex-wrap items-center gap-2 rounded-full border border-border bg-card p-2 pl-4 shadow-elevation-2 lg:bottom-6">
+        <div role="toolbar" aria-label={`Selected ${noun(2)}`} className="fixed inset-x-0 bottom-28 z-40 mx-auto flex w-fit max-w-[calc(100%-2rem)] flex-wrap items-center gap-2 rounded-full border border-border bg-card p-2 pl-4 shadow-elevation-2 lg:bottom-6">
           <span aria-live="polite" className="text-small font-semibold text-foreground tabular-nums">
             {picked.size} selected
           </span>
@@ -863,9 +915,9 @@ export function ProjectReferences({ projectId, files, canEdit, now }: { projectI
       <AlertDialog open={confirmBulk} onOpenChange={setConfirmBulk}>
         <AlertDialogContent className="max-w-110 gap-4">
           <AlertDialogTitle className="text-left text-lg">
-            Remove {picked.size} {picked.size === 1 ? "reference" : "references"}?
+            Remove {picked.size} {noun(picked.size)}?
           </AlertDialogTitle>
-          <AlertDialogDescription className="text-sm leading-normal text-muted-foreground">Uploaded pictures go to the project&apos;s archive, where they can be restored. Explore titles and Instagram posts come off this project.</AlertDialogDescription>
+          <AlertDialogDescription className="text-sm leading-normal text-muted-foreground">{final ? "They go to the project's archive, where they can be restored." : "Uploaded pictures go to the project's archive, where they can be restored. Explore titles and Instagram posts come off this project."}</AlertDialogDescription>
           <AlertDialogFooter>
             <AlertDialogCancel>Cancel</AlertDialogCancel>
             <AlertDialogAction
@@ -883,12 +935,27 @@ export function ProjectReferences({ projectId, files, canEdit, now }: { projectI
 
       {canEdit && <ArchiveButton projectId={projectId} onChanged={refresh} onRestored={restored} />}
 
+      {currentFolder && (
+        <AddFromAll
+          open={adding}
+          folder={currentFolder}
+          items={ordered.filter((i) => folderOf(i.id) !== currentFolder.id)}
+          folderName={(i) => folders?.find((f) => f.id === folderOf(i.id))?.name ?? null}
+          noun={noun}
+          onClose={() => setAdding(false)}
+          onAdd={(list) => {
+            setAdding(false);
+            void moveTo(list, currentFolder.id);
+          }}
+        />
+      )}
+
       <FolderNameDialog open={naming !== null} folder={naming?.folder ?? null} onClose={() => setNaming(null)} onSave={saveFolder} />
 
       <AlertDialog open={confirmRemove !== null} onOpenChange={(o) => !o && setConfirmRemove(null)}>
         <AlertDialogContent className="max-w-110 gap-4">
           <AlertDialogTitle className="text-left text-lg">Remove {confirmRemove?.name}?</AlertDialogTitle>
-          <AlertDialogDescription className="text-sm leading-normal text-muted-foreground">Nothing in it is deleted: its references go back to Unsorted.</AlertDialogDescription>
+          <AlertDialogDescription className="text-sm leading-normal text-muted-foreground">Nothing in it is deleted: its {noun(2)} go back to Unsorted.</AlertDialogDescription>
           <AlertDialogFooter>
             <AlertDialogCancel>Cancel</AlertDialogCancel>
             <AlertDialogAction
@@ -1175,6 +1242,82 @@ function ReferenceDetails({
         </div>
       )}
     </aside>
+  );
+}
+
+/** Add from All: pick things already in the gallery to go into a folder (each sits in one folder, so
+ * one in another folder moves). */
+function AddFromAll({ open, folder, items, folderName, noun, onClose, onAdd }: { open: boolean; folder: Folder; items: Item[]; folderName: (item: Item) => string | null; noun: (n: number) => string; onClose: () => void; onAdd: (list: Item[]) => void }) {
+  const [picked, setPicked] = useState<Set<string>>(new Set());
+  const toggle = (id: string) =>
+    setPicked((was) => {
+      const next = new Set(was);
+      if (next.has(id)) next.delete(id);
+      else next.add(id);
+      return next;
+    });
+  const list = items.filter((i) => picked.has(i.id));
+  return (
+    <Dialog
+      open={open}
+      onOpenChange={(o) => {
+        if (!o) {
+          setPicked(new Set());
+          onClose();
+        }
+      }}
+    >
+      <DialogContent className="flex max-h-[min(88svh,48rem)] max-w-[min(94vw,52rem)] flex-col gap-4 sm:max-w-[min(94vw,52rem)]">
+        <DialogTitle className="text-lg font-semibold">Add to {folder.name}</DialogTitle>
+        <DialogDescription className="sr-only">Pick from everything in All. Something already in another folder moves here.</DialogDescription>
+        {items.length === 0 ? (
+          <p className="py-6 text-sm text-muted-foreground">Everything is already in {folder.name}.</p>
+        ) : (
+          <ul aria-label={`Pick ${noun(2)}`} className="grid min-h-0 grid-cols-3 gap-1 overflow-y-auto sm:grid-cols-5">
+            {items.map((item) => {
+              const on = picked.has(item.id);
+              const elsewhere = folderName(item);
+              return (
+                <li key={item.id}>
+                  <button
+                    type="button"
+                    aria-pressed={on}
+                    aria-label={`${item.name}${elsewhere ? `, in ${elsewhere}` : ""}`}
+                    onClick={() => toggle(item.id)}
+                    className={cn("relative block aspect-[3/4] w-full overflow-hidden rounded-sm bg-muted outline-none focus-visible:ring-3 focus-visible:ring-ring/50", on && "ring-3 ring-nia-blue ring-inset")}
+                  >
+                    {item.thumb ? (
+                      // eslint-disable-next-line @next/next/no-img-element
+                      <img src={item.thumb} alt="" loading="lazy" draggable={false} className="size-full object-cover" />
+                    ) : item.file ? (
+                      <span className="flex size-full items-center justify-center">
+                        <PageIcon name={item.file.name} kind={item.file.kind} size={36} />
+                      </span>
+                    ) : null}
+                    {elsewhere && <span className="absolute bottom-1.5 left-1.5 max-w-[calc(100%-0.75rem)] truncate rounded-full bg-card/90 px-2 py-0.5 text-meta font-semibold text-foreground">{elsewhere}</span>}
+                    <span className={cn("absolute top-1.5 right-1.5 flex size-6 items-center justify-center rounded-full border-2", on ? "border-nia-blue bg-nia-blue text-nia-blue-foreground" : "border-white bg-black/25")}>{on && <Check aria-hidden className="size-3.5" />}</span>
+                  </button>
+                </li>
+              );
+            })}
+          </ul>
+        )}
+        <div className="flex items-center justify-end gap-2">
+          <Button variant="ghost" onClick={onClose}>
+            Cancel
+          </Button>
+          <Button
+            disabled={!list.length}
+            onClick={() => {
+              setPicked(new Set());
+              onAdd(list);
+            }}
+          >
+            {list.length ? `Add ${list.length}` : "Add"}
+          </Button>
+        </div>
+      </DialogContent>
+    </Dialog>
   );
 }
 

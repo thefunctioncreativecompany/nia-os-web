@@ -22,7 +22,6 @@ import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/compone
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { ViewAll } from "@/components/nia/view-all";
 import { GalleryShareButton } from "./gallery-share-button";
-import { useFinalFolders } from "./final-asset-folders";
 import { AttachmentRow, type AttachmentStatus } from "@/components/nia/attachment-row";
 import { motionTokens } from "@/components/arc/motion-tokens";
 import { DeleteButton } from "@/components/arc/delete-button/delete-button";
@@ -200,7 +199,8 @@ export async function uploadProjectFile(projectId: string, file: File, token: st
       tag: tag === "auto" ? AUTO_TAG[kind] : tag,
       thumb_path: thumb,
       // Into a reference folder (PR1); left out otherwise, so uploads work before its migration.
-      ...(folderId ? { folder_id: folderId } : {}),
+      // A final asset goes into a Final assets folder (20261216000000_final_asset_folders.sql).
+      ...(folderId ? { [tag === "final" ? "final_folder_id" : "folder_id"]: folderId } : {}),
     })
     .select("id")
     .single();
@@ -498,7 +498,7 @@ export function useProjectFiles(files: ProjectFile[]) {
 type Picking = { picked: Set<string>; pick: (file: ProjectFile, range: boolean) => void };
 
 /** Files by kind: stills as a mood board (with a viewer), documents as covers, audio, video. */
-function FileGroups({ files, canEdit, now, remove, retag, picking, tileExtra }: { files: ProjectFile[]; canEdit: boolean; now: number; remove: (file: ProjectFile) => void; retag: (file: ProjectFile, tag: FileTag) => void; picking?: Picking | null; /** More on a still's tile (its folder). */ tileExtra?: (file: ProjectFile) => React.ReactNode }) {
+function FileGroups({ files, canEdit, now, remove, retag, picking, viewAllHref }: { files: ProjectFile[]; canEdit: boolean; now: number; remove: (file: ProjectFile) => void; retag: (file: ProjectFile, tag: FileTag) => void; picking?: Picking | null; /** Where View all goes once there are more stills than the preview shows. */ viewAllHref?: string }) {
   const [viewing, setViewing] = useState<number | null>(null);
   // While selecting, a layer over each file picks it instead of opening it.
   const pickLayer = (file: ProjectFile) => {
@@ -521,8 +521,7 @@ function FileGroups({ files, canEdit, now, remove, retag, picking, tileExtra }: 
   const of = (kind: FileKind) => files.filter((f) => f.kind === kind);
   const stills = of("image");
   // Stills read like an Instagram grid (Ika, 2026-12-14): 4 x 3, the rest behind View all.
-  const [allStills, setAllStills] = useState(false);
-  const shownStills = allStills ? stills : stills.slice(0, FEED_MAX);
+  const shownStills = viewAllHref ? stills.slice(0, FEED_MAX) : stills;
 
   const actions = (file: ProjectFile) => (
     <span className="flex shrink-0 items-center gap-1">
@@ -608,14 +607,13 @@ function FileGroups({ files, canEdit, now, remove, retag, picking, tileExtra }: 
                   <TagMenu file={file} canEdit={canEdit} onChange={(t) => retag(file, t)} />
                 </span>
                 <span className="pointer-events-auto flex items-center gap-1 rounded-lg bg-card/90 shadow-sm">
-                  {tileExtra?.(file)}
                   {actions(file)}
                 </span>
               </span>
             </li>
           ))}
         </ul>,
-        !allStills && stills.length > FEED_MAX && <ViewAll onClick={() => setAllStills(true)} />,
+        viewAllHref && stills.length > FEED_MAX && <ViewAll href={viewAllHref} />,
       )}
       {group(
         "Documents",
@@ -717,7 +715,6 @@ function FileGroups({ files, canEdit, now, remove, retag, picking, tileExtra }: 
 export function ProjectFinalAssets({ projectId, title, files, canEdit, isOwner, now }: { projectId: string; title: string; files: ProjectFile[]; canEdit: boolean; isOwner: boolean; now: number }) {
   const { live, remove, retag } = useProjectFiles(files);
   const finals = live.filter(isFinal);
-  const folders = useFinalFolders(projectId, finals, canEdit);
   if (finals.length === 0) return null;
   return (
     <section aria-labelledby="final-assets" className="flex flex-col gap-4">
@@ -728,12 +725,8 @@ export function ProjectFinalAssets({ projectId, title, files, canEdit, isOwner, 
         </h2>
         {isOwner && <GalleryShareButton projectId={projectId} title={title} />}
       </div>
-      {folders.chips}
-      {folders.shown.length > 0 ? (
-        <FileGroups files={folders.shown} canEdit={canEdit} now={now} remove={remove} retag={retag} tileExtra={folders.moveMenu} />
-      ) : (
-        <p className="py-6 text-small text-muted-foreground">Nothing in this folder yet. Move final assets in from All.</p>
-      )}
+      {/* A preview: the Final assets tab has the rest, with folders (Ika, 2026-12-14). */}
+      <FileGroups files={finals} canEdit={canEdit} now={now} remove={remove} retag={retag} viewAllHref={`/projects/${projectId}?tab=finals`} />
     </section>
   );
 }
