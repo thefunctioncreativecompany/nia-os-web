@@ -42,12 +42,15 @@ export function ProjectMeetings({
   projectId,
   meetings: initial,
   aiReady,
+  aiOwner = false,
   googleReady,
 }: {
   projectId: string;
   meetings: MeetingRow[];
-  /** Suggested changes are switched on (ANTHROPIC_API_KEY). */
+  /** The project's workspace has an AI account connected (Settings > Integrations). */
   aiReady: boolean;
+  /** This person owns that workspace, so they can connect one. */
+  aiOwner?: boolean;
   /** Google Calendar is set up (GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET, GOOGLE_TOKEN_KEY). */
   googleReady: boolean;
 }) {
@@ -173,6 +176,7 @@ export function ProjectMeetings({
           meeting={open}
           autoPropose={open.id === justAdded}
           aiReady={aiReady}
+          aiOwner={aiOwner}
           list={meetings}
           onNavigate={(m) => show(m.id)}
           onClose={() => show(null)}

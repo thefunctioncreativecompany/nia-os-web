@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { Check, Sparkles } from "lucide-react";
 import { toast } from "sonner";
@@ -9,7 +10,6 @@ import { formatDay } from "@/lib/dates";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { LoadingDots } from "@/components/nia/loading-dots";
-import { NotYet } from "@/components/nia/not-yet";
 import { applyProposals, dismissProposals } from "@/features/meetings/apply";
 import { proposeChanges } from "@/features/meetings/propose";
 import { DATE_FIELDS, PROJECT_FIELDS, type Proposal } from "@/features/meetings/proposals";
@@ -57,6 +57,7 @@ export function MeetingChanges({
   proposals,
   auto,
   ready,
+  owner = false,
   onChange,
 }: {
   projectId: string;
@@ -64,8 +65,10 @@ export function MeetingChanges({
   proposals: Proposal[] | null;
   /** Read the notes straight away (a meeting just added). */
   auto?: boolean;
-  /** Claude is switched on (ANTHROPIC_API_KEY); until then the tab says it's coming. */
+  /** The workspace has an AI account (Settings > Integrations); until then the tab asks for one. */
   ready: boolean;
+  /** This person owns the workspace, so they can connect one. */
+  owner?: boolean;
   onChange: (proposals: Proposal[]) => void;
 }) {
   const router = useRouter();
@@ -106,10 +109,15 @@ export function MeetingChanges({
     return (
       <div className="flex flex-col items-start gap-3 py-2">
         <p className="text-sm text-muted-foreground">Nia will read the notes and suggest milestones, actions, people and dates to add to the project. Nothing changes until you apply it.</p>
-        <Button disabled>
-          <Sparkles aria-hidden /> Suggest changes
-        </Button>
-        <NotYet>Opens with Nia&apos;s AI, later in the beta</NotYet>
+        {owner ? (
+          <Button variant="outline" asChild>
+            <Link href="/settings/integrations">
+              <Sparkles aria-hidden /> Connect an AI account
+            </Link>
+          </Button>
+        ) : (
+          <p className="text-small text-muted-foreground">Suggestions need an AI account. Ask the workspace owner to connect one in Settings.</p>
+        )}
       </div>
     );
 

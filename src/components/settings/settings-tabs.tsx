@@ -18,13 +18,13 @@ const tabs = [
     built: true,
   },
   {
-    label: "Notifications",
-    segment: "notifications",
-    built: false,
+    label: "Integrations",
+    segment: "integrations",
+    built: true,
   },
   {
-    label: "Connected apps",
-    segment: "connected-apps",
+    label: "Notifications",
+    segment: "notifications",
     built: false,
   },
   {

@@ -1,20 +1,18 @@
 "use server";
 
-import Anthropic from "@anthropic-ai/sdk";
-
+import { generateJson, workspaceAi } from "@/lib/ai";
 import { rowId } from "@/lib/schemas";
 import { getSession } from "@/lib/supabase/session";
 import { clock, type TranscriptLine } from "@/features/meetings/parse";
 import { ANSWER_JSON_SCHEMA, answerSchema, toProposals } from "@/features/meetings/answer";
 import { PROJECT_FIELDS, type Proposal, type ProjectField } from "@/features/meetings/proposals";
 
-// Suggested changes from a meeting's notes (docs/MEETINGS_SPEC.md, step 2). Claude reads the notes
-// with what the project already holds and answers in a fixed shape (structured output); every
+// Suggested changes from a meeting's notes (docs/MEETINGS_SPEC.md, step 2). The workspace's own AI
+// account (Settings > Integrations, lib/ai.ts) reads the notes with what the project already holds and answers in a fixed shape (structured output); every
 // suggestion is checked, saved on the meeting as an "AI draft" and changes nothing until an editor
 // applies it in the panel. The meeting is read as the signed-in person, so only the project's
-// editors get here (the database rules). `ANTHROPIC_API_KEY` lives in .env.local and Vercel only.
+// editors get here (the database rules). Without a connected account nothing is sent.
 
-const MODEL = "claude-opus-5-5";
 // Notes longer than this aren't sent in one go (about 100k words); the person is told, nothing cut.
 const MAX_CHARS = 600_000;
 
@@ -37,7 +35,6 @@ export type ProposeResult = { ok: true; proposals: Proposal[] } | { ok: false; m
 export async function proposeChanges(meetingId: string): Promise<ProposeResult> {
   const id = rowId.safeParse(meetingId);
   if (!id.success) return { ok: false, message: "That meeting couldn't be found." };
-  if (!process.env.ANTHROPIC_API_KEY) return { ok: false, message: "Suggestions aren't switched on yet." };
   const { supabase, user } = await getSession();
   if (!user) return { ok: false, message: "Sign in again to get suggestions." };
 
@@ -45,7 +42,7 @@ export async function proposeChanges(meetingId: string): Promise<ProposeResult> 
   if (!meeting) return { ok: false, message: "That meeting couldn't be found." };
 
   const [project, milestones, crew] = await Promise.all([
-    supabase.from("projects").select("title, production_type, stage, client, agency, logline, shoot_start, shoot_end, due_date").eq("id", meeting.project_id).single(),
+    supabase.from("projects").select("workspace_id, title, production_type, stage, client, agency, logline, shoot_start, shoot_end, due_date").eq("id", meeting.project_id).single(),
     supabase.from("project_milestones").select("kind, title, due_on, done_at").eq("project_id", meeting.project_id).is("deleted_at", null).limit(200),
     supabase.from("cast_crew").select("role, person:people(name)").eq("project_id", meeting.project_id).is("deleted_at", null).limit(300),
   ]);
@@ -66,37 +63,16 @@ export async function proposeChanges(meetingId: string): Promise<ProposeResult> 
     `Cast and crew already on the project:\n${(crew.data ?? []).map((c) => `- ${(c.person as unknown as { name: string } | null)?.name ?? "?"}, ${c.role}`).join("\n") || "none"}`,
   ].join("\n");
 
-  let answer: unknown;
-  try {
-    const client = new Anthropic();
-    const response = await client.beta.messages.create({
-      model: MODEL,
-      max_tokens: 16000,
-      // A declined request is retried on a fallback model chosen by the API.
-      betas: ["server-side-fallback-2026-07-01"],
-      fallbacks: "default",
-      output_config: { effort: "medium", format: { type: "json_schema", schema: ANSWER_JSON_SCHEMA as unknown as Record<string, unknown> } },
-      system: SYSTEM,
-      messages: [
-        {
-          role: "user",
-          content: `${context}\n\nMeeting: ${meeting.title}${meeting.held_on ? `, held on ${meeting.held_on}` : ""}\n\n<notes>\n${notes}\n</notes>`,
-        },
-      ],
-    });
-    if (response.stop_reason === "refusal") return { ok: false, message: "Nia couldn't read these notes. Add the changes yourself." };
-    if (response.stop_reason === "max_tokens") return { ok: false, message: "These notes had too much to suggest in one go. Try again with a shorter summary." };
-    const text = response.content.flatMap((b) => (b.type === "text" ? [b.text] : [])).join("");
-    answer = JSON.parse(text);
-  } catch (e) {
-    if (e instanceof Anthropic.RateLimitError) return { ok: false, message: "Nia is busy. Try again in a minute." };
-    if (e instanceof Anthropic.AuthenticationError) return { ok: false, message: "Suggestions aren't switched on yet." };
-    if (e instanceof Anthropic.APIError) return { ok: false, message: "Nia couldn't read the notes just now. Try again." };
-    if (e instanceof SyntaxError) return { ok: false, message: "Nia's answer came back incomplete. Try again." };
-    throw e;
-  }
+  const ai = await workspaceAi(p.workspace_id);
+  if (!ai) return { ok: false, message: "Connect an AI account in Settings > Integrations first." };
+  const answer = await generateJson(ai, {
+    system: SYSTEM,
+    schema: ANSWER_JSON_SCHEMA as unknown as Record<string, unknown>,
+    prompt: `${context}\n\nMeeting: ${meeting.title}${meeting.held_on ? `, held on ${meeting.held_on}` : ""}\n\n<notes>\n${notes}\n</notes>`,
+  });
+  if (!answer.ok) return answer;
 
-  const parsed = answerSchema.safeParse(answer);
+  const parsed = answerSchema.safeParse(answer.value);
   if (!parsed.success) return { ok: false, message: "Nia's answer came back incomplete. Try again." };
   const proposals = toProposals(parsed.data, current);
   const { error } = await supabase.from("meetings").update({ proposals, proposals_at: new Date().toISOString() }).eq("id", meeting.id);

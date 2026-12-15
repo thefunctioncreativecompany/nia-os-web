@@ -57,7 +57,7 @@ stack and the counts.
 | Explore catalogue | 🔄 90 of Best of 2026's top 100 live | The last 10, then the weekly rerank; studio-catalogue titles 2–3 at a time, each with a press kit; AI tagging from a fixed list (EX5) |
 | PostHog activation | 🔄 Installed, session replay on | First recordings on the live site; Replay Vision scanners start then |
 | Search by look | Planned | Search Explore by mood or a dropped still, "You may also like" by look, a brief proposes a workflow and references (`docs/CROSS_MODAL_SEARCH_SPEC.md`) |
-| Meetings (steps 2 and 4 of 4) | 🔄 Steps 1 and 3 live (see Live now); step 2 (Claude's suggested changes on Apply) built, off until an `ANTHROPIC_API_KEY` is added | Add the key for step 2; then Gemini notes arriving by themselves (4). `docs/MEETINGS_SPEC.md` |
+| Meetings (steps 2 and 4 of 4) | 🔄 Steps 1 and 3 live (see Live now); step 2 (suggested changes on Apply) runs on the workspace's own AI account (Settings → Integrations) | Then then Gemini notes arriving by themselves (4). `docs/MEETINGS_SPEC.md` |
 | Desktop app | 🔄 Steps 1, offline documents and notifications live 2026-11-24/25; notifications with Nia closed live 2026-11-27 | Safari check (D2, Ika); a downloadable Tauri app only with a reason (D3); phones after desktop (D4) |
 | Notifications (D8) | 🔄 Part 1 live 2026-11-28: new documents, added to a cast or crew, shoot dates, deliverables and budget changes | Part 2 @mentions in comments live 2026-11-28; part 3 in meeting notes and documents live 2026-11-28; part 4 mentions of people outside the project (email via Resend); Inbox messages with the Inbox |
 | Gear (4.8) | ✅ Basic list live | A project's Gear tab: catalogue by department, search, add your own, quantity, remove. Later: status, rental log, gear page, pictures, no double-booking (`docs/GEAR_SPEC.md`) |
@@ -158,7 +158,7 @@ From beta testers, November 2026 (full list and permissions: [FEEDBACK.md](FEEDB
 | Voice | ElevenLabs SDK (`@elevenlabs/elevenlabs-js`), server only (`src/lib/elevenlabs.ts`); nothing in the app uses it yet |
 | Testing | Vitest; GitHub Actions runs types, lint and tests on every pull request (`.github/workflows/checks.yml`); Playwright MCP (headless Chrome checks); ESLint with Nia's design rules (`lint/nia-design-rules.mjs`) |
 | Security | Zod 4 checks every server action's input (`src/lib/schemas.ts`); pictures downloaded on the server (Explore's trailer stills, Instagram covers) are capped at 50 MB and 100 megapixels, refuse redirects and come only from allowed places (`src/lib/fetch-image.ts`); Vercel resizes Supabase pictures from Nia's own project only |
-| AI | Claude API (`@anthropic-ai/sdk`, `claude-opus-5-5`, structured output, the API's own fallback model when a request is declined) for a meeting's suggested changes (`src/features/meetings/propose.ts`); the Copilot and agents later |
+| AI | Each workspace's own Claude, OpenAI or Gemini account (an API key in Settings → Integrations, sealed in `ai_connections`); `src/lib/ai.ts` calls them with structured output (`@anthropic-ai/sdk` for Claude, REST for OpenAI and Gemini) for a meeting's suggested changes (`src/features/meetings/propose.ts`); the Copilot and agents later |
 
 ## Integrations and services
 
@@ -169,7 +169,7 @@ From beta testers, November 2026 (full list and permissions: [FEEDBACK.md](FEEDB
 | Google | Sign in with Google; Calendar and Meet for booking production meetings (`src/lib/google.ts`, its own "Nia calendar" client; free) | Sign-in live; Calendar live, in Google's Testing mode (only test users added in Google Cloud can connect) until Google verifies the app |
 | Resend | Auth emails and project invites | Live |
 | ElevenLabs | Voice (text to speech) | Set up: key in `.env.local` and Vercel; no feature uses it yet |
-| Anthropic (Claude API) | A meeting's suggested changes (Meetings step 2) | Built, off until an `ANTHROPIC_API_KEY` is added |
+| Claude, OpenAI, Gemini APIs | AI features (a meeting's suggested changes), on the workspace's own key | Live: Settings → Integrations |
 | Browser push services (Google, Apple, Microsoft) | Desktop notifications when Nia is closed: Nia sends to the address each browser gives (keys `NEXT_PUBLIC_VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY`); a Supabase database webhook on new notifications calls `/api/push` (`PUSH_WEBHOOK_SECRET`) | Live 2026-11-27 (tested in the Safari app with Nia quit) |
 | PostHog | Product analytics, session replay | Live, waiting on first recordings |
 | TMDB | Explore posters, credits and trailers (free API during the private beta) | Beta; commercial licence before charging |

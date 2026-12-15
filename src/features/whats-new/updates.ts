@@ -31,6 +31,16 @@ export type Update = {
 
 export const UPDATES: Update[] = [
   {
+    id: "ai-accounts",
+    date: "2026-12-15",
+    title: "Use your own AI account",
+    body: "Connect a Claude, OpenAI or Gemini API key in Settings, and Nia's AI runs on your workspace's own credits. Meeting suggestions use it first.",
+    href: "/settings/integrations",
+    cta: "Open Integrations",
+    icon: "plug",
+    weight: { production: 0.8, fashion: 0.5, creator: 0.5 },
+  },
+  {
     id: "made-on-nia",
     date: "2026-12-15",
     title: "Put your project on Explore",

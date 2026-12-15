@@ -32,6 +32,7 @@ export function MeetingPanel({
   meeting: row,
   autoPropose = false,
   aiReady,
+  aiOwner = false,
   list,
   onNavigate,
   onClose,
@@ -42,8 +43,10 @@ export function MeetingPanel({
   meeting: MeetingRow;
   /** A meeting just added: open on Changes and read the notes for suggestions straight away. */
   autoPropose?: boolean;
-  /** Suggested changes are switched on. */
+  /** The workspace has an AI account connected. */
   aiReady: boolean;
+  /** This person owns the workspace, so they can connect one. */
+  aiOwner?: boolean;
   list: MeetingRow[];
   onNavigate: (meeting: MeetingRow) => void;
   onClose: () => void;
@@ -198,6 +201,7 @@ export function MeetingPanel({
                   proposals={meeting.proposals}
                   auto={autoPropose}
                   ready={aiReady}
+                  owner={aiOwner}
                   onChange={(proposals) => setMeeting((m) => (m ? { ...m, proposals } : m))}
                 />
               ) : tab === "summary" ? (
