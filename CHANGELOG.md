@@ -5,6 +5,7 @@ Newest first. The full story of each change is in its commit and in docs/decisio
 
 ## Recent Changes
 
+- 2026-12-15 · `perf/load-tabs-when-opened` → `main` · The References gallery loads Explore's catalogue only when Explore titles are in view, so the Final assets tab no longer downloads it (`project-references.tsx`).
 - 2026-12-15 · `perf/finals-tab-instant` → `main` · The Final assets tab shows at once: each file's folder, place, note and uploader come with the page's files instead of a second database read every time the tab opens (`projects-data.ts`, `project-references.tsx`).
 - 2026-12-15 · `fix/explore-top-without-team` → `main` · Explore's Top 10 leaves out test, demo and team accounts (every @niatechnologies.co account plus those in a new `team_accounts` table), so it reflects beta users. Needs `20261218000000_explore_top_without_team.sql`. Files: `supabase/migrations/20261218000000_explore_top_without_team.sql`, `src/features/explore/top.ts`, `docs/decisions.md`, `CHANGELOG.md`.
 - 2026-12-15 · `feat/cmd-box-from-tile` → `main` · Share actions open in a small row tray under the button, drawn over the page and kept on screen, instead of beUI's arc that covered titles and ran off the edge (`share-button.tsx`); in a gallery, holding ⌘/Ctrl lets a selection box start on a tile (`project-references.tsx`); CLAUDE.md progress.
