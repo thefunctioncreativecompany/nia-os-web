@@ -92,12 +92,16 @@ async function ProjectPage({ params }: Pick<PageProps<"/projects/[id]">, "params
         project={project}
         role={role}
         canEdit={canEdit}
-        counts={{ crew: project.crew.length, gear: gear.length, documents: documents.length + files.filter(isUploadedDocument).length, references: stills.length + extras.references, comments: extras.comments }}
+        counts={{ crew: project.crew.length, gear: gear.length, documents: documents.length + files.filter(isUploadedDocument).length, references: stills.length + extras.references, finals: files.filter((f) => f.tag === "final").length, comments: extras.comments }}
         referencePreview={stills}
         documents={<ProjectDocuments projectId={id} documents={documents} uploads={files} icons={ICONS} canEdit={canEdit} isOwner={role === "owner"} userId={userId} now={now} />}
         gear={<ProjectGear projectId={id} entries={gear} canEdit={canEdit} />}
         meetings={meetingsSection}
         finals={<ProjectFinalAssets projectId={id} title={project.title} files={files} canEdit={canEdit} isOwner={role === "owner"} now={now} />}
+        finalsTab={
+          // Final assets work like References (Ika, 2026-12-14): folders, Finder-style selecting, dragging, the viewer.
+          <ProjectReferences mode="final" projectId={id} title={project.title} isOwner={role === "owner"} files={files.filter((f) => f.tag === "final")} canEdit={canEdit} now={now} />
+        }
         files={
           // One gallery for the tab: references (in folders) and, by Type, the project's other files.
           <ProjectReferences projectId={id} files={files.filter((f) => f.tag !== "final")} canEdit={canEdit} now={now} />

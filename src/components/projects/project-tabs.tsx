@@ -4,7 +4,7 @@ import { useRef } from "react";
 
 import { cn } from "@/lib/utils";
 
-export type ProjectTabId = "overview" | "crew" | "gear" | "documents" | "references" | "comments" | "activity";
+export type ProjectTabId = "overview" | "crew" | "gear" | "documents" | "references" | "finals" | "comments" | "activity";
 
 export const PROJECT_TABS: { id: ProjectTabId; label: string }[] = [
   { id: "overview", label: "Overview" },
@@ -12,6 +12,7 @@ export const PROJECT_TABS: { id: ProjectTabId; label: string }[] = [
   { id: "gear", label: "Gear" },
   { id: "documents", label: "Documents" },
   { id: "references", label: "References" },
+  { id: "finals", label: "Final assets" },
   { id: "comments", label: "Comments" },
   { id: "activity", label: "Activity" },
 ];

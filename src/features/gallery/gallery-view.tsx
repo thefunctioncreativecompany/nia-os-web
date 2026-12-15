@@ -2,17 +2,18 @@
 
 import { useState } from "react";
 import Image from "next/image";
-import { ChevronLeft, ChevronRight, Download, FileText, Music, X } from "lucide-react";
-import { toast } from "sonner";
+import { Check, ChevronLeft, ChevronRight, Download, FileText, Music, X } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
-import { downloadAll } from "./zip";
+import { cn } from "@/lib/utils";
+import { ZipDownloadButton } from "./download-button";
 import type { Gallery, GalleryFile } from "./types";
 
 // A gallery link's page (app/gallery/[token]): the project's final assets laid out as on the
 // project (stills in an even 3:4 grid, then video, then other files), each to open or download,
-// and Download all for the whole collection as one zip.
+// and Download all for the whole collection as one zip. Picking some (the circle on each) turns it
+// into Download selected (Ika, 2026-12-14); once something is picked, a click on a still picks it.
 
 export const sizeText = (bytes: number) => (bytes >= 1e9 ? `${(bytes / 1e9).toFixed(1)} GB` : bytes >= 1e6 ? `${(bytes / 1e6).toFixed(1)} MB` : `${Math.max(1, Math.round(bytes / 1e3))} KB`);
 const downloadHref = (file: GalleryFile) => `${file.url}&download=${encodeURIComponent(file.name)}`;
@@ -26,24 +27,22 @@ export function GalleryView({ gallery }: { gallery: Gallery }) {
   // In the order they're shown, so the viewer steps through them as laid out.
   const ordered = sections.flatMap((sec) => sec.files);
   const stills = ordered.filter((f) => f.kind === "image");
-  const open = (file: GalleryFile) => setViewing(stills.indexOf(file));
+  const [picked, setPicked] = useState<Set<string>>(new Set());
+  const toggle = (file: GalleryFile) =>
+    setPicked((was) => {
+      const next = new Set(was);
+      if (next.has(file.id)) next.delete(file.id);
+      else next.add(file.id);
+      return next;
+    });
+  const pick: Picking = { picked, toggle };
+  const open = (file: GalleryFile) => (picked.size ? toggle(file) : setViewing(stills.indexOf(file)));
   const videos = files.filter((f) => f.kind === "video");
   const others = files.filter((f) => f.kind === "document" || f.kind === "audio");
   const total = files.reduce((n, f) => n + f.size, 0);
   const [viewing, setViewing] = useState<number | null>(null);
-  // Download all's progress, 0 to 1 (null: not downloading).
-  const [progress, setProgress] = useState<number | null>(null);
-
-  const all = async () => {
-    setProgress(0);
-    try {
-      await downloadAll(title, files, setProgress);
-    } catch {
-      toast.error("Couldn't download everything. Try again, or download them one by one.");
-    } finally {
-      setProgress(null);
-    }
-  };
+  // What Download takes: the picked files in the order shown, or everything.
+  const chosen = picked.size ? ordered.filter((f) => picked.has(f.id)) : files;
 
   const summary = [
     stills.length > 0 && count(stills.length, "still", "stills"),
@@ -56,7 +55,7 @@ export function GalleryView({ gallery }: { gallery: Gallery }) {
   const still = viewing !== null ? stills[viewing] : null;
 
   return (
-    <article className="flex flex-col gap-9">
+    <article className="flex flex-col gap-9" onKeyDown={(e) => e.key === "Escape" && picked.size > 0 && setPicked(new Set())}>
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div className="flex min-w-0 flex-col gap-2">
           <p className="text-small font-medium text-muted-foreground">{ownerName ? `Final assets · Shared by ${ownerName}` : "Final assets"}</p>
@@ -64,26 +63,14 @@ export function GalleryView({ gallery }: { gallery: Gallery }) {
           {summary.length > 0 && <p className="text-small text-muted-foreground">{summary.join(" · ")}</p>}
         </div>
         {files.length > 0 && (
-          <Button
-            type="button"
-            onClick={() => void all()}
-            disabled={progress !== null}
-            aria-busy={progress !== null}
-            className="relative overflow-hidden disabled:opacity-100"
-          >
-            {/* The bar fills the button as the files come in. */}
-            {progress !== null && (
-              <span
-                aria-hidden
-                className="absolute inset-y-0 left-0 bg-white/25 transition-[width] duration-base ease-out motion-reduce:transition-none"
-                style={{ width: `${Math.round(progress * 100)}%` }}
-              />
+          <div className="flex items-center gap-2">
+            {picked.size > 0 && (
+              <Button type="button" variant="ghost" onClick={() => setPicked(new Set())}>
+                Clear
+              </Button>
             )}
-            <span className="relative flex items-center gap-2" role={progress !== null ? "status" : undefined}>
-              <Download />
-              {progress !== null ? `Preparing ${Math.round(progress * 100)}%` : "Download all"}
-            </span>
-          </Button>
+            <ZipDownloadButton title={title} files={chosen} selected={picked.size} onDone={() => setPicked(new Set())} />
+          </div>
         )}
       </div>
 
@@ -96,11 +83,11 @@ export function GalleryView({ gallery }: { gallery: Gallery }) {
             <h2 id={`folder-${n}`} className="text-subtitle font-semibold text-foreground">
               {sec.name ?? "More"}
             </h2>
-            <Kinds files={sec.files} first={n === 0} open={open} nested />
+            <Kinds files={sec.files} first={n === 0} open={open} pick={pick} nested />
           </section>
         ))
       ) : (
-        <Kinds files={ordered} first open={open} />
+        <Kinds files={ordered} first open={open} pick={pick} />
       )}
 
       <Dialog open={still !== null} onOpenChange={(o) => !o && setViewing(null)}>
@@ -143,10 +130,30 @@ export function GalleryView({ gallery }: { gallery: Gallery }) {
   );
 }
 
-function FileLine({ file, icon = false }: { file: GalleryFile; icon?: boolean }) {
+/** Which files are picked for Download selected, and picking one. */
+type Picking = { picked: Set<string>; toggle: (file: GalleryFile) => void };
+
+/** The round tick that picks a file for Download selected. */
+function PickCircle({ file, pick, className }: { file: GalleryFile; pick: Picking; className?: string }) {
+  const on = pick.picked.has(file.id);
+  return (
+    <button
+      type="button"
+      aria-pressed={on}
+      aria-label={`${on ? "Deselect" : "Select"} ${file.name}`}
+      onClick={() => pick.toggle(file)}
+      className={cn("flex size-6 shrink-0 items-center justify-center rounded-full border-2 outline-none focus-visible:ring-3 focus-visible:ring-ring/50", on ? "border-nia-blue bg-nia-blue text-nia-blue-foreground" : "border-white bg-black/25", className)}
+    >
+      {on && <Check aria-hidden className="size-3.5" />}
+    </button>
+  );
+}
+
+function FileLine({ file, pick, icon = false }: { file: GalleryFile; pick: Picking; icon?: boolean }) {
   const Icon = file.kind === "audio" ? Music : FileText;
   return (
     <div className="flex items-center gap-3">
+      <PickCircle file={file} pick={pick} className={cn(!pick.picked.has(file.id) && "border-border bg-transparent")} />
       {icon && <Icon aria-hidden className="size-5 shrink-0 text-muted-foreground" />}
       <span className="flex min-w-0 flex-1 flex-col">
         <a href={file.url} target="_blank" rel="noreferrer" className="truncate text-sm font-semibold text-foreground hover:underline">
@@ -177,7 +184,8 @@ function byFolder(files: GalleryFile[]): Section[] {
 }
 
 /** Stills in an even grid, then video, then other files. */
-function Kinds({ files, first, open, nested = false }: { files: GalleryFile[]; first: boolean; open: (file: GalleryFile) => void; nested?: boolean }) {
+function Kinds({ files, first, open, pick, nested = false }: { files: GalleryFile[]; first: boolean; open: (file: GalleryFile) => void; pick: Picking; nested?: boolean }) {
+  const choosing = pick.picked.size > 0;
   const images = files.filter((f) => f.kind === "image");
   const videos = files.filter((f) => f.kind === "video");
   const others = files.filter((f) => f.kind === "document" || f.kind === "audio");
@@ -190,10 +198,12 @@ function Kinds({ files, first, open, nested = false }: { files: GalleryFile[]; f
           <ul className="grid grid-cols-2 gap-1 sm:grid-cols-4">
             {images.map((file, i) => (
               <li key={file.id} className="group relative">
-                <button type="button" aria-label={`Open ${file.name}`} onClick={() => open(file)} className="relative block aspect-[3/4] w-full overflow-hidden rounded-sm bg-muted outline-none focus-visible:ring-3 focus-visible:ring-ring/50">
+                <button type="button" aria-label={choosing ? `${pick.picked.has(file.id) ? "Deselect" : "Select"} ${file.name}` : `Open ${file.name}`} onClick={() => open(file)} className={cn("relative block aspect-[3/4] w-full overflow-hidden rounded-sm bg-muted outline-none focus-visible:ring-3 focus-visible:ring-ring/50", pick.picked.has(file.id) && "ring-3 ring-nia-blue ring-inset")}>
                   {/* Resized to the tile by Vercel (next.config.ts), the first row straight away. */}
                   <Image src={file.thumbUrl ?? file.url} alt={file.name} fill sizes="(min-width: 640px) 25vw, 50vw" priority={first && i < 4} className="object-cover transition-transform duration-base ease-out group-hover:scale-[1.02]" />
                 </button>
+                {/* Picking: shown on hover, always once something's picked, and on touch screens. */}
+                <PickCircle file={file} pick={pick} className={cn("absolute top-1.5 left-1.5 transition-opacity duration-fast", choosing ? "opacity-100" : "opacity-0 group-hover:opacity-100 focus-visible:opacity-100 [@media(hover:none)]:opacity-100")} />
                 <a href={downloadHref(file)} aria-label={`Download ${file.name}`} className={`${round} absolute top-1.5 right-1.5 opacity-0 transition-opacity duration-fast group-hover:opacity-100 focus-visible:opacity-100 [@media(hover:none)]:hidden`}>
                   <Download className="size-4" />
                 </a>
@@ -210,7 +220,7 @@ function Kinds({ files, first, open, nested = false }: { files: GalleryFile[]; f
             {videos.map((file) => (
               <li key={file.id} className="flex flex-col gap-2">
                 <video controls playsInline preload="metadata" src={file.url} className="aspect-video w-full rounded-lg bg-foreground" />
-                <FileLine file={file} />
+                <FileLine file={file} pick={pick} />
               </li>
             ))}
           </ul>
@@ -223,7 +233,7 @@ function Kinds({ files, first, open, nested = false }: { files: GalleryFile[]; f
           <ul className="flex flex-col gap-2">
             {others.map((file) => (
               <li key={file.id} className="flex flex-col gap-2 rounded-xl border border-border bg-card p-3">
-                <FileLine file={file} icon />
+                <FileLine file={file} pick={pick} icon />
                 {file.kind === "audio" && <audio controls preload="none" src={file.url} className="h-9 w-full" />}
               </li>
             ))}

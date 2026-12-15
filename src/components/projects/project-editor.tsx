@@ -120,6 +120,7 @@ export function ProjectEditor({
   counts,
   referencePreview,
   finals,
+  finalsTab,
   documents,
   gear,
   meetings,
@@ -137,6 +138,8 @@ export function ProjectEditor({
   referencePreview: ReferencePicture[];
   /** Files tagged final, under the description. */
   finals?: React.ReactNode;
+  /** The Final assets tab: the full gallery, folders and all (Ika, 2026-12-14). */
+  finalsTab?: React.ReactNode;
   /** The Documents tab. */
   documents: React.ReactNode;
   /** The Gear tab. */
@@ -534,6 +537,7 @@ export function ProjectEditor({
             {inspiration}
           </>
         )}
+        {tab === "finals" && finalsTab}
         {tab === "comments" && comments}
         {tab === "activity" && activity}
       </div>
