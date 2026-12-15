@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { AnimatePresence, m, useReducedMotion } from "framer-motion";
-import { Archive, ArchiveRestore, Check, ChevronLeft, ChevronRight, Download, Upload as UpIcon, X } from "lucide-react";
+import { Archive, ArchiveRestore, Check, ChevronLeft, ChevronRight, Download, Trash2, Upload as UpIcon, X } from "lucide-react";
 import { toast } from "sonner";
 
 import { pdfFirstPage } from "@/lib/pdf-preview";
@@ -19,6 +19,7 @@ import { playSound } from "@/lib/sounds";
 import { Button } from "@/components/ui/button";
 import { openUpgrade } from "@/components/nia/upgrade-dialog";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
+import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogTitle } from "@/components/ui/alert-dialog";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { ViewAll } from "@/components/nia/view-all";
 import { GalleryShareButton } from "./gallery-share-button";
@@ -742,6 +743,8 @@ export function ArchiveButton({ projectId, onChanged, onRestored }: { projectId:
   const [open, setOpen] = useState(false);
   const [items, setItems] = useState<Archived[] | null>(null);
   const [loadedAt, setLoadedAt] = useState(0);
+  const [confirmAll, setConfirmAll] = useState(false);
+  const [purging, setPurging] = useState(false);
 
   const load = async () => {
     const { data, error } = await createClient()
@@ -775,6 +778,26 @@ export function ArchiveButton({ projectId, onChanged, onRestored }: { projectId:
       toast.error(`Couldn't delete ${file.name}: ${error.message}`);
       throw error;
     }
+  };
+
+  // Delete all: the stored files go in one request, then each row; anything that fails stays listed.
+  const purgeAll = async () => {
+    const list = items ?? [];
+    if (!list.length) return;
+    setPurging(true);
+    const supabase = createClient();
+    const { error: storageError } = await supabase.storage.from("project-files").remove(list.flatMap((f) => [f.path, ...(f.thumb_path ? [f.thumb_path] : [])]));
+    if (storageError) {
+      setPurging(false);
+      return void toast.error(`Couldn't empty the archive: ${storageError.message}`);
+    }
+    const results = await Promise.all(list.map((f) => supabase.rpc("purge_project_file", { file_id: f.id }).then(({ error }) => ({ id: f.id, error }))));
+    const gone = new Set(results.filter((x) => !x.error).map((x) => x.id));
+    setItems((was) => (was ?? []).filter((f) => !gone.has(f.id)));
+    setPurging(false);
+    const failed = list.length - gone.size;
+    if (failed) toast.error(`Deleted ${gone.size} of ${list.length}. ${failed} couldn't be deleted.`);
+    else toast.success(`Deleted ${list.length} ${list.length === 1 ? "file" : "files"}`);
   };
 
   return (
@@ -824,8 +847,31 @@ export function ArchiveButton({ projectId, onChanged, onRestored }: { projectId:
               ))}
             </ul>
           )}
+          {items && items.length > 1 ? (
+            <Button variant="ghost" size="compact" className="w-fit self-end text-muted-foreground hover:text-nia-danger" disabled={purging} onClick={() => setConfirmAll(true)}>
+              <Trash2 aria-hidden /> {purging ? "Deleting…" : "Delete all"}
+            </Button>
+          ) : null}
         </DialogContent>
       </Dialog>
+      <AlertDialog open={confirmAll} onOpenChange={setConfirmAll}>
+        <AlertDialogContent className="max-w-110 gap-4">
+          <AlertDialogTitle className="text-left text-lg">Delete {items?.length ?? 0} files for good?</AlertDialogTitle>
+          <AlertDialogDescription className="text-sm leading-normal text-muted-foreground">You can&apos;t restore them after this.</AlertDialogDescription>
+          <AlertDialogFooter>
+            <AlertDialogCancel>Cancel</AlertDialogCancel>
+            <AlertDialogAction
+              variant="danger"
+              onClick={() => {
+                setConfirmAll(false);
+                void purgeAll();
+              }}
+            >
+              Delete all
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
     </>
   );
 }
