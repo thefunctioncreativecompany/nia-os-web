@@ -23,6 +23,8 @@ export type NiaProject = {
   finals: GalleryFile[];
   stills: GalleryFile[];
   references: ExploreItem[];
+  /** How many final assets and reference pictures there are in all (the page loads only the first ones). */
+  totals: { finals: number; stills: number };
   press: Link[];
   videos: Link[];
 };
@@ -40,6 +42,8 @@ export const madeOnNiaPreviewHref = (id: string, draft: { press: Link[]; videos:
   const base64 = btoa(Array.from(bytes, (b) => String.fromCharCode(b)).join(""));
   return `${madeOnNiaHref(id)}?draft=${base64.replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "")}`;
 };
+/** How many final assets and references a Made on Nia page shows before View all (Ika, 2026-12-15). */
+export const PREVIEW = 12;
 export const MADE_ON_NIA_HREF = "/explore/made-on-nia";
 export const MADE_ON_NIA = "Made on Nia";
 

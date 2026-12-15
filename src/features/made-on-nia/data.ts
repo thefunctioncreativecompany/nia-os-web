@@ -60,7 +60,7 @@ function readDraft(draft: string): { press: Link[]; videos: Link[] } | null {
 /** A Made on Nia page: null when the person may not see it (the database decides: approved for
  * everyone, sent ones for staff, any of their own for the owner, as a preview). `draft`: the
  * owner's unsaved press and video links, shown only to the owner. */
-export async function loadMadeOnNia(id: string, draft?: string): Promise<NiaProject | null> {
+export async function loadMadeOnNia(id: string, draft?: string, first?: number): Promise<NiaProject | null> {
   if (!/^[0-9a-f-]{36}$/.test(id)) return null;
   const db = await createClient();
   const [project, files, refs, owner] = await Promise.all([
@@ -72,7 +72,17 @@ export async function loadMadeOnNia(id: string, draft?: string): Promise<NiaProj
   const links = owner.data === true && draft ? readDraft(draft) : null;
   const p = project.data;
   if (!p) return null;
-  const rows = (files.data as FileRow[] | null) ?? [];
+  const all = (files.data as FileRow[] | null) ?? [];
+  const finalRows = all.filter((f) => f.tag === "final");
+  const stillRows = all.filter((f) => f.tag === "reference" && f.kind === "image");
+  // `first`: the project page shows only the first ones (stills first), so only those get links.
+  const firstOf = (list: FileRow[]) => (first === undefined ? list : list.slice(0, first));
+  const rows = [
+    ...firstOf(finalRows.filter((f) => f.kind === "image")),
+    ...firstOf(finalRows.filter((f) => f.kind === "video")),
+    ...firstOf(finalRows.filter((f) => f.kind !== "image" && f.kind !== "video")),
+    ...firstOf(stillRows),
+  ];
   // Checked by the database above: only this project's final assets and reference stills.
   const urls = await fileLinks(rows.flatMap((f) => [f.path, f.thumb_path]));
   const toFile = (f: FileRow): GalleryFile[] => {
@@ -100,6 +110,7 @@ export async function loadMadeOnNia(id: string, draft?: string): Promise<NiaProj
     crew: (p.crew ?? []).flatMap((c) => (c.name?.trim() ? [{ name: c.name.trim(), role: c.role?.trim() ?? "" }] : [])),
     finals: rows.filter((f) => f.tag === "final").flatMap(toFile),
     stills: rows.filter((f) => f.tag === "reference" && f.kind === "image").flatMap(toFile),
+    totals: { finals: finalRows.length, stills: stillRows.length },
     references: ((refs.data as string[] | null) ?? []).flatMap((slug) => {
       const item = exploreItem(slug);
       return item ? [item] : [];

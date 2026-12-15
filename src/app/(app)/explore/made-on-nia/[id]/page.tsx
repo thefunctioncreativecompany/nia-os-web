@@ -5,6 +5,7 @@ import { connection } from "next/server";
 
 import { Skeleton } from "@/components/ui/skeleton";
 import { isNiaStaff, loadMadeOnNia } from "@/features/made-on-nia/data";
+import { PREVIEW } from "@/features/made-on-nia/types";
 import { MadeOnNiaView } from "@/features/made-on-nia/made-on-nia-view";
 
 export const metadata: Metadata = {
@@ -28,7 +29,7 @@ async function Project({ params, searchParams }: Pick<PageProps<"/explore/made-o
   await connection();
   const { id } = await params;
   const { draft } = await searchParams;
-  const [project, reviewer] = await Promise.all([loadMadeOnNia(id, typeof draft === "string" ? draft.slice(0, 20000) : undefined), isNiaStaff()]);
+  const [project, reviewer] = await Promise.all([loadMadeOnNia(id, typeof draft === "string" ? draft.slice(0, 20000) : undefined, PREVIEW), isNiaStaff()]);
   if (!project) notFound();
   return <MadeOnNiaView project={project} reviewer={reviewer} />;
 }
