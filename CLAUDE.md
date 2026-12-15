@@ -353,6 +353,14 @@ pauses it and keeps its address. Dragging, box select (holding ⌘/Ctrl it can s
 and uploading into a folder checked on the live site in a test browser (2026-12-15). Global search names both folder links on `project_files` (any new embed of
 `project_reference_folders` from it must name its foreign key).
 
+Share and performance (2026-12-15, PRs #53, #57, #59, #61): share actions open as a row in a
+small tray under the button (drawn over the page, kept on screen) instead of beUI's arc. A
+performance audit of the new features: the Final assets tab now opens at once (file places come
+with the page), and project tabs no longer download Explore's catalogue (the References gallery
+and Overview's linked references load it only when Explore titles show). Kept on purpose (Ika):
+the Explore tab and Explore all button are prefetched, so Explore opens instantly. PostHog
+sessions can't be read yet: it needs a PostHog connector or a read-only personal API key.
+
 Milestone 5 — Copilot: not started.
 
 Milestone 6 — Share & launch
