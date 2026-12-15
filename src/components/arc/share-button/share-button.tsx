@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import type { KeyboardEvent, ReactNode, Ref } from "react";
 import { AnimatePresence, m, useIsPresent, useReducedMotion } from "framer-motion";
 import type { HTMLMotionProps, Transition } from "framer-motion";
@@ -11,9 +12,13 @@ import { cn } from "@/lib/utils";
 import { motionTokens } from "../motion-tokens";
 
 // beUI's Share Button (beui.dev/micro-interactions/share-button, MIT; supplied by Ika, 2026-11-29),
-// as a Nia pill reading "Share": pressing it turns the share mark into a close mark and fans the
-// actions out on an arc, one after another; hovering one lifts it and names it; choosing one turns
-// it into a check, then the fan folds home, last out first in. Nia motion: no bounce.
+// as a Nia pill reading "Share": pressing it turns the share mark into a close mark and the actions
+// arrive in a row, one after another; hovering one names it; choosing one turns it into a check,
+// then the row folds away. Nia motion: no bounce.
+// The row sits in its own small tray under the button (above it when there's no room below),
+// lined up with whichever edge keeps it on screen (Ika, 2026-12-15: beUI's arc covered titles
+// and ran off the screen's edge). The tray is drawn over the whole page, so a header or a list
+// that clips its contents can't hide it, and it follows the button as the page scrolls.
 
 export interface ShareAction {
   id: string;
@@ -35,7 +40,7 @@ export interface ShareButtonProps {
   size?: "pill" | "md" | "compact" | "sm" | "icon";
   /** Names an icon-only button for screen readers. */
   ariaLabel?: string;
-  /** Which way the fan opens. Default: "top" */
+  /** Which way the actions open, when there's room. Default: "bottom" */
   side?: "top" | "bottom";
   disabled?: boolean;
   /** Stretch the pill across its container. */
@@ -43,31 +48,13 @@ export interface ShareButtonProps {
   className?: string;
 }
 
-// The fan: actions sit on an arc from upper left to upper right (or lower, with side="bottom").
-const ARC_FROM = 150;
-const ARC_TO = 30;
 const STAGGER_OUT = 0.04;
 const STAGGER_IN = 0.025;
 const ease = [...EASE_OUT] as [number, number, number, number];
-const FAN: Transition = motionTokens.spring.snappy;
+const ARRIVE: Transition = motionTokens.spring.snappy;
 const HOVER: Transition = { type: "spring", visualDuration: DURATION.fast, bounce: 0 };
 const HOME: Transition = { duration: DURATION.fast, ease };
 const DONE_MS = 1000;
-
-function spot(index: number, count: number, radius: number, down: boolean) {
-  const angle = count === 1 ? 90 : ARC_FROM - ((ARC_FROM - ARC_TO) * index) / (count - 1);
-  const radians = (angle * Math.PI) / 180;
-  const y = Math.sin(radians) * radius;
-  return { x: Math.cos(radians) * radius, y: down ? y : -y };
-}
-
-// A name sits on the outer side of its bubble, so it never lands on a neighbour.
-const NAME_SIDE = {
-  left: { className: "top-1/2 right-full mr-2 -translate-y-1/2", from: { x: 4, y: 0 } },
-  right: { className: "top-1/2 left-full ml-2 -translate-y-1/2", from: { x: -4, y: 0 } },
-  top: { className: "bottom-full left-1/2 mb-2 -translate-x-1/2", from: { x: 0, y: 4 } },
-  bottom: { className: "top-full left-1/2 mt-2 -translate-x-1/2", from: { x: 0, y: -4 } },
-} as const;
 
 /** While it flies home a bubble stops taking input at once. */
 function Bubble({ ref, style, ...props }: HTMLMotionProps<"button"> & { ref?: Ref<HTMLButtonElement> }) {
@@ -75,7 +62,15 @@ function Bubble({ ref, style, ...props }: HTMLMotionProps<"button"> & { ref?: Re
   return <m.button ref={ref} inert={!isPresent} style={{ ...style, pointerEvents: isPresent ? "auto" : "none" }} {...props} />;
 }
 
-export function ShareButton({ actions, label = "Share", ariaLabel, variant = "outline", size = "pill", side = "top", disabled, fullWidth, className }: ShareButtonProps) {
+// Room the tray needs: a 2.5rem bubble each, with the tray's padding and gaps, in CSS pixels.
+const trayWidth = (count: number) => count * 40 + 8;
+const TRAY_HEIGHT = 56;
+const EDGE = 16;
+const GAP = 8;
+
+type Place = { down: boolean; right: boolean; style: React.CSSProperties };
+
+export function ShareButton({ actions, label = "Share", ariaLabel, variant = "outline", size = "pill", side = "bottom", disabled, fullWidth, className }: ShareButtonProps) {
   const reduce = useReducedMotion() ?? false;
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState<string | null>(null);
@@ -89,12 +84,47 @@ export function ShareButton({ actions, label = "Share", ariaLabel, variant = "ou
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
   useEffect(() => () => clearTimeout(timer.current), []);
 
-  // The arc clears the pill, however wide its words make it.
-  const [radius, setRadius] = useState(72);
-  useLayoutEffect(() => {
-    const width = triggerRef.current?.offsetWidth ?? 0;
-    setRadius(Math.max(64, width / 2 + 24));
-  }, [label, size]);
+  // Where the tray opens: under or over the button, from its left or right edge.
+  const trayRef = useRef<HTMLDivElement>(null);
+  const [place, setPlace] = useState<Place>({ down: side === "bottom", right: false, style: {} });
+  const measure = (keep?: Place): Place => {
+    const r = triggerRef.current?.getBoundingClientRect();
+    if (!r) return keep ?? place;
+    const roomBelow = window.innerHeight - r.bottom > TRAY_HEIGHT;
+    const roomAbove = r.top > TRAY_HEIGHT;
+    const down = keep?.down ?? (side === "bottom" ? roomBelow || !roomAbove : !roomAbove && roomBelow);
+    const right = keep?.right ?? r.left + trayWidth(actions.length) > window.innerWidth - EDGE;
+    return {
+      down,
+      right,
+      style: {
+        ...(down ? { top: r.bottom + GAP } : { bottom: window.innerHeight - r.top + GAP }),
+        ...(right ? { right: window.innerWidth - r.right } : { left: r.left }),
+      },
+    };
+  };
+  const show = () => {
+    setPlace(measure());
+    setOpen(true);
+  };
+  // Follow the button while open (keeping the side it opened on).
+  useEffect(() => {
+    if (!open) return;
+    let frame = 0;
+    const follow = () => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => setPlace((was) => measure(was)));
+    };
+    window.addEventListener("scroll", follow, true);
+    window.addEventListener("resize", follow);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", follow, true);
+      window.removeEventListener("resize", follow);
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [open]);
+  const inside = (node: Node | null) => !!node && (!!rootRef.current?.contains(node) || !!trayRef.current?.contains(node));
 
   const focusOnOpen = useRef(false);
   useEffect(() => {
@@ -104,7 +134,7 @@ export function ShareButton({ actions, label = "Share", ariaLabel, variant = "ou
   }, [open]);
 
   const close = () => {
-    if (rootRef.current?.contains(document.activeElement)) triggerRef.current?.focus();
+    if (inside(document.activeElement)) triggerRef.current?.focus();
     clearTimeout(timer.current);
     setOpen(false);
     setActive(null);
@@ -115,7 +145,7 @@ export function ShareButton({ actions, label = "Share", ariaLabel, variant = "ou
   useEffect(() => {
     if (!open) return;
     const onPointer = (event: PointerEvent) => {
-      if (!rootRef.current?.contains(event.target as Node)) close();
+      if (!inside(event.target as Node)) close();
     };
     const onKey = (event: globalThis.KeyboardEvent) => {
       if (event.key === "Escape") close();
@@ -148,18 +178,32 @@ export function ShareButton({ actions, label = "Share", ariaLabel, variant = "ou
     actionRefs.current[(index + step + actions.length) % actions.length]?.focus();
   };
 
-  const down = side === "bottom";
 
   return (
     <div ref={rootRef} className={cn("relative inline-flex", fullWidth && "flex w-full", open && "z-40", className)}>
+      {typeof document !== "undefined" &&
+        createPortal(
       <AnimatePresence>
-        {open
-          ? actions.map((action, index) => {
-              const { x, y } = spot(index, actions.length, radius, down);
+        {open ? (
+          <m.div
+            ref={trayRef}
+            key="tray"
+            role="group"
+            aria-label={ariaLabel ?? label ?? "Share"}
+            className={cn(
+              "fixed z-50 flex items-center gap-1 rounded-full border border-border bg-background p-1 shadow-elevation-2",
+              place.down ? (place.right ? "origin-top-right" : "origin-top-left") : place.right ? "origin-bottom-right" : "origin-bottom-left",
+            )}
+            style={place.style}
+            initial={{ opacity: 0, scale: reduce ? 1 : 0.94, y: reduce ? 0 : place.down ? -4 : 4 }}
+            animate={{ opacity: 1, scale: 1, y: 0 }}
+            exit={{ opacity: 0, scale: reduce ? 1 : 0.94, transition: { ...HOME, delay: reduce ? 0 : (actions.length - 1) * STAGGER_IN } }}
+            transition={ARRIVE}
+          >
+            {actions.map((action, index) => {
               const lifted = active === action.id;
               const finished = done === action.id;
-              const name = NAME_SIDE[x < -radius / 3 ? "left" : x > radius / 3 ? "right" : down ? "bottom" : "top"];
-              const lift = down ? 3 : -3;
+              const from = reduce ? 0 : place.right ? 8 : -8;
               return (
                 <Bubble
                   key={action.id}
@@ -175,25 +219,14 @@ export function ShareButton({ actions, label = "Share", ariaLabel, variant = "ou
                   onFocus={() => setActive(action.id)}
                   onBlur={() => !done && setActive((current) => (current === action.id ? null : current))}
                   className={cn(
-                    "absolute top-1/2 left-1/2 -mt-5 -ml-5 inline-flex size-10 items-center justify-center rounded-full border shadow-elevation-2 transition-colors duration-fast outline-none",
+                    "relative inline-flex size-9 items-center justify-center rounded-full transition-colors duration-fast outline-none",
                     "focus-visible:ring-3 focus-visible:ring-ring/50 [&_svg]:size-4",
-                    lifted ? "z-30" : "z-10",
-                    finished ? "border-nia-blue bg-nia-blue text-nia-blue-foreground" : "border-border bg-background text-foreground hover:bg-muted",
+                    finished ? "bg-nia-blue text-nia-blue-foreground" : lifted ? "bg-muted text-foreground" : "text-foreground hover:bg-muted",
                   )}
-                  initial={{ x: 0, y: 0, scale: reduce ? 1 : 0.3, opacity: 0 }}
-                  animate={{ x, y: lifted && !reduce ? y + lift : y, scale: lifted && !reduce ? 1.08 : 1, opacity: 1 }}
-                  exit={{
-                    x: reduce ? x : 0,
-                    y: reduce ? y : 0,
-                    scale: reduce ? 1 : 0.3,
-                    opacity: 0,
-                    transition: { ...HOME, delay: reduce ? 0 : (actions.length - 1 - index) * STAGGER_IN },
-                  }}
-                  transition={{
-                    ...(active ? HOVER : FAN),
-                    delay: active || reduce ? 0 : index * STAGGER_OUT,
-                    opacity: { duration: DURATION.fast, ease, delay: reduce ? 0 : index * STAGGER_OUT },
-                  }}
+                  initial={{ opacity: 0, x: from }}
+                  animate={{ opacity: 1, x: 0 }}
+                  exit={{ opacity: 0, x: from, transition: { ...HOME, delay: reduce ? 0 : (actions.length - 1 - index) * STAGGER_IN } }}
+                  transition={{ ...ARRIVE, delay: reduce ? 0 : index * STAGGER_OUT, opacity: { duration: DURATION.fast, ease, delay: reduce ? 0 : index * STAGGER_OUT } }}
                 >
                   <AnimatePresence initial={false} mode="popLayout">
                     <m.span
@@ -210,13 +243,17 @@ export function ShareButton({ actions, label = "Share", ariaLabel, variant = "ou
                   </AnimatePresence>
                   <AnimatePresence>
                     {lifted ? (
+                      // Its name, on the tray's outer side so it never covers the button.
                       <m.span
                         key={finished ? "done" : "name"}
                         aria-hidden="true"
-                        className={cn("pointer-events-none absolute rounded-full border border-border bg-background px-2 py-0.5 text-caption font-medium whitespace-nowrap text-foreground", name.className)}
-                        initial={{ opacity: 0, ...(reduce ? {} : name.from) }}
-                        animate={{ opacity: 1, x: 0, y: 0 }}
-                        exit={{ opacity: 0, ...(reduce ? {} : name.from), transition: HOME }}
+                        className={cn(
+                          "pointer-events-none absolute left-1/2 -translate-x-1/2 rounded-full border border-border bg-background px-2 py-0.5 text-caption font-medium whitespace-nowrap text-foreground",
+                          place.down ? "top-full mt-2" : "bottom-full mb-2",
+                        )}
+                        initial={{ opacity: 0, y: reduce ? 0 : place.down ? -4 : 4 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        exit={{ opacity: 0, transition: HOME }}
                         transition={HOVER}
                       >
                         {finished && action.doneLabel ? action.doneLabel : action.label}
@@ -225,9 +262,12 @@ export function ShareButton({ actions, label = "Share", ariaLabel, variant = "ou
                   </AnimatePresence>
                 </Bubble>
               );
-            })
-          : null}
-      </AnimatePresence>
+            })}
+          </m.div>
+        ) : null}
+      </AnimatePresence>,
+          document.body,
+        )}
 
       <m.button
         ref={triggerRef}
@@ -238,7 +278,7 @@ export function ShareButton({ actions, label = "Share", ariaLabel, variant = "ou
         whileTap={reduce ? undefined : PRESS}
         transition={motionTokens.spring.snappy}
         // With one action there's nothing to choose: pressing does it.
-        onClick={() => (open ? close() : actions.length === 1 ? void actions[0].run() : setOpen(true))}
+        onClick={() => (open ? close() : actions.length === 1 ? void actions[0].run() : show())}
         onKeyDown={(event) => {
           if (event.key === "Enter" || event.key === " ") focusOnOpen.current = !open;
         }}

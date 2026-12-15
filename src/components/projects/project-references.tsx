@@ -47,7 +47,7 @@ import type { GalleryFile } from "@/features/gallery/types";
 // Instagram's player, an Explore title's trailer, uploaded video and sound).
 // Selecting works like Finder, File Explorer and Bridge (PR5, Ika 2026-11-25; one click still opens):
 // ⌘/Ctrl-click adds one, Shift-click a range, dragging a box across empty space selects what it
-// touches, the circle on a tile selects it, and once something's selected a click adds to it.
+// touches (holding ⌘/Ctrl, the box can start on a tile too, for a full grid), the circle on a tile selects it, and once something's selected a click adds to it.
 // ⌘/Ctrl+A selects all, Esc clears, arrows move (Shift extends), Space or Enter opens (Space again
 // closes, Quick Look), ⌘⇧N / Ctrl+Shift+N makes a folder (with the selection in it), ⌘⌫ / Delete
 // removes the selection. Dragging a selection onto a folder moves all of it. Phones keep Select.
@@ -447,15 +447,21 @@ export function ProjectReferences({
   };
 
   // Dragging a box across empty space selects what it touches (Shift or ⌘/Ctrl adds to the selection).
+  // Holding ⌘/Ctrl it can start on a tile, since a full grid has little empty space (Ika, 2026-12-15);
+  // a ⌘/Ctrl-click that doesn't move still adds that one tile.
   const grid = useRef<HTMLDivElement>(null);
   const [box, setBox] = useState<{ x: number; y: number; w: number; h: number } | null>(null);
-  const boxStart = useRef<{ x: number; y: number; base: Set<string> } | null>(null);
+  const boxStart = useRef<{ x: number; y: number; base: Set<string>; onTile: boolean } | null>(null);
   const onGridPointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
-    if (!canEdit || e.button !== 0 || e.pointerType !== "mouse" || (e.target as HTMLElement).closest("[data-tile]")) return;
+    if (!canEdit || e.button !== 0 || e.pointerType !== "mouse") return;
+    const mod = e.metaKey || e.ctrlKey;
+    const onTile = !!(e.target as HTMLElement).closest("[data-tile]");
+    if (onTile && !mod) return;
     const r = grid.current!.getBoundingClientRect();
-    boxStart.current = { x: e.clientX - r.left, y: e.clientY - r.top, base: e.shiftKey || e.metaKey || e.ctrlKey ? new Set(picked) : new Set() };
-    if (!e.shiftKey && !e.metaKey && !e.ctrlKey) setPicked(new Set());
-    e.currentTarget.setPointerCapture(e.pointerId);
+    boxStart.current = { x: e.clientX - r.left, y: e.clientY - r.top, base: e.shiftKey || mod ? new Set(picked) : new Set(), onTile };
+    if (!e.shiftKey && !mod) setPicked(new Set());
+    // On a tile the pointer is held only once the box starts, so a plain ⌘-click still reaches the tile.
+    if (!onTile) e.currentTarget.setPointerCapture(e.pointerId);
   };
   const onGridPointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
     const start = boxStart.current;
@@ -465,6 +471,7 @@ export function ProjectReferences({
     const y = e.clientY - r.top;
     const rect = { x: Math.min(start.x, x), y: Math.min(start.y, y), w: Math.abs(x - start.x), h: Math.abs(y - start.y) };
     if (rect.w < 4 && rect.h < 4) return;
+    if (!e.currentTarget.hasPointerCapture(e.pointerId)) e.currentTarget.setPointerCapture(e.pointerId);
     setBox(rect);
     const hit = new Set(start.base);
     grid.current.querySelectorAll<HTMLElement>("[data-tile]").forEach((el) => {
@@ -782,6 +789,11 @@ export function ProjectReferences({
                   className={cn("group relative flex shrink-0 flex-col gap-1.5", final ? "rounded-sm" : "rounded-lg", dragging && (dragging === item.id || (picked.has(dragging) && on)) && "opacity-40")}
                   draggable={canEdit && !selecting}
                   onDragStart={(e) => {
+                    // ⌘/Ctrl held on a tile draws a box instead of dragging.
+                    if (boxStart.current) {
+                      e.preventDefault();
+                      return;
+                    }
                     // A selected tile carries the whole selection.
                     const ids = on && picked.size > 1 ? pickedItems.map((x) => x.id) : [item.id];
                     e.dataTransfer.setData(CARD_DRAG_TYPE, ids.join(","));
