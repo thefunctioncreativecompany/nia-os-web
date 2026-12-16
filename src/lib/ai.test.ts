@@ -47,3 +47,15 @@ describe("AI accounts: which models a key offers", () => {
     expect(defaultModel("openai", [])).toBeNull();
   });
 });
+
+describe("AI accounts: explaining a failed answer", async () => {
+  const { failure } = await import("./ai");
+  it("says plainly when the account has no credit", () => {
+    expect(failure("claude", 400, "Your credit balance is too low to access the Anthropic API.", "claude-sonnet-5-5").message).toContain("has no credit");
+    expect(failure("openai", 429, "You exceeded your current quota", "gpt-5.2").message).toContain("has no credit");
+  });
+  it("tells a broken key from a missing model", () => {
+    expect(failure("gemini", 403, "", "gemini-3-pro").message).toContain("stopped working");
+    expect(failure("claude", 404, "", "claude-x").message).toContain("isn't available");
+  });
+});

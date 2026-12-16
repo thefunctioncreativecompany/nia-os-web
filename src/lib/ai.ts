@@ -123,8 +123,10 @@ function forGemini(schema: unknown): unknown {
   return schema;
 }
 
-function failure(provider: AiProvider, status: number, detail: string, model: string): AiFailure {
+export function failure(provider: AiProvider, status: number, detail: string, model: string): AiFailure {
   if (status === 401 || status === 403) return { ok: false, message: `The workspace's ${name(provider)} key stopped working. The owner can connect it again in Settings > Integrations.` };
+  // Claude answers 400 "Your credit balance is too low…"; OpenAI 429 insufficient_quota.
+  if (/credit balance|billing|insufficient_quota|quota/i.test(detail)) return { ok: false, message: `The workspace's ${name(provider)} account has no credit. Add credit to it with ${name(provider)}, then try again.` };
   if (status === 402 || status === 429) return { ok: false, message: `The workspace's ${name(provider)} account is out of credit or busy. Check it, then try again.` };
   if (status === 404 || (status === 400 && /model/i.test(detail))) return { ok: false, message: `${model} isn't available on this ${name(provider)} account. Pick another model in Settings > Integrations.` };
   return { ok: false, message: `${name(provider)} couldn't answer just now. Try again.` };
