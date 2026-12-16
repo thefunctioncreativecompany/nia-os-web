@@ -20,7 +20,7 @@ const name = (p: AiProvider) => AI_PROVIDERS[p].name;
 type RawModel = { id: string; name?: string; created?: number; methods?: string[] };
 
 const OPENAI_SKIP = /(audio|realtime|transcribe|tts|image|search|instruct|codex|embedding|moderation|dall-e|whisper|davinci|babbage|\d{4}-\d{2}-\d{2}|-\d{4}$)/;
-const GEMINI_SKIP = /(embedding|tts|image|audio|live|aqa|learnlm|gemma|imagen|veo|-exp|computer-use|robotics)/;
+const GEMINI_SKIP = /(embedding|tts|image|audio|live|aqa|learnlm|gemma|imagen|veo|-exp|computer-use|robotics|transcribe|banana|customtools)/;
 
 const geminiVersion = (id: string) => Number(/gemini-(\d+(?:\.\d+)?)/.exec(id)?.[1] ?? 0);
 
@@ -44,12 +44,82 @@ export function pickModels(provider: AiProvider, raw: RawModel[]): AiModel[] {
     .map((m) => ({ id: m.id, name: m.name || m.id }));
 }
 
-/** The model a new connection starts on: a strong, everyday one (the owner can change it). */
-export function defaultModel(provider: AiProvider, models: AiModel[]): string | null {
-  const find = (re: RegExp) => models.find((m) => re.test(m.id))?.id;
-  if (provider === "claude") return find(/sonnet/) ?? models[0]?.id ?? null;
-  if (provider === "openai") return find(/^gpt-\d+(\.\d+)?$/) ?? find(/^gpt-/) ?? models[0]?.id ?? null;
-  return find(/^gemini-[\d.]+-pro$/) ?? find(/pro/) ?? models[0]?.id ?? null;
+/** The models to try for a new connection, best first: a strong, everyday one. Gemini starts on
+ * Flash-Lite: Google's free tier includes it (Pro needs billing), and under load it answers a
+ * meeting in seconds where Flash took minutes (tested 2026-12-16). */
+export function modelOrder(provider: AiProvider, models: AiModel[]): string[] {
+  const ids = models.map((m) => m.id);
+  const first = (tests: ((id: string) => boolean)[]) => [...new Set([...tests.flatMap((t) => ids.filter(t)), ...ids])];
+  if (provider === "claude") return first([(id) => /sonnet/.test(id)]);
+  if (provider === "openai") return first([(id) => /^gpt-\d+(\.\d+)?$/.test(id), (id) => /^gpt-/.test(id)]);
+  return first([(id) => /flash-lite/.test(id) && !/preview/.test(id), (id) => /flash/.test(id) && !/preview/.test(id), (id) => /flash/.test(id)]);
+}
+
+/** The model a new connection starts on, before it's tried (the owner can change it). */
+export const defaultModel = (provider: AiProvider, models: AiModel[]): string | null => modelOrder(provider, models)[0] ?? null;
+
+/** Asks a model for one tiny answer, to see that this key can use it (a provider lists models a
+ * key can't use: retired ones, or ones its plan doesn't include). */
+export async function probeModel(provider: AiProvider, key: string, model: string): Promise<{ ok: true } | (AiFailure & { status: number; detail: string })> {
+  try {
+    const signal = AbortSignal.timeout(20_000);
+    let res: Response;
+    if (provider === "claude")
+      res = await fetch("https://api.anthropic.com/v1/messages", {
+        method: "POST",
+        signal,
+        headers: { "x-api-key": key, "anthropic-version": "2023-06-01", "content-type": "application/json" },
+        body: JSON.stringify({ model, max_tokens: 1, messages: [{ role: "user", content: "Hi" }] }),
+      });
+    else if (provider === "openai")
+      res = await fetch("https://api.openai.com/v1/chat/completions", {
+        method: "POST",
+        signal,
+        headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
+        body: JSON.stringify({ model, max_completion_tokens: 64, messages: [{ role: "user", content: "Hi" }] }),
+      });
+    else
+      res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`, {
+        method: "POST",
+        signal,
+        headers: { "x-goog-api-key": key, "Content-Type": "application/json" },
+        body: JSON.stringify({ contents: [{ role: "user", parts: [{ text: "Hi" }] }], generationConfig: { maxOutputTokens: 8 } }),
+      });
+    if (res.ok) return { ok: true };
+    const body = (await res.json().catch(() => ({}))) as { error?: { message?: string } };
+    const detail = body.error?.message ?? "";
+    return { ...failure(provider, res.status, detail, model), status: res.status, detail };
+  } catch {
+    return { ok: false, message: `${name(provider)} didn't answer. Try again in a minute.`, status: 0, detail: "" };
+  }
+}
+
+const noCredit = (detail: string) => /credit balance|billing|insufficient_quota|quota/i.test(detail);
+const busy = (status: number, detail: string) => status === 503 || status === 529 || /high demand|overloaded/i.test(detail);
+
+/**
+ * The model a new connection starts on: the first in modelOrder that answers. An account with no
+ * credit yet still connects (on the first choice), with a warning: the key itself is fine.
+ */
+export async function pickWorkingModel(provider: AiProvider, key: string, models: AiModel[]): Promise<{ ok: true; model: string; warning?: string } | AiFailure> {
+  const order = modelOrder(provider, models).slice(0, 6);
+  let last: AiFailure | null = null;
+  let creditOnly = true;
+  let fallback: string | null = null;
+  let busyOne: string | null = null;
+  for (const model of order) {
+    const tried = await probeModel(provider, key, model);
+    if (tried.ok) return { ok: true, model };
+    last = tried;
+    // Busy now, retired or not included: try the next (a busy one is kept in case all are).
+    if (busy(tried.status, tried.detail)) busyOne ??= model;
+    else if (noCredit(tried.detail)) fallback ??= model;
+    else creditOnly = false;
+  }
+  if (busyOne) return { ok: true, model: busyOne };
+  if (fallback && creditOnly) return { ok: true, model: fallback, warning: `Connected. Add credit to your ${name(provider)} account before using it.` };
+  if (fallback) return { ok: true, model: fallback, warning: last?.message };
+  return last ?? { ok: false, message: `This ${name(provider)} key can't use any models Nia works with.` };
 }
 
 const keyProblem = (p: AiProvider) => `${name(p)} didn't accept that key. Check you copied all of it.`;
@@ -114,6 +184,14 @@ export async function projectAi(projectId: string, userId: string): Promise<{ re
 
 // ——— Asking for an answer ———
 
+/** A busy provider (503, 529) is asked once more after a short wait. */
+async function retryBusy(send: () => Promise<Response>): Promise<Response> {
+  const res = await send();
+  if (res.status !== 503 && res.status !== 529) return res;
+  await new Promise((r) => setTimeout(r, 1500));
+  return send();
+}
+
 /** Gemini's schema support is narrower: leave out what it may refuse (the answer is checked after). */
 function forGemini(schema: unknown): unknown {
   if (Array.isArray(schema)) return schema.map(forGemini);
@@ -125,10 +203,14 @@ function forGemini(schema: unknown): unknown {
 
 export function failure(provider: AiProvider, status: number, detail: string, model: string): AiFailure {
   if (status === 401 || status === 403) return { ok: false, message: `The workspace's ${name(provider)} key stopped working. The owner can connect it again in Settings > Integrations.` };
+  if (busy(status, detail)) return { ok: false, message: `${name(provider)} is busy right now. Try again in a minute.` };
+  // Gemini's free tier leaves out some models (Pro) and has a daily limit.
+  if (provider === "gemini" && status === 429)
+    return { ok: false, message: `${model} isn't in your Gemini free allowance, or today's limit is used up. Pick a Flash model in Settings > Integrations, or turn on billing in Google AI Studio.` };
   // Claude answers 400 "Your credit balance is too low…"; OpenAI 429 insufficient_quota.
-  if (/credit balance|billing|insufficient_quota|quota/i.test(detail)) return { ok: false, message: `The workspace's ${name(provider)} account has no credit. Add credit to it with ${name(provider)}, then try again.` };
+  if (noCredit(detail)) return { ok: false, message: `The workspace's ${name(provider)} account has no credit. Add credit to it with ${name(provider)}, then try again.` };
   if (status === 402 || status === 429) return { ok: false, message: `The workspace's ${name(provider)} account is out of credit or busy. Check it, then try again.` };
-  if (status === 404 || (status === 400 && /model/i.test(detail))) return { ok: false, message: `${model} isn't available on this ${name(provider)} account. Pick another model in Settings > Integrations.` };
+  if (status === 404 || (status === 400 && /model/i.test(detail))) return { ok: false, message: `${model} isn't available on this ${name(provider)} account (it may have been retired). Pick another model in Settings > Integrations.` };
   return { ok: false, message: `${name(provider)} couldn't answer just now. Try again.` };
 }
 
@@ -158,7 +240,7 @@ export async function generateJson(
       if (response.stop_reason === "max_tokens") return tooLong;
       text = response.content.flatMap((b) => (b.type === "text" ? [b.text] : [])).join("");
     } else if (provider === "openai") {
-      const res = await fetch("https://api.openai.com/v1/chat/completions", {
+      const res = await retryBusy(() => fetch("https://api.openai.com/v1/chat/completions", {
         method: "POST",
         headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
         signal: AbortSignal.timeout(180_000),
@@ -171,7 +253,7 @@ export async function generateJson(
             { role: "user", content: prompt },
           ],
         }),
-      });
+      }));
       const body = (await res.json().catch(() => ({}))) as { error?: { message?: string }; choices?: { finish_reason?: string; message?: { content?: string | null; refusal?: string | null } }[] };
       if (!res.ok) return failure(provider, res.status, body.error?.message ?? "", model);
       const choice = body.choices?.[0];
@@ -179,7 +261,7 @@ export async function generateJson(
       if (choice?.finish_reason === "length") return tooLong;
       text = choice?.message?.content ?? "";
     } else {
-      const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`, {
+      const res = await retryBusy(() => fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`, {
         method: "POST",
         headers: { "x-goog-api-key": key, "Content-Type": "application/json" },
         signal: AbortSignal.timeout(180_000),
@@ -188,7 +270,7 @@ export async function generateJson(
           contents: [{ role: "user", parts: [{ text: prompt }] }],
           generationConfig: { maxOutputTokens: maxTokens, responseMimeType: "application/json", responseJsonSchema: forGemini(schema) },
         }),
-      });
+      }));
       const body = (await res.json().catch(() => ({}))) as {
         error?: { message?: string };
         promptFeedback?: { blockReason?: string };
