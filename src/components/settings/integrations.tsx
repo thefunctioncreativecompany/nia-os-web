@@ -106,7 +106,8 @@ function ConnectForm({ workspaceId, start, onCancel, onDone }: { workspaceId: st
     setBusy(false);
     if (!result.ok) return setProblem(result.message);
     setKey("");
-    toast.success(`${p.name} connected`);
+    if (result.warning) toast.warning(result.warning);
+    else toast.success(`${p.name} connected`);
     onDone();
     router.refresh();
   };

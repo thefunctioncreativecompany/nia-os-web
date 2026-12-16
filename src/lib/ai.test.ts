@@ -40,7 +40,15 @@ describe("AI accounts: which models a key offers", () => {
       { id: "imagen-4.0-generate-001", methods: ["predict"] },
     ]);
     expect(models.map((m) => m.id)).toEqual(["gemini-3-pro", "gemini-3-pro-preview", "gemini-2.5-flash"]);
-    expect(defaultModel("gemini", models)).toBe("gemini-3-pro");
+    // Flash first: Google's free tier includes it, not Pro.
+    expect(defaultModel("gemini", models)).toBe("gemini-2.5-flash");
+    expect(defaultModel("gemini", [...models, { id: "gemini-2.5-flash-lite", name: "Lite" }])).toBe("gemini-2.5-flash-lite");
+  });
+
+  it("tries Gemini's Flash-Lite models first, then Flash", async () => {
+    const { modelOrder } = await import("./ai");
+    const ids = ["gemini-4-argon", "gemini-3.8-flash", "gemini-3.5-flash-lite", "gemini-3.7-flash", "gemini-3-flash-preview"].map((id) => ({ id, name: id }));
+    expect(modelOrder("gemini", ids).slice(0, 4)).toEqual(["gemini-3.5-flash-lite", "gemini-3.8-flash", "gemini-3.7-flash", "gemini-3-flash-preview"]);
   });
 
   it("no models, no default", () => {
@@ -53,6 +61,10 @@ describe("AI accounts: explaining a failed answer", async () => {
   it("says plainly when the account has no credit", () => {
     expect(failure("claude", 400, "Your credit balance is too low to access the Anthropic API.", "claude-sonnet-5-5").message).toContain("has no credit");
     expect(failure("openai", 429, "You exceeded your current quota", "gpt-5.2").message).toContain("has no credit");
+  });
+  it("explains Gemini's free tier and busy models", () => {
+    expect(failure("gemini", 429, "You exceeded your current quota", "gemini-4-carbon").message).toContain("free allowance");
+    expect(failure("gemini", 503, "This model is currently experiencing high demand.", "gemini-3.8-flash").message).toContain("busy");
   });
   it("tells a broken key from a missing model", () => {
     expect(failure("gemini", 403, "", "gemini-3-pro").message).toContain("stopped working");
