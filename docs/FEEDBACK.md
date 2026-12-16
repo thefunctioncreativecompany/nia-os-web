@@ -30,6 +30,7 @@ Status: ⬜ logged, not started · 🔍 being studied · 🔄 in progress · ✅
 | MN3 | AI suggests production notes for Explore from the project's meetings and documents | Meetings already use Claude for suggestions (`features/meetings/propose.ts`) | ⬜ After AI1 |
 | MN4 | "Where do reviewers review?": a clear workflow | Reviewers weren't told, and nothing linked to /explore/review | ✅ Notification, Review in the profile menu, decide on the page (2026-12-15) |
 | AI1 | "For AI features, users can connect their own LLM accounts so they use their own credits; Nia just simplifies the workflow/integration" | Every AI call uses Nia's own `ANTHROPIC_API_KEY` today (Meetings) | ✅ Built 2026-12-15: Settings → Integrations, the workspace connects a Claude, OpenAI or Gemini API key; Meetings suggestions run on it, and ask to connect first (`20261221000000_ai_connections.sql`) |
+| AG1 | An agent setup guide for Nia, like Notion's (developers.notion.com/prompts/setup): "build a similar setup and documentation for Nia after we've built and tested the product" | Notion's page is written for an AI agent to read: connect the MCP, paste short custom instructions, a daily check, approval before any change, a version number and changelog | ⬜ Later, once the product is built and tested. Needs a Nia MCP server (projects, call sheets, schedule) first |
 
 ---
 
