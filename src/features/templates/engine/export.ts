@@ -159,15 +159,15 @@ export async function toWord(schema: TemplateSchema, data: SectionValue[], brand
 
 // The brand in PDF terms (jsPDF takes colours as numbers, so these mirror the light theme's
 // tokens): foreground, muted-foreground, border, nia-panel and Nia Blue from globals.css.
-const INK: [number, number, number] = [31, 31, 31];
-const MUTED: [number, number, number] = [107, 107, 107];
-const RULE: [number, number, number] = [226, 226, 226];
-const PANEL: [number, number, number] = [248, 248, 248];
-const BLUE: [number, number, number] = [0, 95, 184];
+export const INK: [number, number, number] = [31, 31, 31];
+export const MUTED: [number, number, number] = [107, 107, 107];
+export const RULE: [number, number, number] = [226, 226, 226];
+export const PANEL: [number, number, number] = [248, 248, 248];
+export const BLUE: [number, number, number] = [0, 95, 184];
 
 // Fetched once per visit: the live preview builds the PDF every time the document changes.
 const fonts = new Map<string, Promise<string>>();
-function fontData(file: string) {
+export function fontData(file: string) {
   if (!fonts.has(file)) {
     const loading = (async () => {
       const bytes = new Uint8Array(await (await fetch(`/fonts/${file}`)).arrayBuffer());

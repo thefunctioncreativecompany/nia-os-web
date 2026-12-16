@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { toast } from "sonner";
 
@@ -112,7 +113,12 @@ function ConnectForm({ workspaceId, start, onCancel, onDone }: { workspaceId: st
 
   return (
     <form onSubmit={submit} className="flex flex-col gap-5">
-      <p className="text-sm text-muted-foreground">Nia&apos;s AI runs on your workspace&apos;s own account and uses its credits.</p>
+      <p className="text-sm text-muted-foreground">
+        Nia&apos;s AI runs on your workspace&apos;s own account and uses its credits.{" "}
+        <Link href="/help/ai" className="font-medium text-foreground underline underline-offset-2">
+          How to set it up
+        </Link>
+      </p>
       <div role="radiogroup" aria-label="Provider" className="grid grid-cols-1 gap-3 sm:grid-cols-3">
         {AI_PROVIDER_IDS.map((id) => (
           <button
