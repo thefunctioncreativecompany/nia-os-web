@@ -3,7 +3,7 @@
 import { useDeferredValue, useEffect, useId, useMemo, useRef, useState } from "react";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
-import { Clapperboard, Compass, FileAudio, FileImage, FileText, FileVideo, Hash, History, LayoutTemplate, Lightbulb, Megaphone, Search, X, type LucideIcon } from "lucide-react";
+import { Clapperboard, Compass, FileAudio, FileImage, FileText, FileVideo, Hash, History, LayoutTemplate, LifeBuoy, Lightbulb, Megaphone, Search, X, type LucideIcon } from "lucide-react";
 
 import { cn } from "@/lib/utils";
 import { completions, correctQuery, matchesAll, norm, recentSearches, rememberSearch, vocabularyOf, wordsOf } from "@/lib/search";
@@ -29,7 +29,7 @@ import { ICPS, WORKFLOWS } from "@/features/workflows/workflows";
 import { servedSized } from "@/lib/served-sized";
 import { plainText } from "@/lib/rich-text";
 
-type Kind = "project" | "document" | "file" | "template" | "explore" | "pr";
+type Kind = "project" | "document" | "file" | "template" | "explore" | "pr" | "help";
 type Filter = "all" | Kind;
 
 type Result = {
@@ -65,6 +65,11 @@ const GROUPS: { kind: Kind; label: string; Icon: LucideIcon }[] = [
   { kind: "template", label: "Templates", Icon: LayoutTemplate },
   { kind: "explore", label: "Explore", Icon: Compass },
   { kind: "pr", label: "PR", Icon: Megaphone },
+  { kind: "help", label: "Help", Icon: LifeBuoy },
+];
+// Help pages, for everyone.
+const HELP_PAGES: Result[] = [
+  { key: "help:ai", kind: "help", title: "Get started with AI", meta: "Help · Connect Claude, OpenAI or Gemini", words: "help ai claude openai chatgpt gemini api key credits connect integrations setup suggestions meeting notes prompts tutorial", href: "/help/ai" },
 ];
 // PR's pages, for people with the PR directory (the navbar's PR tab shows for them too).
 const PR_PAGES: Result[] = [
@@ -260,6 +265,7 @@ async function load(): Promise<Result[]> {
     })),
     // Explore's cast & crew come from the name lookup as people type (personResults), all of them.
     ...(pr ? PR_PAGES : []),
+    ...HELP_PAGES,
   ];
   cache = { at: Date.now(), results };
   return results;
@@ -360,7 +366,7 @@ export function GlobalSearch({ open, onOpenChange, idea = null }: { open: boolea
   const typed = wordsOf(deferred);
   const { groups, counts, words, corrected } = useMemo(() => {
     const find = (words: string[]) => {
-      const counts: Record<Kind, number> = { project: 0, document: 0, file: 0, template: 0, explore: 0, pr: 0 };
+      const counts: Record<Kind, number> = { project: 0, document: 0, file: 0, template: 0, explore: 0, pr: 0, help: 0 };
       const byKind = new Map<Kind, { r: Result; s: number }[]>();
       // The people found by name, and when the search is one person's name, their titles with them.
       const people = names && words.length ? personResults(names) : [];
@@ -652,7 +658,7 @@ function Preview({ result: r, now, onOpen }: { result: Result; now: number; onOp
   const picture = useFilePicture(r.file);
   const code = r.document?.code ?? r.template?.code ?? null;
   const miniature = useMiniature(code);
-  const label = { project: "Open project", document: r.meeting ? "Open meeting" : "Open document", file: "Open in project", template: r.workflow ? "Start workflow" : r.template?.ready ? "Use template" : "Preview template", explore: "Open", pr: "Open" }[r.kind];
+  const label = { project: "Open project", document: r.meeting ? "Open meeting" : "Open document", file: "Open in project", template: r.workflow ? "Start workflow" : r.template?.ready ? "Use template" : "Preview template", explore: "Open", pr: "Open", help: "Open" }[r.kind];
 
   return (
     <div className="flex flex-col gap-5">
