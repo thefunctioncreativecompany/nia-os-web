@@ -83,6 +83,13 @@ Everything else waits until Ika says so.
   handled them) and `/pr/events/series/[id]`; a workspace's plan for an event (interested, RSVP sent,
   attending, attended).
 - [ ] P3.1 ★ Pipeline · P3.3 ★ Year ahead · P3.4 ★ Brand signals · P3.5 ★ Brand profile. Parked.
+- [ ] **P3.6 Awards and festivals calendar** (Ika, 2026-12-14, saved for later; inspired by
+  imdb.com/event/all). The big award shows and festivals as dated events in their own group on
+  Events, marked as loaded by Nia so they stay apart from what members share (TP1). Keep it short
+  (about 30–60 events a PR team plans around). Ika to choose the scope: major awards only, festivals
+  too, African festivals and awards as well. Never copy from IMDb (its terms forbid it; decisions.md
+  2026-10): dates and names from Wikidata and each event's own site, with a link out to its IMDb page.
+  Pairs with P3.3 Year ahead. Check against Talia's feedback before building.
 
 ## Step P4 — Campaigns, pitches and coverage (parked)
 
