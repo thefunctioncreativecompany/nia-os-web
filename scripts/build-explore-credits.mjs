@@ -9,6 +9,7 @@
 //   node scripts/build-explore-credits.mjs            (only titles not done yet)
 //   node scripts/build-explore-credits.mjs --all      (everything again)
 import { readFile, writeFile } from "node:fs/promises";
+import { applyCheckedCredits } from "./apply-checked-credits.mjs";
 
 const UA = "NiaOS/1.0 (nia@niatechnologies.co)";
 const CREDITS = "src/features/explore/film-credits.json";
@@ -90,7 +91,8 @@ const strip = (html) => (html ?? "").replace(/<[^>]+>/g, "").replace(/\s+/g, " "
 const all = process.argv.includes("--all");
 const credits = all ? {} : JSON.parse(await readFile(CREDITS, "utf8").catch(() => "{}"));
 const people = all ? {} : JSON.parse(await readFile(PEOPLE, "utf8").catch(() => "{}"));
-const todo = titles.filter((t) => !credits[t.slug]);
+// A title with only hand-checked people (no Wikidata item yet) is looked up again.
+const todo = titles.filter((t) => !credits[t.slug]?.qid);
 console.log(`${todo.length} of ${titles.length} titles to read`);
 
 // 1. Each title's Wikidata item: by its IMDb id or Wikipedia page, else a search.
@@ -211,3 +213,5 @@ await writeFile(PEOPLE, JSON.stringify(sorted(people), null, 1) + "\n");
 const withPeople = Object.values(credits).filter((c) => c.people.length).length;
 const photos = Object.values(people).filter((p) => p.photo).length;
 console.log(`${withPeople} titles with cast & crew; ${Object.keys(people).length} people, ${photos} with a Commons photo`);
+// 6. People checked by hand where Wikidata is missing them (scripts/explore-credits-checked.json).
+await applyCheckedCredits();

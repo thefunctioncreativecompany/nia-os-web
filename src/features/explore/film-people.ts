@@ -13,7 +13,7 @@ type FilmPerson = { name: string; photo?: CommonsPhoto };
 type CreditRow = { id: string; role: string; character?: string };
 
 const PEOPLE = filmPeople as Record<string, FilmPerson>;
-const CREDITS = credits as Record<string, { qid: string; people: CreditRow[] }>;
+const CREDITS = credits as Record<string, { qid: string | null; people: CreditRow[] }>;
 
 const slugify = (s: string) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 80).replace(/-$/, "");
 

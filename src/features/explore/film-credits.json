@@ -12814,6 +12814,16 @@
   "qid": "Q104609892",
   "people": []
  },
+ "how-to-ruin-love": {
+  "qid": null,
+  "people": [
+   {
+    "id": "Q136656981",
+    "role": "Cast",
+    "character": "Zoleka"
+   }
+  ]
+ },
  "hulk": {
   "qid": "Q696042",
   "people": [
@@ -23345,6 +23355,11 @@
     "id": "Q109326144",
     "role": "Cast",
     "character": "Zwide kaLanga"
+   },
+   {
+    "id": "Q136656981",
+    "role": "Cast",
+    "character": "Mkabi"
    }
   ]
  },
