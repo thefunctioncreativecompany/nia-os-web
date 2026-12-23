@@ -1,9 +1,9 @@
-// Credits from TMDB where Wikidata is thin (2026-12-23): pages say where credits come from, TMDB
-// adds nobody twice, and brings no photos (pictures of people only with consent).
+// Credits from TMDB where Wikidata is thin (2026-12-23): pages say where credits and photos come
+// from, TMDB adds nobody twice, and every photo is credited.
 import { describe, expect, test } from "vitest";
 import credits from "./film-credits.json";
 import filmPeople from "./film-people.json";
-import { creditSources, filmCastAndCrew } from "./film-people";
+import { creditSources, filmCastAndCrew, photoSources } from "./film-people";
 import { creditNote, creditsFrom } from "@/components/nia/cast-crew-row";
 
 type Row = { id: string; role: string; from?: string };
@@ -16,7 +16,8 @@ describe("where credits come from", () => {
     expect(creditsFrom(["wikidata", "tmdb"])).toBe("Credits from Wikidata and TMDB.");
     expect(creditsFrom([])).toBe("");
     expect(creditNote(["tmdb"])).toBe("Credits from TMDB. Photos from Wikimedia Commons, credited on each person’s page.");
-    expect(creditNote([])).toBe("Photos from Wikimedia Commons, credited on each person’s page.");
+    expect(creditNote([], ["commons", "tmdb"])).toBe("Photos from Wikimedia Commons and TMDB, credited on each person’s page.");
+    expect(creditNote(["wikidata"], [])).toBe("Credits from Wikidata.");
   });
   test("a title Wikidata had no cast for now has TMDB's", () => {
     expect(creditSources("blood-and-water")).toEqual(["tmdb"]);
@@ -28,10 +29,19 @@ describe("where credits come from", () => {
 });
 
 describe("TMDB's people", () => {
-  test("bring no photos", () => {
-    const onlyTmdb = new Set(Object.values(CREDITS).flatMap((e) => e.people.filter((r) => r.from === "tmdb").map((r) => r.id)));
-    const wikidataToo = new Set(Object.values(CREDITS).flatMap((e) => e.people.filter((r) => !r.from).map((r) => r.id)));
-    for (const id of onlyTmdb) if (!wikidataToo.has(id)) expect(PEOPLE[id]?.photo, id).toBeUndefined();
+  test("photos are Commons or TMDB, each credited", () => {
+    for (const [id, p] of Object.entries(PEOPLE) as [string, { photo?: { src: string; page: string; author: string; source?: string } }][]) {
+      if (!p.photo) continue;
+      if (p.photo.source === "tmdb") expect(p.photo.src, id).toMatch(/^https:\/\/image\.tmdb\.org\/t\/p\/w185\//);
+      else expect(p.photo.src, id).toMatch(/^https:\/\/upload\.wikimedia\.org\//);
+      expect(p.photo.page && p.photo.author, id).toBeTruthy();
+    }
+  });
+  test("a title's photo sources are what its people have", () => {
+    for (const slug of Object.keys(CREDITS)) {
+      const has = (s: string) => CREDITS[slug].people.some((r) => PEOPLE[r.id]?.photo && ((PEOPLE[r.id].photo as { source?: string }).source ?? "commons") === s);
+      expect(photoSources(slug), slug).toEqual((["commons", "tmdb"] as const).filter(has));
+    }
   });
   test("are never someone already on the title under another id", () => {
     for (const [slug, e] of Object.entries(CREDITS)) {

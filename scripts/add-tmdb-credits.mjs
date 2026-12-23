@@ -8,12 +8,16 @@
 // the names agree), else a search that finds exactly one film or series with the same name (and
 // year, when known).
 // Each person is matched to someone already on Explore, so nobody shows twice: by the Wikidata id
-// TMDB gives, then by the TMDB ids in explore-credits-checked.json, then by the same name. No
-// TMDB photos (pictures of people only with consent: Commons photos or initials).
+// TMDB gives, then by the TMDB ids in explore-credits-checked.json, then by the same name.
+//
+// Photos (Ika, 2026-12-23: "profile pictures from TMDB are acceptable"): someone without a free
+// Commons photo gets their TMDB profile photo, credited to TMDB on their page. addTmdbPhotos also
+// finds them for film people already on Explore, by their TMDB or Wikidata id.
 //
 // build-explore-credits.mjs runs it after every build. On its own (needs TMDB_API_KEY):
 //   node --env-file=.env.local scripts/add-tmdb-credits.mjs           (titles not looked up yet)
-//   node --env-file=.env.local scripts/add-tmdb-credits.mjs --again   (every thin title again)
+//   node --env-file=.env.local scripts/add-tmdb-credits.mjs --again   (every thin title, and
+//                                                                       everyone without a photo, again)
 import { readFile, writeFile } from "node:fs/promises";
 import { exploreTitles } from "./explore-titles.mjs";
 
@@ -46,14 +50,15 @@ const SKIP = new Set([
 
 const plain = (s) => (s ?? "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
 
-export async function addTmdbCredits({ again = false } = {}) {
+// TMDB's API, or null without a key.
+function tmdbClient() {
   const KEY = process.env.TMDB_API_KEY;
   if (!KEY) {
-    console.log("TMDB credits skipped: needs TMDB_API_KEY (node --env-file=.env.local …)");
-    return;
+    console.log("TMDB skipped: needs TMDB_API_KEY (node --env-file=.env.local …)");
+    return null;
   }
   const bearer = KEY.length > 40;
-  async function tmdb(path, tries = 4) {
+  return async function tmdb(path, tries = 4) {
     const url = `https://api.themoviedb.org/3${path}${path.includes("?") ? "&" : "?"}${bearer ? "" : `api_key=${KEY}`}`;
     for (let i = 0; i < tries; i++) {
       const r = await fetch(url, { headers: bearer ? { Authorization: `Bearer ${KEY}` } : {}, signal: AbortSignal.timeout(30000) }).catch(() => null);
@@ -65,7 +70,15 @@ export async function addTmdbCredits({ again = false } = {}) {
       await sleep(1500 * (i + 1));
     }
     return null;
-  }
+  };
+}
+
+/** A TMDB profile photo, in the shape Commons photos have (film-people.ts), credited to TMDB. */
+const tmdbPhoto = (tmdbId, path) => ({ src: `https://image.tmdb.org/t/p/w185${path}`, page: `https://www.themoviedb.org/person/${tmdbId}`, author: "TMDB", licence: "TMDB", source: "tmdb" });
+
+export async function addTmdbCredits({ again = false } = {}) {
+  const tmdb = tmdbClient();
+  if (!tmdb) return;
 
   const credits = JSON.parse(await readFile(CREDITS, "utf8"));
   const people = JSON.parse(await readFile(PEOPLE, "utf8"));
@@ -89,6 +102,7 @@ export async function addTmdbCredits({ again = false } = {}) {
       byName.set(plain(tp.name), [...sameName, id]);
     }
     people[id].tmdb ??= tp.id;
+    if (!people[id].photo && tp.profile_path) people[id].photo = tmdbPhoto(tp.id, tp.profile_path);
     byTmdb.set(tp.id, id);
     return id;
   }
@@ -206,4 +220,53 @@ export async function addTmdbCredits({ again = false } = {}) {
   console.log(`TMDB: ${matched} of ${todo.length} titles matched, ${added} credits added`);
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) await addTmdbCredits({ again: process.argv.includes("--again") });
+/** TMDB profile photos for film people with no Commons photo: by their TMDB id, else their
+ * Wikidata id. Someone TMDB has no photo of is marked (`tmdbPhoto: false`) and asked again only
+ * with --again. A Commons photo always wins. */
+export async function addTmdbPhotos({ again = false } = {}) {
+  const tmdb = tmdbClient();
+  if (!tmdb) return;
+  const people = JSON.parse(await readFile(PEOPLE, "utf8"));
+  // People checked by hand carry their TMDB id in explore-credits-checked.json.
+  const checked = JSON.parse(await readFile(CHECKED, "utf8"));
+  for (const [id, c] of Object.entries(checked.people)) {
+    const alias = [c.tmdb ?? []].flat()[0];
+    if (people[id] && alias && !people[id].tmdb) {
+      people[id].tmdb = alias;
+      delete people[id].tmdbPhoto;
+    }
+  }
+  const todo = Object.entries(people).filter(([id, p]) => !p.photo && (again || p.tmdbPhoto !== false) && (p.tmdb || /^Q\d+$/.test(id)));
+  console.log(`TMDB photos: ${todo.length} people to look up`);
+  let found = 0;
+  // A few at a time: thousands of people, and TMDB allows about forty requests a second.
+  for (let i = 0; i < todo.length; i += 6) {
+    await Promise.all(
+      todo.slice(i, i + 6).map(async ([id, p]) => {
+        let tmdbId = p.tmdb ?? null;
+        let path = null;
+        if (tmdbId) path = (await tmdb(`/person/${tmdbId}`))?.profile_path ?? null;
+        else {
+          const hit = (await tmdb(`/find/${id}?external_source=wikidata_id`))?.person_results?.[0];
+          if (hit) [tmdbId, path] = [hit.id, hit.profile_path ?? null];
+        }
+        if (tmdbId) p.tmdb = tmdbId;
+        if (path) {
+          p.photo = tmdbPhoto(tmdbId, path);
+          delete p.tmdbPhoto;
+          found += 1;
+        } else p.tmdbPhoto = false;
+      }),
+    );
+    if (i % 600 === 0) console.log(`  ${i} of ${todo.length}`);
+  }
+  const sorted = (o) => Object.fromEntries(Object.entries(o).sort(([a], [b]) => a.localeCompare(b)));
+  await writeFile(PEOPLE, JSON.stringify(sorted(people), null, 1) + "\n");
+  console.log(`TMDB photos: ${found} added`);
+}
+
+if (import.meta.url === `file://${process.argv[1]}`) {
+  const again = process.argv.includes("--again");
+  await addTmdbCredits({ again });
+  await addTmdbPhotos({ again });
+}

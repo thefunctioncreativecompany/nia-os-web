@@ -1601,3 +1601,11 @@ onboarding's Import profile and Follow creators describe features removed in the
   `scripts/explore-credits-checked.json`, or the same name, so nobody shows twice. No TMDB photos
   (Commons or initials). Rows say where they come from (`from`), and the Cast & Crew note and
   person pages name the databases ("Credits from Wikidata and TMDB."). Titles with cast: 453 → 519.
+- (2026-12-23) TMDB profile photos for film people (Ika: "profile pictures from TMDB are
+  acceptable"). A film person's picture is their Commons photo, else their TMDB profile photo,
+  else initials. `addTmdbPhotos` (in `scripts/add-tmdb-credits.mjs`, run by the credits build)
+  finds them by TMDB or Wikidata id; a Commons photo always wins. TMDB photos load straight from
+  image.tmdb.org at the size shown (185 wide in rows, 632 high on person pages), so Vercel's
+  resizer isn't used. The person page credits "Photo: TMDB" and the Cast & Crew note names
+  TMDB when a title shows its photos. Nia users and creators keep initials until they choose a
+  picture.

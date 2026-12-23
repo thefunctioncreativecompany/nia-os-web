@@ -128,8 +128,8 @@ changing it. The master list of what's shipped, open, fed back and planned is
   bottom left opens Explore all from anywhere on desktop.
 - Cast & crew: one directory per workspace (`people`, `cast_crew`); Explore rows use one standard
   format (`credit-format.ts`), top 10 free, the full list on paid plans.
-- Pictures of people only with consent: initials by default; Commons photos for film people,
-  credited.
+- Pictures of people only with consent: initials by default; film people get their Commons
+  photo, else their TMDB profile photo (Ika, 2026-12-23), credited on their page.
 - Delete and minimise non-essentials: removed features live in git tags (`parked-2026-11-02`),
   not behind switches.
 
