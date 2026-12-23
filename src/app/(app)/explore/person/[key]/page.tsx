@@ -5,7 +5,7 @@ import { ArrowUpRight } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
-import { CastCrewRow, PersonPicture } from "@/components/nia/cast-crew-row";
+import { CastCrewRow, PersonPicture, creditsFrom } from "@/components/nia/cast-crew-row";
 import { ScrollRow } from "@/components/nia/scroll-row";
 import { ExploreCard, cardSpan } from "@/components/explore/title-card";
 import { exploreHome } from "@/features/explore/made-in-africa";
@@ -78,7 +78,7 @@ async function PersonPage({ params }: Pick<PageProps<"/explore/person/[key]">, "
             </Button>
           )}
           <p className="text-caption text-muted-foreground">
-            {person.source === "wikidata" ? "Credits from Wikidata." : "From the credits in each film\u2019s caption. Is this you? Claiming your credit opens soon."}
+            {person.source === "wikidata" ? creditsFrom((["wikidata", "tmdb"] as const).filter((x) => person.sources.includes(x))) : "From the credits in each film\u2019s caption. Is this you? Claiming your credit opens soon."}
           </p>
         </div>
       </header>

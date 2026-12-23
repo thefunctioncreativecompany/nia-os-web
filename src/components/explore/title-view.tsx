@@ -11,7 +11,7 @@ import { Button } from "@/components/ui/button";
 import { ChoicePills } from "@/components/nia/choice-pills";
 import { Comments } from "@/components/nia/comments";
 import { ScrollRow } from "@/components/nia/scroll-row";
-import { CastCrewRow, WIKIDATA_NOTE, type RowPerson } from "@/components/nia/cast-crew-row";
+import { CastCrewRow, type RowPerson } from "@/components/nia/cast-crew-row";
 import { LIBRARY_HREF, categoryViews, coverFor, essentialWhy, isTrailerStill, stillCaption, stillVideoId, wideCoverFor, type CategoryKey, creditTerm, exploreHome, findEntry, sameCategory, titleHref, typeName, type Entry } from "@/features/explore/made-in-africa";
 import { similarItems } from "@/features/explore/match";
 import { ProductionNotes } from "./production-notes";
@@ -45,12 +45,15 @@ export function TitleView({
   entry,
   castCrew = [],
   castTotal = 0,
+  castNote,
   press = null,
   franchise = null,
 }: {
   entry: Entry;
   castCrew?: RowPerson[];
   castTotal?: number;
+  /** Under the Cast & Crew row: where its credits come from (creditNote). */
+  castNote?: string;
   press?: PressCoverage | null;
   /** The franchise this title belongs to (franchises.ts), for the row of its other titles. */
   franchise?: FranchiseRow | null;
@@ -235,7 +238,7 @@ export function TitleView({
         </div>
       </div>
 
-      <CastCrewRow people={castCrew} total={castTotal} viewAll={<CreditsViewAll slug={title.slug} title={title.title} total={castTotal} />} note={WIKIDATA_NOTE} />
+      <CastCrewRow people={castCrew} total={castTotal} viewAll={<CreditsViewAll slug={title.slug} title={title.title} total={castTotal} />} note={castNote} />
 
       {videos.length > 0 && (
         <section aria-labelledby="videos" className="flex flex-col gap-4">

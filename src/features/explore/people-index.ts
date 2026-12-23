@@ -14,6 +14,8 @@ export type Person = {
   photo: CommonsPhoto | null;
   /** Where the credits come from. */
   source: "caption" | "wikidata";
+  /** For film people: the databases their credits come from (none when checked by hand). */
+  sources: ("wikidata" | "tmdb")[];
   /** Their roles, most frequent first ("Director", "DOP"). */
   roles: string[];
   films: { slug: string; title: string; role: string }[];
@@ -50,7 +52,7 @@ function allPeople() {
   for (const film of creatorFilms) {
     for (const m of castAndCrew(film)) {
       const credit = personCredits(film).find((c) => personKey(c) === m.key);
-      const p = people.get(m.key) ?? { key: m.key, name: m.name, handle: credit?.handle ?? null, photo: null, source: "caption" as const, roles: [], films: [] };
+      const p = people.get(m.key) ?? { key: m.key, name: m.name, handle: credit?.handle ?? null, photo: null, source: "caption" as const, sources: [], roles: [], films: [] };
       p.films.push({ slug: film.slug, title: film.title, role: m.role });
       people.set(m.key, p);
     }
@@ -58,8 +60,9 @@ function allPeople() {
   for (const slug of credited()) {
     const item = exploreItem(slug)!;
     for (const m of filmCastAndCrew(slug)) {
-      const p = people.get(m.key) ?? { key: m.key, name: m.name, handle: null, photo: filmPerson(m.wikidata)?.photo ?? null, source: "wikidata" as const, roles: [], films: [] };
+      const p = people.get(m.key) ?? { key: m.key, name: m.name, handle: null, photo: filmPerson(m.wikidata)?.photo ?? null, source: "wikidata" as const, sources: [], roles: [], films: [] };
       p.films.push({ slug, title: item.title, role: m.role });
+      if (m.from !== "checked" && !p.sources.includes(m.from)) p.sources.push(m.from);
       people.set(m.key, p);
     }
   }

@@ -10,8 +10,14 @@ import { ScrollRow } from "@/components/nia/scroll-row";
 // there's no picture (pictures only with the person's say-so, see people.ts). Each opens the
 // person's page. On Explore's creator films, films and series, and (smaller) on projects.
 
+const SOURCE_NAMES = { wikidata: "Wikidata", tmdb: "TMDB" } as const;
+
+/** Where credits come from ("Credits from Wikidata and TMDB."), or nothing for hand-checked ones. */
+export const creditsFrom = (sources: (keyof typeof SOURCE_NAMES)[]) => (sources.length ? `Credits from ${sources.map((s) => SOURCE_NAMES[s]).join(" and ")}.` : "");
+
 /** Under the row on Explore's films and series. */
-export const WIKIDATA_NOTE = "Credits from Wikidata. Photos from Wikimedia Commons, credited on each person\u2019s page.";
+export const creditNote = (sources: (keyof typeof SOURCE_NAMES)[]) =>
+  [creditsFrom(sources), "Photos from Wikimedia Commons, credited on each person\u2019s page."].filter(Boolean).join(" ");
 
 export type RowPerson = { key: string; name: string; role: string; href: string; photo?: string | null };
 

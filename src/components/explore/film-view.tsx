@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { ArrowUpRight } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
-import { CastCrewRow, WIKIDATA_NOTE, type RowPerson } from "@/components/nia/cast-crew-row";
+import { CastCrewRow, type RowPerson } from "@/components/nia/cast-crew-row";
 import { exploreHome } from "@/features/explore/made-in-africa";
 import { filmSlug } from "@/features/explore/items";
 import { recordView } from "@/features/explore/views";
@@ -24,7 +24,7 @@ import { Comments } from "@/components/nia/comments";
 // said, context) full width below. Choosing a press-tour video plays it in the main player. Cast &
 // Crew sits between the two (Ika, 2026-11-01).
 // `press`: this film's press kit, handed in by the page.
-export function FilmView({ filmId, castCrew = [], castTotal = 0, press = null }: { filmId: string; castCrew?: RowPerson[]; castTotal?: number; press?: PressCoverage | null }) {
+export function FilmView({ filmId, castCrew = [], castTotal = 0, castNote, press = null }: { filmId: string; castCrew?: RowPerson[]; castTotal?: number; castNote?: string; press?: PressCoverage | null }) {
   const film = getFilm(filmId);
   const details = getFilmDetails(filmId)!;
   const slug = filmSlug(filmId);
@@ -116,7 +116,7 @@ export function FilmView({ filmId, castCrew = [], castTotal = 0, press = null }:
         </div>
       </div>
 
-      <CastCrewRow people={castCrew} total={castTotal} viewAll={<CreditsViewAll slug={slug} title={film.title} total={castTotal} />} note={WIKIDATA_NOTE} />
+      <CastCrewRow people={castCrew} total={castTotal} viewAll={<CreditsViewAll slug={slug} title={film.title} total={castTotal} />} note={castNote} />
 
       {press && <PressKitSection title={film.title} imdb={details.imdb} press={press} playing={video?.id ?? null} onChoose={choose} />}
 
