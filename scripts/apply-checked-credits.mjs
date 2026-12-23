@@ -1,7 +1,8 @@
 // Adds the hand-checked cast and crew in scripts/explore-credits-checked.json to Explore's credits
 // (film-credits.json, film-people.json): people Wikidata doesn't list on a title yet (2026-12-23:
 // Sive Mabuya found nothing on Explore). Safe to run again: someone already on a title is left as
-// they are. build-explore-credits.mjs runs it after every build; on its own:
+// they are. Rows are marked `from: "checked"`. build-explore-credits.mjs runs it after every
+// build, after Wikidata and TMDB; on its own:
 //   node scripts/apply-checked-credits.mjs
 import { readFile, writeFile } from "node:fs/promises";
 
@@ -21,7 +22,7 @@ export async function applyCheckedCredits() {
       if (entry.people.some((r) => r.id === row.id)) continue;
       // Cast joins the end of the cast, before the crew.
       const at = row.role === "Cast" ? entry.people.findLastIndex((r) => r.role.split(", ").includes("Cast")) + 1 : entry.people.length;
-      entry.people.splice(at, 0, { id: row.id, role: row.role, ...(row.character ? { character: row.character } : {}) });
+      entry.people.splice(at, 0, { id: row.id, role: row.role, ...(row.character ? { character: row.character } : {}), from: "checked" });
       added += 1;
     }
   }

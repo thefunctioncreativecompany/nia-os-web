@@ -1591,3 +1591,13 @@ onboarding's Import profile and Follow creators describe features removed in the
   the owner can change it. Disconnect deletes the row (a key isn't archived). Meetings'
   suggestions now run on the workspace's account; with none, the owner sees "Connect an AI
   account" and others are asked to tell the owner. Design: Claude Design canvas "Settings → AI".
+- (2026-12-23) Explore cast and crew from TMDB where Wikidata is thin (Ika: "can we not fix this
+  through the TMDB API we have connected?", after Sive Mabuya found nothing searching her own
+  name). 70 of Explore's titles listed no cast. `scripts/add-tmdb-credits.mjs` runs after the
+  Wikidata build: each title with fewer than twelve cast is filled to twelve from TMDB, plus key
+  crew roles it has none of. Titles match by IMDb id, else Wikidata id (names must agree: Go! had
+  been matched to StuGo), else a search with exactly one same-name result; The Body is skipped
+  (its ids point at Over Your Dead Body). People match the Wikidata id TMDB gives, the TMDB ids in
+  `scripts/explore-credits-checked.json`, or the same name, so nobody shows twice. No TMDB photos
+  (Commons or initials). Rows say where they come from (`from`), and the Cast & Crew note and
+  person pages name the databases ("Credits from Wikidata and TMDB."). Titles with cast: 453 → 519.

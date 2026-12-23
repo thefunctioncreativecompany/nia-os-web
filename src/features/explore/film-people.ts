@@ -1,5 +1,6 @@
 // Cast & crew of Explore's films and series (Ika, 2026-11-01), from Wikidata
-// (scripts/build-explore-credits.mjs), in the standard format (credit-format.ts). Pictures are free photos on Wikimedia Commons, credited on each
+// (scripts/build-explore-credits.mjs), TMDB where Wikidata is thin (add-tmdb-credits.mjs, 2026-12-23)
+// and a few checked by hand (explore-credits-checked.json), in the standard format (credit-format.ts). Pictures are free photos on Wikimedia Commons, credited on each
 // person's page; everyone else shows initials. Read on the server only: the lists are large.
 
 import credits from "./film-credits.json";
@@ -10,7 +11,9 @@ import { formatCredits, type Credit } from "./credit-format";
 
 export type CommonsPhoto = { src: string; page: string; author: string; licence: string };
 type FilmPerson = { name: string; photo?: CommonsPhoto };
-type CreditRow = { id: string; role: string; character?: string };
+/** Where a credit comes from: Wikidata unless it says otherwise. */
+export type CreditSource = "wikidata" | "tmdb" | "checked";
+type CreditRow = { id: string; role: string; character?: string; from?: Exclude<CreditSource, "wikidata"> };
 
 const PEOPLE = filmPeople as Record<string, FilmPerson>;
 const CREDITS = credits as Record<string, { qid: string | null; people: CreditRow[] }>;
@@ -31,7 +34,7 @@ export function filmPersonKey(wikidata: string) {
   return keys.get(wikidata) ?? wikidata.toLowerCase();
 }
 
-export type FilmCredit = Credit & { wikidata: string };
+export type FilmCredit = Credit & { wikidata: string; from: CreditSource };
 
 /** A title's Cast & Crew (`film-<id>` for press-kit films), in the standard format
  * (credit-format.ts): top credits first. */
@@ -40,10 +43,17 @@ export function filmCastAndCrew(slug: string): FilmCredit[] {
     const p = PEOPLE[r.id];
     if (!p) return [];
     const key = filmPersonKey(r.id);
-    return [{ key, wikidata: r.id, name: p.name, href: personHref(key), photo: p.photo?.src ?? null, roles: r.role.split(", "), character: r.character }];
+    return [{ key, wikidata: r.id, from: r.from ?? ("wikidata" as const), name: p.name, href: personHref(key), photo: p.photo?.src ?? null, roles: r.role.split(", "), character: r.character }];
   });
-  const wikidata = new Map(raw.map((r) => [r.key, r.wikidata]));
-  return formatCredits(raw).map((c) => ({ ...c, wikidata: wikidata.get(c.key)! }));
+  const byKey = new Map(raw.map((r) => [r.key, r]));
+  return formatCredits(raw).map((c) => ({ ...c, wikidata: byKey.get(c.key)!.wikidata, from: byKey.get(c.key)!.from }));
+}
+
+/** The databases a title's credits come from, for the note under its Cast & Crew (hand-checked
+ * credits name none). */
+export function creditSources(slug: string): ("wikidata" | "tmdb")[] {
+  const from = new Set((CREDITS[slug]?.people ?? []).map((r) => r.from ?? "wikidata"));
+  return (["wikidata", "tmdb"] as const).filter((s) => from.has(s));
 }
 
 export const filmPerson = (wikidata: string) => PEOPLE[wikidata] ?? null;

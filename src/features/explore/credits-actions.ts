@@ -17,5 +17,5 @@ export async function loadAllCredits(slug: string): Promise<AllCredits> {
   const parsed = exploreSlug.safeParse(slug);
   if (!parsed.success) return { locked: false, credits: [] };
   const creator = findCreatorFilm(parsed.data);
-  return { locked: false, credits: creator ? castAndCrew(creator) : filmCastAndCrew(parsed.data).map(({ wikidata: _w, ...c }) => c) };
+  return { locked: false, credits: creator ? castAndCrew(creator) : filmCastAndCrew(parsed.data).map(({ wikidata: _w, from: _f, ...c }) => c) };
 }

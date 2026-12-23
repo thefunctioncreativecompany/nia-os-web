@@ -1,8 +1,9 @@
 {
- "_about": "Cast and crew checked by hand, for titles where Wikidata is missing people. scripts/apply-checked-credits.mjs adds them to film-credits.json and film-people.json, and build-explore-credits.mjs runs it after every build, so they survive a full rebuild. Each person is keyed by their Wikidata id; give the source you checked.",
+ "_about": "Cast and crew checked by hand, for titles where Wikidata is missing people. scripts/apply-checked-credits.mjs adds them to film-credits.json and film-people.json, and build-explore-credits.mjs runs it after every build, so they survive a full rebuild. Each person is keyed by their Wikidata id; give the source you checked, and their TMDB person ids when TMDB has them under another name or without a Wikidata id, so TMDB's credits find the same person.",
  "people": {
   "Q136656981": {
    "name": "Sive Mabuya",
+   "tmdb": [3461576],
    "sources": ["https://en.wikipedia.org/wiki/Sive_Mabuya", "https://www.imdb.com/name/nm8650565/"]
   }
  },

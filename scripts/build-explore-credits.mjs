@@ -6,10 +6,12 @@
 // its author with its licence; everyone else shows initials (agreed with Ika). Writes
 // src/features/explore/film-credits.json and film-people.json. Run from the project root, after
 // adding titles:
-//   node scripts/build-explore-credits.mjs            (only titles not done yet)
-//   node scripts/build-explore-credits.mjs --all      (everything again)
+//   node --env-file=.env.local scripts/build-explore-credits.mjs         (only titles not done yet)
+//   node --env-file=.env.local scripts/build-explore-credits.mjs --all   (everything again)
 import { readFile, writeFile } from "node:fs/promises";
 import { applyCheckedCredits } from "./apply-checked-credits.mjs";
+import { exploreTitles } from "./explore-titles.mjs";
+import { addTmdbCredits } from "./add-tmdb-credits.mjs";
 
 const UA = "NiaOS/1.0 (nia@niatechnologies.co)";
 const CREDITS = "src/features/explore/film-credits.json";
@@ -40,23 +42,7 @@ const CREW = [
 ];
 
 // ---- The titles: Explore's library and the press-kit films ----
-const library = JSON.parse(await readFile("src/features/explore/made-in-africa.json", "utf8"));
-const titles = library.titles.map((t) => ({ slug: t.slug, title: t.title, year: t.year, series: /series/i.test(t.type), imdb: t.imdb_id ?? null, wikipedia: null }));
-const filmSource = await readFile("src/components/explore/film-details.ts", "utf8");
-const consts = Object.fromEntries([...filmSource.matchAll(/^const ([A-Z_]+): FilmDetails = \{([\s\S]*?)^\};/gm)].map((m) => [m[1], m[2]]));
-const filmBlock = filmSource.slice(filmSource.indexOf("export const FILM_DETAILS"));
-for (const m of filmBlock.matchAll(/^ {2}("?[a-z0-9-]+"?): (?:\{([\s\S]*?)^ {2}\}|([A-Z_]+)),$/gm)) {
-  const body = m[2] ?? consts[m[3]] ?? "";
-  const id = m[1].replaceAll('"', "");
-  titles.push({
-    slug: `film-${id}`,
-    title: null,
-    year: Number(body.match(/year: (\d{4})/)?.[1]) || null,
-    series: /kind: "[^"]*series/i.test(body),
-    imdb: body.match(/imdb: "(tt\d+)"/)?.[1] ?? null,
-    wikipedia: body.match(/wikipedia: "([^"]+)"/)?.[1] ?? null,
-  });
-}
+const titles = await exploreTitles();
 
 // Items checked by hand where the search can't confirm them (no English label on Wikidata).
 const CHECKED = { "shaka-ilembe": "Q121796698", baps: "Q690167", "ancestral-visions-of-the-future": "Q131986177" };
@@ -213,5 +199,8 @@ await writeFile(PEOPLE, JSON.stringify(sorted(people), null, 1) + "\n");
 const withPeople = Object.values(credits).filter((c) => c.people.length).length;
 const photos = Object.values(people).filter((p) => p.photo).length;
 console.log(`${withPeople} titles with cast & crew; ${Object.keys(people).length} people, ${photos} with a Commons photo`);
-// 6. People checked by hand where Wikidata is missing them (scripts/explore-credits-checked.json).
+// 6. TMDB's cast and crew for titles Wikidata leaves empty or thin (add-tmdb-credits.mjs; needs
+// TMDB_API_KEY, so run this script with --env-file=.env.local), then people checked by hand
+// (scripts/explore-credits-checked.json).
+await addTmdbCredits();
 await applyCheckedCredits();
