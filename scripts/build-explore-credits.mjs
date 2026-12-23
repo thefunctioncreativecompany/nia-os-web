@@ -11,7 +11,7 @@
 import { readFile, writeFile } from "node:fs/promises";
 import { applyCheckedCredits } from "./apply-checked-credits.mjs";
 import { exploreTitles } from "./explore-titles.mjs";
-import { addTmdbCredits } from "./add-tmdb-credits.mjs";
+import { addTmdbCredits, addTmdbPhotos } from "./add-tmdb-credits.mjs";
 
 const UA = "NiaOS/1.0 (nia@niatechnologies.co)";
 const CREDITS = "src/features/explore/film-credits.json";
@@ -201,6 +201,8 @@ const photos = Object.values(people).filter((p) => p.photo).length;
 console.log(`${withPeople} titles with cast & crew; ${Object.keys(people).length} people, ${photos} with a Commons photo`);
 // 6. TMDB's cast and crew for titles Wikidata leaves empty or thin (add-tmdb-credits.mjs; needs
 // TMDB_API_KEY, so run this script with --env-file=.env.local), then people checked by hand
-// (scripts/explore-credits-checked.json).
+// (scripts/explore-credits-checked.json), then TMDB photos.
 await addTmdbCredits();
 await applyCheckedCredits();
+// 7. TMDB profile photos for people with no Commons photo.
+await addTmdbPhotos();

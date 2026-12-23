@@ -1,6 +1,6 @@
 // Cast & crew of Explore's films and series (Ika, 2026-11-01), from Wikidata
 // (scripts/build-explore-credits.mjs), TMDB where Wikidata is thin (add-tmdb-credits.mjs, 2026-12-23)
-// and a few checked by hand (explore-credits-checked.json), in the standard format (credit-format.ts). Pictures are free photos on Wikimedia Commons, credited on each
+// and a few checked by hand (explore-credits-checked.json), in the standard format (credit-format.ts). Pictures are free photos on Wikimedia Commons, else TMDB profile photos, credited on each
 // person's page; everyone else shows initials. Read on the server only: the lists are large.
 
 import credits from "./film-credits.json";
@@ -9,7 +9,9 @@ import { creatorFilms } from "./creators";
 import { castAndCrew, personHref } from "./people";
 import { formatCredits, type Credit } from "./credit-format";
 
-export type CommonsPhoto = { src: string; page: string; author: string; licence: string };
+/** A free Commons photo (author, licence), or a TMDB profile photo (`source: "tmdb"`; Ika,
+ * 2026-12-23), each credited on the person's page. */
+export type CommonsPhoto = { src: string; page: string; author: string; licence: string; source?: "tmdb" };
 type FilmPerson = { name: string; photo?: CommonsPhoto };
 /** Where a credit comes from: Wikidata unless it says otherwise. */
 export type CreditSource = "wikidata" | "tmdb" | "checked";
@@ -54,6 +56,12 @@ export function filmCastAndCrew(slug: string): FilmCredit[] {
 export function creditSources(slug: string): ("wikidata" | "tmdb")[] {
   const from = new Set((CREDITS[slug]?.people ?? []).map((r) => r.from ?? "wikidata"));
   return (["wikidata", "tmdb"] as const).filter((s) => from.has(s));
+}
+
+/** Where the photos on a title's Cast & Crew come from. */
+export function photoSources(slug: string): ("commons" | "tmdb")[] {
+  const from = new Set((CREDITS[slug]?.people ?? []).flatMap((r) => (PEOPLE[r.id]?.photo ? [PEOPLE[r.id].photo!.source ?? "commons"] : [])));
+  return (["commons", "tmdb"] as const).filter((s) => from.has(s));
 }
 
 export const filmPerson = (wikidata: string) => PEOPLE[wikidata] ?? null;

@@ -59,7 +59,7 @@ async function PersonPage({ params }: Pick<PageProps<"/explore/person/[key]">, "
           <PersonPicture name={person.name} photo={person.photo?.src} large className="size-40 md:size-56" />
           {person.photo && (
             <a href={person.photo.page} target="_blank" rel="noopener noreferrer" className="max-w-56 text-center text-meta text-muted-foreground underline-offset-2 hover:text-foreground hover:underline">
-              Photo: {person.photo.author}, {person.photo.licence}, Wikimedia Commons
+              {person.photo.source === "tmdb" ? "Photo: TMDB" : `Photo: ${person.photo.author}, ${person.photo.licence}, Wikimedia Commons`}
             </a>
           )}
         </div>

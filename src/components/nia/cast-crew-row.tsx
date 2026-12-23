@@ -7,7 +7,7 @@ import { ScrollRow } from "@/components/nia/scroll-row";
 
 // Cast & Crew (Ika, 2026-11-01, after Apple TV's row): a round picture per person, their name, and
 // their character or role under it, in one row that scrolls sideways. Initials stand in where
-// there's no picture (pictures only with the person's say-so, see people.ts). Each opens the
+// there's no picture (Commons or TMDB photos for film people, see film-people.ts). Each opens the
 // person's page. On Explore's creator films, films and series, and (smaller) on projects.
 
 const SOURCE_NAMES = { wikidata: "Wikidata", tmdb: "TMDB" } as const;
@@ -15,9 +15,13 @@ const SOURCE_NAMES = { wikidata: "Wikidata", tmdb: "TMDB" } as const;
 /** Where credits come from ("Credits from Wikidata and TMDB."), or nothing for hand-checked ones. */
 export const creditsFrom = (sources: (keyof typeof SOURCE_NAMES)[]) => (sources.length ? `Credits from ${sources.map((s) => SOURCE_NAMES[s]).join(" and ")}.` : "");
 
-/** Under the row on Explore's films and series. */
-export const creditNote = (sources: (keyof typeof SOURCE_NAMES)[]) =>
-  [creditsFrom(sources), "Photos from Wikimedia Commons, credited on each person\u2019s page."].filter(Boolean).join(" ");
+const PHOTO_NAMES = { commons: "Wikimedia Commons", tmdb: "TMDB" } as const;
+
+/** Under the row on Explore's films and series: where its credits and its photos come from. */
+export const creditNote = (sources: (keyof typeof SOURCE_NAMES)[], photos: (keyof typeof PHOTO_NAMES)[] = ["commons"]) =>
+  [creditsFrom(sources), photos.length ? `Photos from ${photos.map((s) => PHOTO_NAMES[s]).join(" and ")}, credited on each person\u2019s page.` : ""].filter(Boolean).join(" ");
+
+const TMDB_PHOTO = "https://image.tmdb.org/";
 
 export type RowPerson = { key: string; name: string; role: string; href: string; photo?: string | null };
 
@@ -85,7 +89,16 @@ export function PersonPicture({ name, photo, className, large = false }: { name:
     <span className={cn("relative flex shrink-0 items-center justify-center overflow-hidden rounded-full bg-secondary", className)}>
       {photo ? (
         // Commons photos load from Wikimedia itself: it turns away other servers' image requests.
-        <Image src={photo} alt="" fill sizes={large ? "224px" : "128px"} unoptimized={photo.startsWith("https://upload.wikimedia.org/")} className="object-cover" />
+        // TMDB's come at the size they're shown (185 wide in rows, 632 high on a person's page),
+        // straight from TMDB, so Vercel's resizer isn't paid for them.
+        <Image
+          src={large && photo.startsWith(TMDB_PHOTO) ? photo.replace("/t/p/w185/", "/t/p/h632/") : photo}
+          alt=""
+          fill
+          sizes={large ? "224px" : "128px"}
+          unoptimized={photo.startsWith("https://upload.wikimedia.org/") || photo.startsWith(TMDB_PHOTO)}
+          className="object-cover"
+        />
       ) : (
         <span aria-hidden className={cn("font-semibold tracking-tight text-muted-foreground", large ? "text-h1 md:text-display" : "text-h3 lg:text-h2")}>
           {initials(name)}
