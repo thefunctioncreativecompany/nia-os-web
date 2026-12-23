@@ -7,7 +7,7 @@ import { FilmView } from "@/components/explore/film-view";
 import { getPress } from "@/components/explore/press-coverage";
 import { FILMS, getFilm } from "@/components/explore/explore-data";
 import { getFilmDetails } from "@/components/explore/film-details";
-import { creditSources, filmCastAndCrew } from "@/features/explore/film-people";
+import { creditSources, filmCastAndCrew, photoSources } from "@/features/explore/film-people";
 import { creditNote } from "@/components/nia/cast-crew-row";
 import { TOP_CREDITS } from "@/features/explore/credit-format";
 import { filmSlug } from "@/features/explore/items";
@@ -38,5 +38,5 @@ async function Film({ params }: Pick<PageProps<"/explore/film/[id]">, "params">)
   // Only the top credits reach the page; the rest comes with "View all" on a paid plan.
   const all = filmCastAndCrew(filmSlug(id));
   const castCrew = all.slice(0, TOP_CREDITS).map(({ key, name, role, href, photo }) => ({ key, name, role, href, photo }));
-  return <FilmView key={id} filmId={id} castCrew={castCrew} castTotal={all.length} castNote={creditNote(creditSources(filmSlug(id)))} press={getPress(id)} />;
+  return <FilmView key={id} filmId={id} castCrew={castCrew} castTotal={all.length} castNote={creditNote(creditSources(filmSlug(id)), photoSources(filmSlug(id)))} press={getPress(id)} />;
 }

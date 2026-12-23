@@ -28,6 +28,8 @@ const nextConfig: NextConfig = {
       { protocol: "https", hostname: "i.ytimg.com", pathname: "/vi/**" },
       // Film people's free photos on Wikimedia Commons (Explore's Cast & Crew), loaded unoptimized.
       { protocol: "https", hostname: "upload.wikimedia.org", pathname: "/wikipedia/commons/**" },
+      // Film people's TMDB profile photos where Commons has none (2026-12-23), loaded unoptimized.
+      { protocol: "https", hostname: "image.tmdb.org", pathname: "/t/p/**" },
       // Google account photos (people who signed up with Google).
       { protocol: "https", hostname: "lh3.googleusercontent.com", pathname: "/a/**" },
       { protocol: "https", hostname: "lh3.googleusercontent.com", pathname: "/a-/**" },

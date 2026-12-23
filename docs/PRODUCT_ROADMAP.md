@@ -172,7 +172,7 @@ From beta testers, November 2026 (full list and permissions: [FEEDBACK.md](FEEDB
 | Claude, OpenAI, Gemini APIs | AI features (a meeting's suggested changes), on the workspace's own key | Live: Settings → Integrations |
 | Browser push services (Google, Apple, Microsoft) | Desktop notifications when Nia is closed: Nia sends to the address each browser gives (keys `NEXT_PUBLIC_VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY`); a Supabase database webhook on new notifications calls `/api/push` (`PUSH_WEBHOOK_SECRET`) | Live 2026-11-27 (tested in the Safari app with Nia quit) |
 | PostHog | Product analytics, session replay | Live, waiting on first recordings |
-| TMDB | Explore posters, credits and trailers; cast and crew where Wikidata is thin (`scripts/add-tmdb-credits.mjs`, since 2026-12-23; no TMDB photos) (free API during the private beta) | Beta; commercial licence before charging |
+| TMDB | Explore posters, credits and trailers; cast and crew where Wikidata is thin, and film people's profile photos where Commons has none (`scripts/add-tmdb-credits.mjs`, since 2026-12-23) (free API during the private beta) | Beta; commercial licence before charging |
 | Wikidata, Wikimedia Commons | Explore credits and film people's photos (credited) | Live |
 | GitHub Actions | Types, lint and tests on every pull request | Live since 2026-11-21 |
 | Figma, Claude Design | Designs (Figma is the source of truth) | Tools |
