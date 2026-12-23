@@ -15,8 +15,9 @@ the headers are the manual. Ika is new to coding, so report in plain English.
 - Every title should look like a finished project: poster, official trailer, 15–20 tags, a study
   note in Nia's own words, cast and crew, a release date, a palette and a press kit checked by
   hand. A title goes live complete or not at all.
-- Pictures of people only with consent: Wikimedia Commons photos (credited) or initials. Never
-  TMDB or IMDb headshots.
+- People's pictures: a Wikimedia Commons photo first, else their TMDB profile photo (Ika,
+  2026-12-23: "profile pictures from TMDB are acceptable"), else initials. Each is credited on
+  the person's page. Never IMDb photos, and never photos scraped from other sites.
 - Never invent a category. Approved: Made in Africa, Hollywood Classics (also landmark films from
   outside Hollywood), Creators, Top 10 press kits, Festival discoveries 2026, Greatest TV, Holiday
   classics (1 Nov–6 Jan), Best of 2026. Anything else goes in `explore-all`; a new category needs
@@ -28,8 +29,8 @@ the headers are the manual. Ika is new to coding, so report in plain English.
 ## Scope: what runs without asking
 
 - Links Ika pastes (usually Instagram reels): add each one completely, ship it, report.
-- Fixing data that is wrong or missing on titles already on Explore (credits, findability, covers,
-  trailers, press kits), and the periodic refresh below.
+- Fixing data that is wrong or missing on titles already on Explore (credits, photos, findability,
+  covers, trailers, press kits), and the periodic refresh below.
 - Best of 2026: when a rerun puts titles in `toAdd`, add them in rank order.
 - Ask first: catalogue batches (`explore-update.mjs`), more than 3 new titles in one go, a new
   category, anything that needs a new feature or design, and anything costing money (licences,
@@ -105,7 +106,8 @@ where it exists; every video is the right film. Then `node scripts/apply-press-k
 
 - Running a script twice changes nothing the second time.
 - No existing credit, name or photo is lost: diff the JSON's rows against `origin/main`.
-- Nobody appears twice on a title under two ids; no TMDB photos stored.
+- Nobody appears twice on a title under two ids; every photo has its credit (Commons author and
+  licence, or TMDB).
 - Search finds every new person and title (`findExploreNames`, `rankExplore`), and global search
   still works (Explore feeds it; see "Search keeps up" in `CLAUDE.md`).
 - `npx tsc --noEmit`, `npm run lint` on the files you changed, `npx vitest run`.
