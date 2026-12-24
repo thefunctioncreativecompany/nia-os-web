@@ -1609,3 +1609,12 @@ onboarding's Import profile and Follow creators describe features removed in the
   resizer isn't used. The person page credits "Photo: TMDB" and the Cast & Crew note names
   TMDB when a title shows its photos. Nia users and creators keep initials until they choose a
   picture.
+- (2026-12-24) Copilot plan (Milestone 5 rewritten, Ika: "yes, rewrite Milestone 5", after
+  comparing Nia with Ivy, the FLORA assistant). AI grows from what exists: the meeting
+  suggestions become one proposal engine on the workspace's own AI account, then one shared
+  summary of each project, then single buttons (draft a call sheet or shot list, start from a
+  brief, start a project from an Explore title), then the chat. The AI panel sits on the left
+  like Ivy's chat beside the board, in the right panel's format (`SidePanel`). Both panels drag
+  to resize: they close or fill the page once dragged past a point, and the drag edge shows a
+  thin Nia Blue line when pointed at or grabbed. Plain code for anything code can do; no
+  picture, video or 3D generation, parallel runs or Canva/Blender links in this milestone.

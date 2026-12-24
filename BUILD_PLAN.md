@@ -123,11 +123,64 @@ Next.js (App Router) + TypeScript + Tailwind + shadcn/ui, Supabase (Postgres, Au
 
 ## Milestone 5 — Copilot
 
-- [ ] **5.1 Server route.** A server-only route calling the Claude API with `ANTHROPIC_API_KEY` (in `.env.local` and Vercel only). Ask Ika to create the key at console.anthropic.com and set a monthly spending limit. Streams replies. Table `copilot_messages` with RLS.
-- [ ] **5.2 ★ Copilot panel.** Side panel in the document editor: chat, suggestion chips (Summarize, Check conflicts, Draft memo), "Ask NIA anything…". Context: the open document plus its project's people, locations and events.
-- [ ] **5.3 Proposals.** Requested changes come back as a proposed edit to the document's JSON, shown in a ProposalCard with the changes highlighted. Nothing saves until Apply. After Apply, briefly highlight what changed.
-- [ ] **5.4 Generate call sheet.** One button on a project: Copilot drafts a call sheet from the schedule, people and locations as a proposal.
-- [ ] **5.5 Conflict warnings.** Plain code (not AI) checks for overlapping events and missing call times; show them in Home's Needs you list.
+Rewritten 2026-12-24 (Ika). AI runs on the workspace's own Claude, OpenAI or Gemini account
+(Settings → Integrations, decisions 2026-12-15), never a Nia key. One engine does every AI job:
+read the project, ask the connected model, check the answer, save it as an "AI draft", change
+nothing until Apply. It starts from the meeting suggestions that already work
+(`src/features/meetings/propose.ts`, `apply.ts`). Single buttons in existing screens come before
+the chat. If plain code can do a job (clashes, resizing, PDFs, zips), it stays code: free and
+instant. AI only reads and writes words. Not in this milestone: picture, video or 3D generation
+(C2 is paused for cost), AI runs in parallel, and connecting Canva or Blender.
+
+- [ ] **5.1 One proposal engine.** Move the meetings flow into `src/features/ai/`: a server-only
+  function that takes a job (what to read, what kinds of change it may suggest), calls the
+  workspace's connected model with a fixed answer shape, checks every suggestion, and saves
+  them as AI drafts. A shared ProposalCard shows them (gold "AI draft" marker, Apply / Modify /
+  Dismiss); after Apply the changed part highlights briefly. Only editors can ask or apply
+  (database rules). With no AI account the owner sees "Connect an AI account" and others are
+  asked to tell the owner. Proof: meeting suggestions work exactly as before, now through the
+  engine; tests for the checks.
+- [ ] **5.2 What Nia knows about a project.** One function gathers the project's details,
+  milestones, cast and crew, documents, references, final assets and linked Explore titles,
+  read as the signed-in person, and trimmed to fit. Every AI job reads from it, so nobody
+  re-explains the project. Proof: a test project's summary contains each part, and a viewer's
+  summary holds nothing they can't already see.
+- [ ] **5.3 Panels you can drag.** Designed in Claude Design first, then Figma. The right panel
+  (`SidePanel`: template, project and meeting previews) and the new left panel (5.7) get a
+  drag edge. Dragging resizes smoothly; past a point near the edge of the screen the panel
+  closes, and past a point near the far side it fills the page (the same as Expand). When the
+  edge is pointed at, focused or dragged, a thin Nia Blue line shows. The width is remembered;
+  double-click the edge to reset it. Keyboard: the edge is focusable, arrow keys resize, Enter
+  opens or closes. The page beside a panel leaves room for it. Motion from `src/lib/motion.ts`,
+  none under reduced motion. Desktop only; phones and tablets keep their own pop-up or page.
+  Proof: tried by hand in a browser with both panels open.
+- [ ] **5.4 Draft a call sheet or shot list.** One button in the document editor for Call Sheet
+  and Shotlist: the engine fills the document from the project (crew, dates, locations,
+  references) as a proposal. Proof: a draft on a test project, applied and reopened.
+- [ ] **5.5 Start from a brief.** Upload a brief (PDF, DOCX or Markdown, read the same way as
+  meeting notes, `read-file.ts`) on a new or existing project; the engine proposes project
+  details, milestones and documents to add. Ties to BR1.
+- [ ] **5.6 Start a project from an Explore title.** On a title: "Start a project from this"
+  proposes a project with a shot list and references built from its press kit and stills, linked
+  and never copied (E1, FB9).
+- [ ] **5.7 ★ AI panel.** A chat panel on the left of the page, like Ivy's chat beside the board,
+  built in the right panel's format and structure (`SidePanel`: header with tools, Expand and
+  Close, border, Escape closes) and dragged as in 5.3. Opened from one button; Chat only (no
+  Feed tab). The beUI Prompt Input (`npx shadcn add @beui/prompt-input`) with a Nia Blue focus
+  ring, and a model picker limited to the workspace's connected account. It knows the page
+  that's open and what's selected (the project, the open document, files picked in a gallery),
+  so nothing gets uploaded or explained again. It answers questions about the project,
+  production and Nia, and refuses anything else. Asked for a change, it runs the same jobs as
+  5.4–5.6 and answers with ProposalCards; it never changes anything itself. Replies stream.
+  Table `copilot_messages` (workspace, project, person, role, text, proposals, `deleted_at`)
+  with RLS: people see only their own conversations, in workspaces they belong to. Proof:
+  ask, get a proposal, apply it, refresh, and the conversation is still there; a second
+  account can't read it.
+- [ ] **5.8 House rules.** A short text per workspace (tone, usual clients, preferred formats,
+  names to spell a certain way) in Settings, sent with every AI request so each one builds on
+  the last. Later this becomes part of the brand kit (B18).
+- [ ] **5.9 Conflict warnings.** Plain code (not AI) checks for overlapping events and missing
+  call times; show them in Home's Needs you list.
 
 ## Milestone 6 — Share & launch
 
