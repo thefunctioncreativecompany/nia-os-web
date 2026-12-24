@@ -509,6 +509,10 @@
   "colour-blue",
   "low-key"
  ],
+ "avengers-doomsday": [
+  "muted-colour",
+  "low-key"
+ ],
  "back-to-the-future": [
   "vivid-colour",
   "colour-blue"
@@ -523,6 +527,10 @@
   "warm-palette",
   "colour-orange",
   "colour-yellow"
+ ],
+ "bad-day": [
+  "cool-palette",
+  "colour-teal"
  ],
  "banel-and-adama": [
   "bright-airy"
@@ -567,6 +575,11 @@
  "black-panther": [
   "cool-palette",
   "colour-blue",
+  "low-key"
+ ],
+ "blade-runner-2099": [
+  "vivid-colour",
+  "warm-palette",
   "low-key"
  ],
  "blades-of-the-guardians": [
@@ -618,6 +631,12 @@
  "cabin-in-the-sky": [
   "black-and-white",
   "bright-airy"
+ ],
+ "cape-fear": [
+  "vivid-colour",
+  "warm-palette",
+  "colour-red",
+  "low-key"
  ],
  "capernaum": [
   "vivid-colour",
@@ -714,6 +733,10 @@
  "crystal-lake": [
   "low-key"
  ],
+ "cunk-on-cinema": [
+  "vivid-colour",
+  "low-key"
+ ],
  "dahomey": [
   "vivid-colour",
   "low-key"
@@ -737,6 +760,11 @@
  "die-hard": [
   "muted-colour",
   "low-key"
+ ],
+ "digger": [
+  "vivid-colour",
+  "warm-palette",
+  "colour-orange"
  ],
  "disclosure-day": [
   "muted-colour",
@@ -769,6 +797,9 @@
   "warm-palette",
   "colour-red",
   "low-key"
+ ],
+ "dune-part-three": [
+  "bright-airy"
  ],
  "dutton-ranch": [
   "vivid-colour",
@@ -840,6 +871,11 @@
   "cool-palette",
   "colour-blue"
  ],
+ "focker-in-law": [
+  "vivid-colour",
+  "warm-palette",
+  "colour-red"
+ ],
  "footlight-parade": [
   "vivid-colour",
   "warm-palette",
@@ -853,6 +889,11 @@
   "low-key"
  ],
  "frankenstein": [],
+ "frisco-king": [
+  "vivid-colour",
+  "colour-yellow",
+  "colour-teal"
+ ],
  "gandhi": [
   "warm-palette"
  ],
@@ -954,11 +995,21 @@
  "heartland": [
   "vivid-colour"
  ],
+ "hexed": [
+  "vivid-colour",
+  "cool-palette",
+  "colour-blue",
+  "colour-pink",
+  "low-key"
+ ],
  "hidden-figures": [
   "cool-palette"
  ],
  "high-noon": [
   "black-and-white"
+ ],
+ "his-and-hers": [
+  "low-key"
  ],
  "his-girl-friday": [
   "black-and-white"
@@ -1019,6 +1070,9 @@
   "colour-red"
  ],
  "i-play-rocky": [
+  "muted-colour"
+ ],
+ "i-will-find-you": [
   "muted-colour"
  ],
  "imitation-of-life-1934": [],
@@ -1270,6 +1324,12 @@
   "vivid-colour",
   "warm-palette"
  ],
+ "monster-the-lizzie-borden-story": [
+  "vivid-colour",
+  "warm-palette",
+  "colour-red",
+  "low-key"
+ ],
  "moonlight": [
   "vivid-colour",
   "cool-palette",
@@ -1353,6 +1413,11 @@
   "warm-palette",
   "colour-red"
  ],
+ "once-upon-a-time-in-the-middle-east": [
+  "vivid-colour",
+  "warm-palette",
+  "colour-red"
+ ],
  "once-upon-a-time-in-the-west": [],
  "one-battle-after-another": [
   "vivid-colour",
@@ -1381,6 +1446,10 @@
  "out-of-africa": [],
  "out-of-the-past": [
   "vivid-colour"
+ ],
+ "paper-tiger": [
+  "vivid-colour",
+  "low-key"
  ],
  "parasite": [
   "vivid-colour",
@@ -1447,6 +1516,11 @@
   "cool-palette",
   "low-key"
  ],
+ "proxies": [
+  "warm-palette",
+  "colour-red",
+  "low-key"
+ ],
  "psycho": [
   "black-and-white"
  ],
@@ -1476,6 +1550,7 @@
   "vivid-colour",
   "low-key"
  ],
+ "ray-gunn": [],
  "ray": [
   "vivid-colour",
   "cool-palette",
@@ -2012,6 +2087,7 @@
   "vivid-colour",
   "low-key"
  ],
+ "the-only-living-pickpocket-in-new-york": [],
  "the-ox-bow-incident": [
   "warm-palette",
   "colour-red"
@@ -2118,6 +2194,7 @@
  ],
  "training-day": [],
  "transformers": [],
+ "trinity": [],
  "tron-legacy": [
   "vivid-colour",
   "cool-palette",

@@ -175,8 +175,12 @@ candidates.sort((a, b) => b.score - a.score);
 // The category is the year's top 100 (Ika, 2026-11-19; top 20 until then); the ones not on Explore
 // yet are the next titles to add.
 const TOP = 100;
+// Titles Ika decided to leave out, so later runs don't list them to add again.
+const LEFT_OUT = new Set([
+  "recep-ivedik-8-part-1-on-tab", // 2026-12-23: no Wikipedia page, too little to tag it honestly
+]);
 const live = (slug) => onExplore.has(slug) && covers.has(slug);
-const top = candidates.slice(0, TOP);
+const top = candidates.filter((c) => !LEFT_OUT.has(c.slug)).slice(0, TOP);
 const ranked = top.filter((c) => live(c.slug)).map((c) => c.slug);
 const toAdd = top.filter((c) => !live(c.slug)).map((c) => c.slug);
 fs.writeFileSync("src/features/explore/best-of-2026.json", JSON.stringify({ updated: TODAY, slugs: ranked, toAdd }, null, 1) + "\n");
