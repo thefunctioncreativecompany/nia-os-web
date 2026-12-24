@@ -163,6 +163,10 @@
   "date": "2022-12-14",
   "precision": "day"
  },
+ "avengers-doomsday": {
+  "date": "2026-12-14",
+  "precision": "day"
+ },
  "back-to-the-future": {
   "date": "1985-07-03",
   "precision": "day"
@@ -174,6 +178,10 @@
  "bad-boys": {
   "date": "1995-01-01",
   "precision": "year"
+ },
+ "bad-day": {
+  "date": "2026-12-11",
+  "precision": "day"
  },
  "banel-and-adama": {
   "date": "2023-05-20",
@@ -217,6 +225,10 @@
  },
  "black-panther": {
   "date": "2018-02-14",
+  "precision": "day"
+ },
+ "blade-runner-2099": {
+  "date": "2026-11-25",
   "precision": "day"
  },
  "blades-of-the-guardians": {
@@ -265,6 +277,10 @@
  },
  "cabin-in-the-sky": {
   "date": "1943-03-27",
+  "precision": "day"
+ },
+ "cape-fear": {
+  "date": "2026-06-05",
   "precision": "day"
  },
  "capernaum": {
@@ -863,6 +879,10 @@
   "date": "2026-10-15",
   "precision": "day"
  },
+ "cunk-on-cinema": {
+  "date": "2026-01-01",
+  "precision": "year"
+ },
  "dahomey": {
   "date": "2024-01-01",
   "precision": "year"
@@ -886,6 +906,10 @@
  "die-hard": {
   "date": "1988-01-01",
   "precision": "year"
+ },
+ "digger": {
+  "date": "2026-10-01",
+  "precision": "day"
  },
  "disclosure-day": {
   "date": "2026-06-10",
@@ -917,6 +941,10 @@
  },
  "dreamgirls": {
   "date": "2006-12-09",
+  "precision": "day"
+ },
+ "dune-part-three": {
+  "date": "2026-12-02",
   "precision": "day"
  },
  "dutton-ranch": {
@@ -1059,6 +1087,10 @@
   "date": "2026-05-18",
   "precision": "day"
  },
+ "focker-in-law": {
+  "date": "2026-11-25",
+  "precision": "day"
+ },
  "footlight-parade": {
   "date": "1933-01-01",
   "precision": "year"
@@ -1073,6 +1105,10 @@
  },
  "frankenstein": {
   "date": "1931-11-21",
+  "precision": "day"
+ },
+ "frisco-king": {
+  "date": "2026-12-18",
   "precision": "day"
  },
  "gandhi": {
@@ -1191,6 +1227,10 @@
   "date": "2026-11-13",
   "precision": "day"
  },
+ "hexed": {
+  "date": "2026-11-12",
+  "precision": "day"
+ },
  "hidden-figures": {
   "date": "2016-12-26",
   "precision": "day"
@@ -1198,6 +1238,10 @@
  "high-noon": {
   "date": "1952-01-01",
   "precision": "year"
+ },
+ "his-and-hers": {
+  "date": "2026-01-08",
+  "precision": "day"
  },
  "his-girl-friday": {
   "date": "1940-01-11",
@@ -1253,6 +1297,10 @@
  },
  "i-play-rocky": {
   "date": "2026-09-12",
+  "precision": "day"
+ },
+ "i-will-find-you": {
+  "date": "2026-06-18",
   "precision": "day"
  },
  "imitation-of-life": {
@@ -1539,6 +1587,10 @@
   "date": "2002-07-12",
   "precision": "day"
  },
+ "monster-the-lizzie-borden-story": {
+  "date": "2026-09-17",
+  "precision": "day"
+ },
  "moonlight": {
   "date": "2016-09-02",
   "precision": "day"
@@ -1631,6 +1683,10 @@
   "date": "2019-05-21",
   "precision": "day"
  },
+ "once-upon-a-time-in-the-middle-east": {
+  "date": "2026-08-11",
+  "precision": "day"
+ },
  "once-upon-a-time-in-the-west": {
   "date": "1968-01-01",
   "precision": "year"
@@ -1661,6 +1717,10 @@
  },
  "out-of-the-past": {
   "date": "1947-11-25",
+  "precision": "day"
+ },
+ "paper-tiger": {
+  "date": "2026-05-16",
   "precision": "day"
  },
  "parasite": {
@@ -1731,6 +1791,10 @@
   "date": "2012-05-30",
   "precision": "day"
  },
+ "proxies": {
+  "date": "2026-01-01",
+  "precision": "year"
+ },
  "psycho": {
   "date": "1960-01-01",
   "precision": "year"
@@ -1770,6 +1834,10 @@
  "ray": {
   "date": "2004-01-01",
   "precision": "year"
+ },
+ "ray-gunn": {
+  "date": "2026-10-10",
+  "precision": "day"
  },
  "ready-or-not-here-i-come": {
   "date": "2026-03-13",
@@ -2351,6 +2419,10 @@
   "date": "2026-07-06",
   "precision": "day"
  },
+ "the-only-living-pickpocket-in-new-york": {
+  "date": "2026-01-27",
+  "precision": "day"
+ },
  "the-ox-bow-incident": {
   "date": "1943-01-01",
   "precision": "year"
@@ -2481,6 +2553,10 @@
  },
  "transformers": {
   "date": "2007-06-12",
+  "precision": "day"
+ },
+ "trinity": {
+  "date": "2026-12-01",
   "precision": "day"
  },
  "tron-legacy": {

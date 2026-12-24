@@ -2818,5 +2818,98 @@
    "netflix"
   ],
   "tmdb": "tv/87739"
+ },
+ "avengers-doomsday": {
+  "studios": [
+   "marvel"
+  ],
+  "tmdb": "movie/1003596"
+ },
+ "dune-part-three": {
+  "studios": [],
+  "tmdb": "movie/1170608"
+ },
+ "frisco-king": {
+  "studios": [],
+  "tmdb": "tv/296244"
+ },
+ "hexed": {
+  "studios": [],
+  "tmdb": "movie/1538497"
+ },
+ "blade-runner-2099": {
+  "studios": [],
+  "tmdb": "tv/171802"
+ },
+ "focker-in-law": {
+  "studios": [
+   "paramount",
+   "universal"
+  ],
+  "tmdb": "movie/1400336"
+ },
+ "cunk-on-cinema": {
+  "studios": [],
+  "tmdb": "tv/335981"
+ },
+ "the-only-living-pickpocket-in-new-york": {
+  "studios": [],
+  "tmdb": "movie/1458099"
+ },
+ "digger": {
+  "studios": [
+   "warner"
+  ],
+  "tmdb": "movie/1248832"
+ },
+ "proxies": {
+  "studios": [],
+  "tmdb": "movie/1623160"
+ },
+ "ray-gunn": {
+  "studios": [],
+  "tmdb": "movie/940009"
+ },
+ "paper-tiger": {
+  "studios": [],
+  "tmdb": "movie/1381273"
+ },
+ "cape-fear": {
+  "studios": [],
+  "tmdb": "tv/277439"
+ },
+ "i-will-find-you": {
+  "studios": [
+   "netflix"
+  ],
+  "tmdb": "tv/278178"
+ },
+ "monster-the-lizzie-borden-story": {
+  "studios": [
+   "netflix"
+  ],
+  "tmdb": "tv/299939"
+ },
+ "bad-day": {
+  "studios": [
+   "netflix"
+  ],
+  "tmdb": "movie/1515392"
+ },
+ "trinity": {
+  "studios": [
+   "netflix"
+  ],
+  "tmdb": "tv/294607"
+ },
+ "his-and-hers": {
+  "studios": [
+   "netflix"
+  ],
+  "tmdb": "tv/259731"
+ },
+ "once-upon-a-time-in-the-middle-east": {
+  "studios": [],
+  "tmdb": "movie/1391021"
  }
 }

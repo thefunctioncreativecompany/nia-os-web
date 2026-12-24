@@ -15147,6 +15147,576 @@
      "is_primary": true
     }
    ]
+  },
+  {
+   "slug": "avengers-doomsday",
+   "collection": "explore-all",
+   "title": "Avengers: Doomsday",
+   "type": "film",
+   "genres": [
+    "Superhero",
+    "Sci-Fi",
+    "Action",
+    "Adventure"
+   ],
+   "year": 2026,
+   "countries": [
+    "United States"
+   ],
+   "credit": "Anthony & Joe Russo",
+   "recognition": "Over $1.1 billion at the worldwide box office",
+   "pair_with": "",
+   "study_note": "Filmed at Pinewood with location work in Bahrain and finished by more than ten effects houses: a crossover that brings the X-Men films' cast into the Avengers",
+   "added": "2026-12-23",
+   "imdb_id": "tt21357150",
+   "videos": [
+    {
+     "provider": "youtube",
+     "video_id": "irVNGjRFZGk",
+     "kind": "trailer",
+     "channel": "Marvel Entertainment",
+     "is_primary": true
+    }
+   ]
+  },
+  {
+   "slug": "dune-part-three",
+   "collection": "explore-all",
+   "title": "Dune: Part Three",
+   "type": "film",
+   "genres": [
+    "Sci-Fi",
+    "Drama",
+    "Action"
+   ],
+   "year": 2026,
+   "countries": [
+    "United States",
+    "United Arab Emirates"
+   ],
+   "credit": "Denis Villeneuve",
+   "recognition": "Named one of the year's ten best films by the American Film Institute",
+   "pair_with": "",
+   "study_note": "Shot mostly on 65 mm film, with some IMAX film and IMAX-certified digital cameras kept for the desert: built on Budapest sound stages, with locations in the UAE, Iceland and Norway",
+   "added": "2026-12-23",
+   "imdb_id": "tt31378509",
+   "videos": [
+    {
+     "provider": "youtube",
+     "video_id": "NdvqHc56lE0",
+     "kind": "trailer",
+     "channel": "Warner Bros.",
+     "is_primary": true
+    }
+   ]
+  },
+  {
+   "slug": "frisco-king",
+   "collection": "explore-all",
+   "title": "Frisco King",
+   "type": "series",
+   "genres": [
+    "Crime",
+    "Drama",
+    "Comedy"
+   ],
+   "year": 2026,
+   "countries": [
+    "United States"
+   ],
+   "credit": "Taylor Sheridan",
+   "pair_with": "",
+   "study_note": "A Tulsa King spin-off with every episode written by Taylor Sheridan, filmed around Fort Worth and its suburbs standing in for Frisco, Texas",
+   "added": "2026-12-23",
+   "imdb_id": "tt37196475",
+   "videos": [
+    {
+     "provider": "youtube",
+     "video_id": "wAFHBHXUzWE",
+     "kind": "trailer",
+     "channel": "Paramount Plus",
+     "is_primary": true
+    }
+   ]
+  },
+  {
+   "slug": "hexed",
+   "collection": "explore-all",
+   "title": "Hexed",
+   "type": "film",
+   "genres": [
+    "Animation",
+    "Fantasy",
+    "Family",
+    "Comedy",
+    "Adventure"
+   ],
+   "year": 2026,
+   "countries": [
+    "United States"
+   ],
+   "credit": "Jason Hand & Fawn Veerasunthorn",
+   "pair_with": "",
+   "study_note": "A mother-daughter fantasy that grew from co-story writer Josie Trinidad's months as a new parent, moving from suburbia to a witch realm, with a score by Kris Bowers",
+   "added": "2026-12-23",
+   "imdb_id": "tt38077943",
+   "videos": [
+    {
+     "provider": "youtube",
+     "video_id": "KXO21xZdUaM",
+     "kind": "trailer",
+     "channel": "Walt Disney Animation Studios",
+     "is_primary": true
+    }
+   ]
+  },
+  {
+   "slug": "blade-runner-2099",
+   "collection": "explore-all",
+   "title": "Blade Runner 2099",
+   "type": "series",
+   "genres": [
+    "Sci-Fi",
+    "Drama",
+    "Mystery"
+   ],
+   "year": 2026,
+   "countries": [
+    "United States"
+   ],
+   "credit": "Silka Luisa",
+   "pair_with": "",
+   "study_note": "Shot at Barrandov Studios in Prague by four cinematographers, in a look its showrunner calls sunshine noir, trading the first film's rain and neon for daylight",
+   "added": "2026-12-23",
+   "imdb_id": "tt18224594",
+   "videos": [
+    {
+     "provider": "youtube",
+     "video_id": "1d4x_eSdqNc",
+     "kind": "trailer",
+     "channel": "Prime Video",
+     "is_primary": true
+    }
+   ]
+  },
+  {
+   "slug": "focker-in-law",
+   "collection": "explore-all",
+   "title": "Focker In-Law",
+   "type": "film",
+   "genres": [
+    "Romantic Comedy",
+    "Comedy"
+   ],
+   "year": 2026,
+   "countries": [
+    "United States"
+   ],
+   "credit": "John Hamburg",
+   "recognition": "Over $120 million at the worldwide box office",
+   "pair_with": "",
+   "study_note": "A Meet the Parents sequel shot in New York that runs the series' set-up again a generation on: Greg's son brings home a fiancée Jack actually likes",
+   "added": "2026-12-23",
+   "imdb_id": "tt34966140",
+   "videos": [
+    {
+     "provider": "youtube",
+     "video_id": "vyISuWUWcFs",
+     "kind": "trailer",
+     "channel": "Universal Pictures",
+     "is_primary": true
+    }
+   ]
+  },
+  {
+   "slug": "cunk-on-cinema",
+   "collection": "explore-all",
+   "title": "Cunk on Cinema",
+   "type": "series",
+   "genres": [
+    "Comedy",
+    "Satire",
+    "Documentary"
+   ],
+   "year": 2026,
+   "countries": [
+    "United Kingdom"
+   ],
+   "credit": "Charlie Brooker",
+   "pair_with": "",
+   "study_note": "A three-part mockumentary in which Diane Morgan's deadpan Philomena Cunk puts her questions about film history, from the first cameras to AI, to experts",
+   "added": "2026-12-23",
+   "imdb_id": "tt47021035",
+   "videos": [
+    {
+     "provider": "youtube",
+     "video_id": "MAV4nDKZetY",
+     "kind": "trailer",
+     "channel": "Netflix",
+     "is_primary": true
+    }
+   ]
+  },
+  {
+   "slug": "the-only-living-pickpocket-in-new-york",
+   "collection": "explore-all",
+   "title": "The Only Living Pickpocket in New York",
+   "type": "film",
+   "genres": [
+    "Crime",
+    "Drama",
+    "Thriller"
+   ],
+   "year": 2026,
+   "countries": [
+    "United States"
+   ],
+   "credit": "Noah Segan",
+   "recognition": "Golden Globe nomination for John Turturro; Sundance and Berlin selections",
+   "pair_with": "",
+   "study_note": "Shot in New York City with John Turturro as an ageing pickpocket: a small crime story about a trade, and a city, that cash no longer runs",
+   "added": "2026-12-23",
+   "imdb_id": "tt36482679",
+   "videos": [
+    {
+     "provider": "youtube",
+     "video_id": "iXA7BmrBBxs",
+     "kind": "trailer",
+     "channel": "Sony Pictures Classics",
+     "is_primary": true
+    }
+   ]
+  },
+  {
+   "slug": "digger",
+   "collection": "explore-all",
+   "title": "Digger",
+   "type": "film",
+   "genres": [
+    "Satire",
+    "Comedy",
+    "Drama",
+    "Sci-Fi"
+   ],
+   "year": 2026,
+   "countries": [
+    "United States"
+   ],
+   "credit": "Alejandro G. Iñárritu",
+   "recognition": "Golden Globe nominations for Tom Cruise and for Iñárritu's direction",
+   "pair_with": "",
+   "study_note": "Emmanuel Lubezki shot it on 35 mm VistaVision at Pinewood, in a frame that opens up taller for IMAX and VistaVision screenings, with an animatronic cat from Legacy Effects",
+   "added": "2026-12-23",
+   "imdb_id": "tt31450459",
+   "videos": [
+    {
+     "provider": "youtube",
+     "video_id": "job8V254NAE",
+     "kind": "trailer",
+     "channel": "Warner Bros.",
+     "is_primary": true
+    }
+   ]
+  },
+  {
+   "slug": "proxies",
+   "collection": "explore-all",
+   "title": "Proxies",
+   "type": "film",
+   "genres": [
+    "Thriller",
+    "Mystery",
+    "Crime"
+   ],
+   "year": 2026,
+   "countries": [
+    "Spain"
+   ],
+   "credit": "Oriol Paulo",
+   "pair_with": "",
+   "study_note": "Oriol Paulo builds the plot from a police interrogation, a confession that opens onto an impossible murder, shot in Catalonia with Reus standing in for Barcelona",
+   "added": "2026-12-23",
+   "imdb_id": "tt38973703",
+   "videos": [
+    {
+     "provider": "youtube",
+     "video_id": "drVqSxPSa6w",
+     "kind": "trailer",
+     "channel": "Netflix",
+     "is_primary": true
+    }
+   ]
+  },
+  {
+   "slug": "ray-gunn",
+   "collection": "explore-all",
+   "title": "Ray Gunn",
+   "type": "film",
+   "genres": [
+    "Animation",
+    "Sci-Fi",
+    "Mystery",
+    "Crime"
+   ],
+   "year": 2026,
+   "countries": [
+    "United States"
+   ],
+   "credit": "Brad Bird",
+   "recognition": "Golden Globe and Critics' Choice nominations for Best Animated Feature",
+   "pair_with": "",
+   "study_note": "Brad Bird's decades-old noir, first planned as hand-drawn and finally computer-animated by Cinesite: a future city as imagined from 1939, styled on The Maltese Falcon and Chinatown",
+   "added": "2026-12-23",
+   "imdb_id": "tt18270542",
+   "videos": [
+    {
+     "provider": "youtube",
+     "video_id": "VL-xjzQFWsY",
+     "kind": "trailer",
+     "channel": "Netflix",
+     "is_primary": true
+    }
+   ]
+  },
+  {
+   "slug": "paper-tiger",
+   "collection": "explore-all",
+   "title": "Paper Tiger",
+   "type": "film",
+   "genres": [
+    "Crime",
+    "Drama",
+    "Thriller"
+   ],
+   "year": 2026,
+   "countries": [
+    "United States",
+    "Brazil",
+    "Italy"
+   ],
+   "credit": "James Gray",
+   "recognition": "Cannes competition, 2026; one of the National Board of Review's top ten films",
+   "pair_with": "",
+   "study_note": "Shot on 35 mm with Arricam LT and Arriflex 435 cameras after 16 mm didn't give James Gray the look he wanted: a 1986 family story in the shadow of the Russian mob",
+   "added": "2026-12-23",
+   "imdb_id": "tt34385689",
+   "videos": [
+    {
+     "provider": "youtube",
+     "video_id": "dUxQ3ltEEwU",
+     "kind": "trailer",
+     "channel": "NEON",
+     "is_primary": true
+    }
+   ]
+  },
+  {
+   "slug": "cape-fear",
+   "collection": "explore-all",
+   "title": "Cape Fear",
+   "type": "series",
+   "genres": [
+    "Thriller",
+    "Crime",
+    "Drama",
+    "Psychological"
+   ],
+   "year": 2026,
+   "countries": [
+    "United States"
+   ],
+   "credit": "Nick Antosca",
+   "pair_with": "",
+   "study_note": "A ten-episode retelling of John D. MacDonald's novel and both film versions, shot in Atlanta, with Javier Bardem as Max Cady",
+   "added": "2026-12-23",
+   "imdb_id": "tt34675596",
+   "videos": [
+    {
+     "provider": "youtube",
+     "video_id": "FZ3sN5E-mBU",
+     "kind": "trailer",
+     "channel": "Apple TV",
+     "is_primary": true
+    }
+   ]
+  },
+  {
+   "slug": "i-will-find-you",
+   "collection": "explore-all",
+   "title": "I Will Find You",
+   "type": "series",
+   "genres": [
+    "Crime",
+    "Drama",
+    "Mystery",
+    "Thriller"
+   ],
+   "year": 2026,
+   "countries": [
+    "United States"
+   ],
+   "credit": "Robert Hull & Harlan Coben",
+   "pair_with": "",
+   "study_note": "The first Harlan Coben novel Netflix has moved to an American setting, filmed in Ontario, including the old Kingston Penitentiary, with a few days in New York",
+   "added": "2026-12-23",
+   "imdb_id": "tt34771210",
+   "videos": [
+    {
+     "provider": "youtube",
+     "video_id": "mObRUsA7dPY",
+     "kind": "trailer",
+     "channel": "Netflix",
+     "is_primary": true
+    }
+   ]
+  },
+  {
+   "slug": "monster-the-lizzie-borden-story",
+   "collection": "explore-all",
+   "title": "Monster: The Lizzie Borden Story",
+   "type": "series",
+   "genres": [
+    "True Crime",
+    "Drama",
+    "Crime",
+    "Historical"
+   ],
+   "year": 2026,
+   "countries": [
+    "United States"
+   ],
+   "credit": "Ian Brennan",
+   "pair_with": "",
+   "study_note": "The fourth Monster season and the first not set mainly in the 20th century: Lizzie Borden's 1892 case, with all eight episodes written by Ian Brennan and filmed in Los Angeles",
+   "added": "2026-12-23",
+   "videos": [
+    {
+     "provider": "youtube",
+     "video_id": "gYTzF1vna40",
+     "kind": "trailer",
+     "channel": "Netflix",
+     "is_primary": true
+    }
+   ]
+  },
+  {
+   "slug": "bad-day",
+   "collection": "explore-all",
+   "title": "Bad Day",
+   "type": "film",
+   "genres": [
+    "Comedy",
+    "Action"
+   ],
+   "year": 2026,
+   "countries": [
+    "United States"
+   ],
+   "credit": "Jake Szymanski",
+   "pair_with": "",
+   "study_note": "An action comedy over one day, a single mother racing to her daughter's soccer game, filmed on location across New Jersey towns",
+   "added": "2026-12-23",
+   "imdb_id": "tt37593192",
+   "videos": [
+    {
+     "provider": "youtube",
+     "video_id": "zHSYXDLH4io",
+     "kind": "trailer",
+     "channel": "Netflix",
+     "is_primary": true
+    }
+   ]
+  },
+  {
+   "slug": "trinity",
+   "collection": "explore-all",
+   "title": "Trinity",
+   "type": "series",
+   "genres": [
+    "Thriller",
+    "Drama",
+    "Crime"
+   ],
+   "year": 2026,
+   "countries": [
+    "United Kingdom",
+    "United States"
+   ],
+   "credit": "Jed Mercurio",
+   "pair_with": "",
+   "study_note": "Jed Mercurio's seven-part thriller about a naval officer and the defence secretary, filmed in Vancouver over four months, with Michael Cuesta directing the first two episodes",
+   "added": "2026-12-23",
+   "imdb_id": "tt37433759",
+   "videos": [
+    {
+     "provider": "youtube",
+     "video_id": "oMeVvhr7GZw",
+     "kind": "trailer",
+     "channel": "Netflix",
+     "is_primary": true
+    }
+   ]
+  },
+  {
+   "slug": "his-and-hers",
+   "collection": "explore-all",
+   "title": "His & Hers",
+   "type": "series",
+   "genres": [
+    "Mystery",
+    "Thriller",
+    "Crime",
+    "Drama"
+   ],
+   "year": 2026,
+   "countries": [
+    "United States"
+   ],
+   "credit": "William Oldroyd",
+   "recognition": "Black Reel TV Awards for Outstanding Limited Series and for Tessa Thompson",
+   "pair_with": "",
+   "study_note": "Alice Feeney's novel moved to small-town Georgia and filmed in Dahlonega: one murder told from two sides, a TV reporter's and her estranged husband's, a detective",
+   "added": "2026-12-23",
+   "imdb_id": "tt33035373",
+   "videos": [
+    {
+     "provider": "youtube",
+     "video_id": "8_szlvBLll0",
+     "kind": "trailer",
+     "channel": "Netflix",
+     "is_primary": true
+    }
+   ]
+  },
+  {
+   "slug": "once-upon-a-time-in-the-middle-east",
+   "collection": "explore-all",
+   "title": "Once Upon a Time in the Middle East",
+   "type": "film",
+   "genres": [
+    "War",
+    "Drama",
+    "Historical"
+   ],
+   "year": 2026,
+   "countries": [
+    "China"
+   ],
+   "credit": "Wen Muye",
+   "recognition": "China's entry for the Academy Award for Best International Feature, shortlisted",
+   "pair_with": "",
+   "study_note": "A full-scale Middle Eastern city built over five months at Qingdao's film studios, with ruins in Ningxia, a few scenes in the Egyptian Sahara and part of it shot with IMAX cameras",
+   "added": "2026-12-23",
+   "imdb_id": "tt34386754",
+   "videos": [
+    {
+     "provider": "youtube",
+     "video_id": "TYKHXxCdGiU",
+     "kind": "trailer",
+     "channel": "Well Go USA Entertainment",
+     "is_primary": true
+    }
+   ]
   }
  ],
  "categories": [
